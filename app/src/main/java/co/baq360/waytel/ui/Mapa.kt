@@ -121,7 +121,7 @@ fun MapaViaje(
         }
 
         opcion?.puntoTarjeta?.let { t ->
-            Circle(center = t.pos.g(), radius = 30.0, fillColor = Color(0x553B5BDB), strokeColor = Color(0xFF0B7285), strokeWidth = 5f)
+            Circle(center = t.pos.g(), radius = 30.0, fillColor = ColorEncuentro.copy(alpha = 0.3f), strokeColor = ColorEncuentro, strokeWidth = 5f)
         }
 
         // Sin GPS (punto de partida de prueba) se marca el origen con un pin.

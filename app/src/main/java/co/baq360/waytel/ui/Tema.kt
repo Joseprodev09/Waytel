@@ -7,32 +7,37 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
-/** Colores de la identidad BAQ360: azul marino y naranja. */
-val Navy = Color(0xFF0E2238)
-val Naranja = Color(0xFFE8700F)
+/* Identidad visual BAQ ÁUREA. */
+val Dorado = Color(0xFFD4AF37)
+val AzulOscuro = Color(0xFF0B1F33)
+val ColorRumbo = Color(0xFF1565C0)
+val ColorEncuentro = Color(0xFF008F83)
+val ColorPulso = Color(0xFF6339A6)
+
+/** Tramos a pie en el mapa y en los pasos. */
+val AzulCaminata = ColorRumbo
 val VerdeOk = Color(0xFF2E7D4F)
-val AzulCaminata = Color(0xFF3B5BDB)
 
 private val Claro = lightColorScheme(
-    primary = Navy,
+    primary = AzulOscuro,
     onPrimary = Color.White,
-    secondary = Naranja,
-    onSecondary = Color.White,
-    tertiary = VerdeOk,
-    background = Color(0xFFF4F3EF),
+    secondary = Dorado,
+    onSecondary = AzulOscuro,
+    tertiary = ColorEncuentro,
+    background = Color(0xFFF6F5F1),
     surface = Color.White,
-    surfaceVariant = Color(0xFFECEBE5),
+    surfaceVariant = Color(0xFFEEECE6),
 )
 
 private val Oscuro = darkColorScheme(
-    primary = Color(0xFF9CC3F5),
-    onPrimary = Navy,
-    secondary = Naranja,
-    onSecondary = Color.White,
-    tertiary = Color(0xFF7FD3A2),
-    background = Color(0xFF0C1015),
-    surface = Color(0xFF141A21),
-    surfaceVariant = Color(0xFF1A2129),
+    primary = Dorado,
+    onPrimary = AzulOscuro,
+    secondary = Dorado,
+    onSecondary = AzulOscuro,
+    tertiary = Color(0xFF4FC3B8),
+    background = Color(0xFF07131F),
+    surface = AzulOscuro,
+    surfaceVariant = Color(0xFF142B42),
 )
 
 @Composable

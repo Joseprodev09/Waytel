@@ -1,0 +1,178 @@
+{
+ "nota": "Red Áurea Encuentro de demostración: ubicaciones, servicios y horarios simulados para el prototipo.",
+ "puntos": [
+  {
+   "codigo": "AE-001",
+   "nombre": "Aeropuerto Ernesto Cortissoz",
+   "lat": 10.88635,
+   "lon": -74.77613,
+   "nivel": "smart",
+   "servicios": [
+    "info",
+    "agua",
+    "sanitarios",
+    "descanso",
+    "asistencia",
+    "tarjeta"
+   ],
+   "horario": "24 h",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "AE-002",
+   "nombre": "Portal de Soledad",
+   "lat": 10.90742,
+   "lon": -74.8003,
+   "nivel": "smart",
+   "servicios": [
+    "info",
+    "agua",
+    "sanitarios",
+    "descanso",
+    "asistencia",
+    "tarjeta"
+   ],
+   "horario": "5:00–23:00",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "AE-003",
+   "nombre": "Estación Joe Arroyo",
+   "lat": 10.99467,
+   "lon": -74.80772,
+   "nivel": "plus",
+   "servicios": [
+    "info",
+    "agua",
+    "asistencia"
+   ],
+   "horario": "5:00–23:00",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "AE-004",
+   "nombre": "Estadio Metropolitano",
+   "lat": 10.92707,
+   "lon": -74.79926,
+   "nivel": "plus",
+   "servicios": [
+    "agua",
+    "sanitarios",
+    "descanso",
+    "asistencia",
+    "tarjeta",
+    "residuos"
+   ],
+   "horario": "Días de evento",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "AE-005",
+   "nombre": "Gran Malecón · Pabellón de Cristal",
+   "lat": 11.0155,
+   "lon": -74.7893,
+   "nivel": "plus",
+   "servicios": [
+    "info",
+    "agua",
+    "sanitarios",
+    "descanso",
+    "residuos"
+   ],
+   "horario": "9:00–21:00",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "AE-006",
+   "nombre": "Paseo Bolívar",
+   "lat": 10.98192,
+   "lon": -74.7778,
+   "nivel": "plus",
+   "servicios": [
+    "info",
+    "agua",
+    "descanso",
+    "asistencia"
+   ],
+   "horario": "8:00–18:00",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "AE-007",
+   "nombre": "Museo del Carnaval",
+   "lat": 10.99303,
+   "lon": -74.7877,
+   "nivel": "basic",
+   "servicios": [
+    "info"
+   ],
+   "horario": "9:00–17:00",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "AE-008",
+   "nombre": "C. C. Buenavista",
+   "lat": 11.01432,
+   "lon": -74.82716,
+   "nivel": "basic",
+   "servicios": [
+    "info",
+    "tarjeta"
+   ],
+   "horario": "10:00–21:00",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "AE-009",
+   "nombre": "Ventana al Mundo",
+   "lat": 11.033,
+   "lon": -74.83107,
+   "nivel": "plus",
+   "servicios": [
+    "info",
+    "agua",
+    "descanso"
+   ],
+   "horario": "8:00–20:00",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "AE-010",
+   "nombre": "Puerto Colombia · Muelle",
+   "lat": 10.98934,
+   "lon": -74.95864,
+   "nivel": "basic",
+   "servicios": [
+    "info",
+    "tarjeta"
+   ],
+   "horario": "8:00–18:00",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "AE-011",
+   "nombre": "Hotel El Prado",
+   "lat": 10.99916,
+   "lon": -74.80031,
+   "nivel": "basic",
+   "servicios": [
+    "info"
+   ],
+   "horario": "24 h",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "AE-012",
+   "nombre": "Zona hotelera norte (Calle 86)",
+   "lat": 11.00259,
+   "lon": -74.82186,
+   "nivel": "basic",
+   "servicios": [
+    "info",
+    "tarjeta"
+   ],
+   "horario": "8:00–20:00",
+   "fuente": "simulado"
+  }
+ ]
+}

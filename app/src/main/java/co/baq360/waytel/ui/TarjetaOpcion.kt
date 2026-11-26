@@ -34,22 +34,27 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import co.baq360.waytel.R
+import co.baq360.waytel.data.Corredor
 import co.baq360.waytel.data.Destino
+import co.baq360.waytel.data.Fuente
 import co.baq360.waytel.data.Opcion
 import co.baq360.waytel.data.Paso
 import co.baq360.waytel.data.Ruta
 
-/** Texto en el idioma del teléfono (es, en o pt), con español como respaldo. */
-fun Map<String, String>.enIdioma(idioma: String): String? = this[idioma] ?: this["es"] ?: values.firstOrNull()
-
 /** Una opción para llegar: resumen siempre visible y, si está seleccionada, los pasos. */
 @Composable
-fun TarjetaOpcion(opcion: Opcion, destino: Destino, esMejor: Boolean, seleccionada: Boolean, alTocar: () -> Unit) {
+fun TarjetaOpcion(
+    opcion: Opcion,
+    destino: Destino,
+    corredor: Corredor?,
+    esMejor: Boolean,
+    seleccionada: Boolean,
+    alTocar: () -> Unit,
+) {
     Card(
         onClick = alTocar,
         modifier = Modifier.fillMaxWidth(),
@@ -93,10 +98,21 @@ fun TarjetaOpcion(opcion: Opcion, destino: Destino, esMejor: Boolean, selecciona
 
             AnimatedVisibility(visible = seleccionada) {
                 Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    corredor?.let { c ->
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            CodigoCorredor(c)
+                            Spacer(Modifier.width(8.dp))
+                            Text(
+                                stringResource(R.string.corredor_sigue, c.codigo, c.descripcion.enIdioma(idioma()) ?: ""),
+                                style = MaterialTheme.typography.bodySmall,
+                                fontWeight = FontWeight.SemiBold,
+                            )
+                        }
+                    }
                     opcion.puntoTarjeta?.let { AvisoTarjeta(opcion) }
                     HorizontalDivider()
                     opcion.pasos.forEach { PasoFila(it) }
-                    Fila(Icons.Filled.Flag, Naranja) {
+                    Fila(Icons.Filled.Flag, Dorado) {
                         Text(stringResource(R.string.llegas, destino.nombre), fontWeight = FontWeight.SemiBold)
                     }
                 }
@@ -121,20 +137,23 @@ fun CodigoRuta(ruta: Ruta) {
 @Composable
 private fun AvisoTarjeta(opcion: Opcion) {
     val punto = opcion.puntoTarjeta ?: return
-    val primera = opcion.buses.firstOrNull()?.sube?.estacion
-    val texto = if (primera?.id == punto.id) {
+    val texto = if (opcion.tarjetaEnLaParada) {
         stringResource(R.string.tarjeta_aqui, punto.nombre)
     } else {
         stringResource(R.string.tarjeta_cerca, punto.nombre, opcion.minutosHastaTarjeta)
     }
-    Card(colors = CardDefaults.cardColors(containerColor = Color(0x1F0B7285))) {
+    Card(colors = CardDefaults.cardColors(containerColor = ColorEncuentro.copy(alpha = 0.10f))) {
         Row(Modifier.padding(12.dp)) {
-            Icon(Icons.Filled.CreditCard, contentDescription = null, tint = Color(0xFF0B7285))
+            Icon(Icons.Filled.CreditCard, contentDescription = null, tint = ColorEncuentro)
             Spacer(Modifier.width(10.dp))
-            Column {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(stringResource(R.string.tarjeta_titulo), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelLarge)
                 Text(texto, style = MaterialTheme.typography.bodyMedium)
+                if (punto.fuente == Fuente.SIMULADO) {
+                    Text(stringResource(R.string.tarjeta_propuesta), style = MaterialTheme.typography.bodySmall, color = ColorPulso)
+                }
                 Text(stringResource(R.string.sin_efectivo), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                FuenteChip(punto.fuente)
             }
         }
     }
@@ -152,7 +171,7 @@ private fun PasoFila(paso: Paso) {
 
 @Composable
 private fun PasoBus(paso: Paso.Bus) {
-    val idioma = LocalConfiguration.current.locales[0].language
+    val lang = idioma()
     var verParadas by remember { mutableStateOf(false) }
     val o = stringResource(R.string.o)
     val nombreRuta = (listOf(paso.ruta) + paso.alternativas).joinToString(" $o ") { it.id }
@@ -164,7 +183,10 @@ private fun PasoBus(paso: Paso.Bus) {
         Text(stringResource(R.string.paso_subir, nombreRuta, paso.ruta.destino), fontWeight = FontWeight.SemiBold)
         Text(stringResource(R.string.paso_subir_en, paso.sube.estacion.nombre, paso.esperaMin), style = MaterialTheme.typography.bodyMedium)
         Text(stringResource(R.string.paso_bajar, paso.baja.estacion.nombre, paso.numParadas, paso.minutos), style = MaterialTheme.typography.bodyMedium)
-        paso.ruta.cuando.enIdioma(idioma)?.let {
+        if (paso.sube.estacion.esAproximada || paso.baja.estacion.esAproximada) {
+            Text(stringResource(R.string.paradero_aprox), style = MaterialTheme.typography.bodySmall, color = Color(0xFFB26A00))
+        }
+        paso.ruta.cuando.enIdioma(lang)?.let {
             Text("${stringResource(R.string.horario)}: $it", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         if (paso.paradasIntermedias.isNotEmpty()) {

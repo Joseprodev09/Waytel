@@ -31,7 +31,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import co.baq360.waytel.R
@@ -97,6 +99,8 @@ fun PantallaDestino(estado: EstadoUi, alElegir: (Destino) -> Unit, alVolver: () 
                     val detalle = when {
                         d.tipo == TipoDestino.HOTEL -> d.detalle ?: stringResource(R.string.hotel)
                         d.detalle == "estadio" -> stringResource(R.string.tipo_estadio)
+                        d.detalle == "naturaleza" -> stringResource(R.string.tipo_naturaleza)
+                        d.detalle == "comercio" -> stringResource(R.string.tipo_comercio)
                         else -> stringResource(R.string.tipo_lugar)
                     }
                     ListItem(
@@ -110,13 +114,16 @@ fun PantallaDestino(estado: EstadoUi, alElegir: (Destino) -> Unit, alVolver: () 
                                     else -> Icons.Filled.Place
                                 },
                                 contentDescription = null,
-                                tint = if (d.tipo == TipoDestino.HOTEL) AzulCaminata else Naranja,
+                                tint = if (d.tipo == TipoDestino.HOTEL) AzulCaminata else ColorEncuentro,
                             )
                         },
-                        trailingContent = if (km != null) {
-                            { Text(stringResource(R.string.a_km, String.format(Locale.getDefault(), "%.1f", km))) }
-                        } else {
-                            null
+                        trailingContent = {
+                            Column(horizontalAlignment = Alignment.End) {
+                                estado.red?.corredorDe(d.pos)?.let { CodigoCorredor(it) }
+                                if (km != null) {
+                                    Text(stringResource(R.string.a_km, String.format(Locale.getDefault(), "%.1f", km)), style = MaterialTheme.typography.labelSmall)
+                                }
+                            }
                         },
                         modifier = Modifier.clickable { alElegir(d) },
                     )

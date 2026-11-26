@@ -1,55 +1,152 @@
 {
-  "_fuente": "Documento «Barranquilla 360 · Sprint 2 · Plan operativo y prototipo», sección 05 (señalización y despliegue). Color + código + destino + pictograma; el color no sustituye señales oficiales.",
-  "corredores": [
-    {
-      "codigo": "B01",
-      "color": "#1565C0",
-      "texto": "#FFFFFF",
-      "nombre": {
-        "es": "AEROPUERTO",
-        "en": "AIRPORT"
-      },
-      "vias": "Llegadas · Calle 30 · Portal de Soledad"
-    },
-    {
-      "codigo": "B02",
-      "color": "#C62828",
-      "texto": "#FFFFFF",
-      "nombre": {
-        "es": "ESTADIO",
-        "en": "STADIUM"
-      },
-      "vias": "Murillo · accesos al Metro y retorno · Circunvalar"
-    },
-    {
-      "codigo": "B03",
-      "color": "#FBC02D",
-      "texto": "#17202A",
-      "nombre": {
-        "es": "CULTURA",
-        "en": "CULTURE"
-      },
-      "vias": "Centro · Barrio Abajo · Cra. 46/53 · Malecón"
-    },
-    {
-      "codigo": "B04",
-      "color": "#2E7D32",
-      "texto": "#FFFFFF",
-      "nombre": {
-        "es": "COSTA",
-        "en": "COAST"
-      },
-      "vias": "Cra. 51B · Vía al Mar · Puerto Colombia"
-    },
-    {
-      "codigo": "B05",
-      "color": "#7B1FA2",
-      "texto": "#FFFFFF",
-      "nombre": {
-        "es": "REGIÓN",
-        "en": "REGION"
-      },
-      "vias": "Prosperidad · Cordialidad · Troncal Caribe · terminales"
-    }
-  ]
+ "nota": "Corredores conceptuales de orientación territorial BAQ ÁUREA. No son rutas oficiales de transporte público: indican qué señalización seguir.",
+ "corredores": [
+  {
+   "codigo": "B01",
+   "color": "#1565C0",
+   "texto": "#FFFFFF",
+   "nombre": {
+    "es": "Aeropuerto",
+    "en": "Airport"
+   },
+   "descripcion": {
+    "es": "Aeropuerto y conexiones terrestres",
+    "en": "Airport and ground connections"
+   },
+   "anclas": [
+    [
+     10.88635,
+     -74.77613
+    ],
+    [
+     10.90742,
+     -74.8003
+    ]
+   ]
+  },
+  {
+   "codigo": "B02",
+   "color": "#C62828",
+   "texto": "#FFFFFF",
+   "nombre": {
+    "es": "Estadio",
+    "en": "Stadium"
+   },
+   "descripcion": {
+    "es": "Estadio y movilidad deportiva",
+    "en": "Stadium and sports mobility"
+   },
+   "anclas": [
+    [
+     10.92707,
+     -74.79926
+    ],
+    [
+     10.92,
+     -74.7975
+    ],
+    [
+     10.9376,
+     -74.7981
+    ]
+   ]
+  },
+  {
+   "codigo": "B03",
+   "color": "#FBC02D",
+   "texto": "#17202A",
+   "nombre": {
+    "es": "Ciudad",
+    "en": "City"
+   },
+   "descripcion": {
+    "es": "Ciudad, cultura y comercio",
+    "en": "City, culture and commerce"
+   },
+   "anclas": [
+    [
+     10.98192,
+     -74.7778
+    ],
+    [
+     10.99303,
+     -74.7877
+    ],
+    [
+     10.99916,
+     -74.80031
+    ],
+    [
+     11.0155,
+     -74.7893
+    ],
+    [
+     11.00259,
+     -74.82186
+    ],
+    [
+     11.01432,
+     -74.82716
+    ],
+    [
+     10.99467,
+     -74.80772
+    ],
+    [
+     10.9885,
+     -74.79061
+    ]
+   ]
+  },
+  {
+   "codigo": "B04",
+   "color": "#2E7D32",
+   "texto": "#FFFFFF",
+   "nombre": {
+    "es": "Costa",
+    "en": "Coast"
+   },
+   "descripcion": {
+    "es": "Costa y naturaleza",
+    "en": "Coast and nature"
+   },
+   "anclas": [
+    [
+     11.033,
+     -74.83107
+    ],
+    [
+     11.03116,
+     -74.84511
+    ],
+    [
+     11.046,
+     -74.83004
+    ],
+    [
+     10.98934,
+     -74.95864
+    ]
+   ]
+  },
+  {
+   "codigo": "B05",
+   "color": "#7B1FA2",
+   "texto": "#FFFFFF",
+   "nombre": {
+    "es": "Región",
+    "en": "Region"
+   },
+   "descripcion": {
+    "es": "Conexiones regionales existentes",
+    "en": "Existing regional connections"
+   },
+   "anclas": [
+    [
+     10.94328,
+     -74.83368
+    ]
+   ]
+  }
+ ]
 }

@@ -34,9 +34,11 @@ sealed class Paso {
 data class Opcion(
     val pasos: List<Paso>,
     /** Dónde comprar o recargar la tarjeta antes de subir (null si el viaje es solo a pie). */
-    val puntoTarjeta: Estacion?,
-    /** Minutos a pie desde el origen hasta [puntoTarjeta] (0 si está en la parada donde subes). */
+    val puntoTarjeta: PuntoTarjeta?,
+    /** Minutos a pie desde el origen hasta [puntoTarjeta]. */
     val minutosHastaTarjeta: Int,
+    /** true si [puntoTarjeta] está en la misma parada donde subes. */
+    val tarjetaEnLaParada: Boolean = false,
 ) {
     val totalMin: Int get() = pasos.sumOf { it.minutos + ((it as? Paso.Bus)?.esperaMin ?: 0) }
     val caminataMin: Int get() = pasos.filterIsInstance<Paso.Caminar>().sumOf { it.minutos }
@@ -72,9 +74,16 @@ class Planificador(private val red: Red) {
         /** En la búsqueda ampliada se acepta caminar más entre dos rutas (p. ej. Pabellón de Cristal → Puerta de Oro). */
         const val CAMINATA_TRANSBORDO_AMPLIADA = 2_000.0
         /** Si el destino está a menos de esto, se ofrece ir caminando. */
-        const val SOLO_CAMINAR_MAXIMO = 1_500.0
+        const val SOLO_CAMINAR_MAXIMO = 2_000.0
         const val MAX_OPCIONES = 4
     }
+
+    /**
+     * Parada de Transmetro más cercana a un punto y su distancia en línea recta (m).
+     * Sirve para orientar cuando ninguna ruta llega caminando (aeropuerto, Puerto Colombia).
+     */
+    fun paradaMasCercana(pos: LatLon): Pair<Estacion, Double>? =
+        red.rutas.flatMap { it.paradas }.map { it.estacion to Geo.distancia(pos, it.estacion.pos) }.minByOrNull { it.second }
 
     fun buscar(origen: LatLon, destino: Destino): List<Opcion> {
         val opciones = buscarCon(origen, destino, CAMINATA_MAXIMA, CAMINATA_TRANSBORDO)
@@ -221,12 +230,18 @@ class Planificador(private val red: Red) {
         return listOfNotNull(mejor)
     }
 
-    /** Agrega el punto de tarjeta: el de la parada donde subes o, si no tiene, el más cercano a tu origen. */
+    /**
+     * Agrega el punto de tarjeta: la taquilla de la estación donde subes o, si no tiene,
+     * el punto de venta más cercano a tu origen.
+     */
     private fun conTarjeta(origen: LatLon, todos: List<Paso>): Opcion {
         // Tramos a pie de pocos metros (la parada está en la puerta) no se muestran.
         val pasos = todos.filterNot { it is Paso.Caminar && it.metros < 40 }
         val primeraParada = (pasos.first { it is Paso.Bus } as Paso.Bus).sube.estacion
-        if (primeraParada.tarjeta != null) return Opcion(pasos, primeraParada, minutos(caminata(origen, primeraParada.pos)))
+        if (primeraParada.tarjeta != null) {
+            val p = PuntoTarjeta(primeraParada.nombre, primeraParada.pos, primeraParada.fuente)
+            return Opcion(pasos, p, minutos(caminata(origen, p.pos)), tarjetaEnLaParada = true)
+        }
         val cercano = red.puntosTarjeta.minByOrNull { caminata(origen, it.pos) }
         return Opcion(pasos, cercano, cercano?.let { minutos(caminata(origen, it.pos)) } ?: 0)
     }

@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">Waytel</string>
-    <string name="eslogan">Tu ruta en Barranquilla</string>
+    <string name="marca">BAQ ÁUREA</string>
+    <string name="portal">Áurea Ciudad</string>
+    <string name="eslogan">La Puerta de Oro hacia el mundo</string>
+    <string name="tab_rumbo">Cómo llegar</string>
+    <string name="tab_explorar">Explorar</string>
+    <string name="tab_avisos">Avisos</string>
     <string name="desde">Desde</string>
     <string name="tu_ubicacion">Tu ubicación</string>
     <string name="buscando_ubicacion">Buscando tu ubicación…</string>
@@ -18,11 +23,11 @@
     <string name="origen_titulo">¿Desde dónde sales?</string>
     <string name="usar_mi_ubicacion">Usar mi ubicación actual</string>
     <string name="como_llegar">Cómo llegar</string>
-    <string name="sin_opciones">No encontramos una ruta cerca de ti. Prueba con otro punto de partida.</string>
     <string name="minutos">%1$d min</string>
     <string name="a_pie_min">%1$d min a pie</string>
     <string name="directo">Directo</string>
     <string name="un_transbordo">1 transbordo</string>
+    <string name="n_transbordos">%1$d transbordos</string>
     <string name="ve_caminando">Ve caminando</string>
     <string name="mejor_opcion">Mejor opción</string>
     <string name="paso_caminar">Camina %1$d min (%2$d m) hasta %3$s</string>
@@ -34,14 +39,44 @@
     <string name="ver_paradas">Ver paradas</string>
     <string name="ocultar_paradas">Ocultar paradas</string>
     <string name="tarjeta_titulo">Tarjeta para el bus</string>
-    <string name="tarjeta_aqui">Compra o recarga tu tarjeta en %1$s, donde subes.</string>
+    <string name="tarjeta_aqui">Compra o recarga tu tarjeta en la taquilla de %1$s, donde subes.</string>
     <string name="tarjeta_cerca">Compra o recarga tu tarjeta en %1$s (a %2$d min a pie) antes de subir.</string>
-    <string name="sin_efectivo">En el bus no se paga en efectivo.</string>
-    <string name="opera">Opera</string>
+    <string name="tarjeta_propuesta">Punto de venta propuesto por Áurea Encuentro (simulado).</string>
+    <string name="sin_efectivo">En el bus no se paga en efectivo. También puedes recargar desde las apps SuperGIROS y Nequi.</string>
     <string name="horario">Horario</string>
     <string name="estimado">Tiempos estimados, sin información en tiempo real.</string>
+    <string name="sin_ruta_origen">Desde aquí no hay una ruta de Transmetro a una distancia caminable. La parada más cercana es %1$s, a %2$s km: llega en taxi o en un servicio autorizado y sigue la señal %3$s.</string>
+    <string name="sin_ruta_destino">Ninguna ruta de Transmetro llega a una distancia caminable de %1$s. La parada más cercana está a %2$s km (%3$s); desde allí usa un servicio autorizado y sigue la señal %4$s.</string>
+    <string name="corredor_sigue">Sigue la señal %1$s · %2$s</string>
+    <string name="corredor_nota">Los corredores B01–B05 son señalización de orientación, no rutas de bus.</string>
+    <string name="paradero_aprox">Paradero aproximado · pendiente de verificación</string>
+    <string name="fuente_real">Dato real</string>
+    <string name="fuente_estimado">Estimado</string>
+    <string name="fuente_simulado">Simulado</string>
+    <string name="fuente_pendiente">Pendiente de verificación</string>
+    <string name="capa_encuentro">Puntos Encuentro</string>
+    <string name="capa_hoteles">Hoteles</string>
+    <string name="capa_lugares">Lugares</string>
+    <string name="capa_comercios">Comercios</string>
+    <string name="capa_corredores">Corredores</string>
+    <string name="servicio_info">Información</string>
+    <string name="servicio_agua">Hidratación</string>
+    <string name="servicio_sanitarios">Sanitarios</string>
+    <string name="servicio_descanso">Descanso</string>
+    <string name="servicio_asistencia">Asistencia</string>
+    <string name="servicio_tarjeta">Tarjeta de bus</string>
+    <string name="servicio_residuos">Reciclaje</string>
+    <string name="ir_aqui">Cómo llegar</string>
+    <string name="avisos_titulo">Avisos y restricciones</string>
+    <string name="avisos_publicado">Publicado por Áurea Pulso · %1$s</string>
+    <string name="aviso_servicio">Servicio</string>
+    <string name="aviso_clima">Clima</string>
+    <string name="aviso_restriccion">Restricción</string>
+    <string name="aviso_evento">Evento</string>
+    <string name="explorar_titulo">Explora la ciudad</string>
+    <string name="corredores_titulo">Corredores de orientación</string>
     <string name="acerca">Acerca de Waytel</string>
-    <string name="acerca_texto">Waytel es parte del programa Barranquilla 360 (BAQ360) para el reto QUIJAM 2034. Te dice qué ruta tomar desde donde estás hasta tu hotel o un lugar turístico, y dónde conseguir la tarjeta del bus.\n\nLos tiempos son estimados. Mapa © Google. Recorridos sobre calles de OpenStreetMap (© colaboradores de OpenStreetMap, ODbL).</string>
+    <string name="acerca_texto">Waytel es Áurea Ciudad, la parte pública de BAQ ÁUREA, el programa del equipo Jesús Effect para el reto QUIJAM 2034. Te dice qué ruta de Transmetro tomar hasta tu hotel o un lugar turístico, dónde conseguir la tarjeta del bus y dónde hay hidratación, sanitarios, descanso y asistencia.\n\nCada dato dice de dónde sale: real, estimado, simulado o pendiente de verificación. Las rutas y estaciones son reales (OpenStreetMap); los paraderos de las alimentadoras son aproximados; los puntos Encuentro, comercios y algunos avisos son de demostración. Los corredores B01–B05 son señalización de orientación, no rutas nuevas.\n\nMapa © Google. Recorridos © colaboradores de OpenStreetMap (ODbL).</string>
     <string name="cerrar">Cerrar</string>
     <string name="volver">Volver</string>
     <string name="cargando">Cargando rutas…</string>
@@ -49,6 +84,8 @@
     <string name="a_km">a %1$s km</string>
     <string name="tipo_estadio">Estadio</string>
     <string name="tipo_lugar">Lugar turístico</string>
+    <string name="tipo_naturaleza">Naturaleza</string>
+    <string name="tipo_comercio">Comercio</string>
     <string name="hotel">Hotel</string>
-    <string name="n_transbordos">%1$d transbordos</string>
+    <string name="nivel">Nivel %1$s</string>
 </resources>

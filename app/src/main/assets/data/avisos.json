@@ -1,0 +1,75 @@
+{
+ "nota": "Avisos publicados desde Áurea Pulso. Los marcados como simulados son de demostración.",
+ "avisos": [
+  {
+   "id": "AV-1",
+   "tipo": "servicio",
+   "fuente": "real",
+   "titulo": {
+    "es": "Transmetro no recibe efectivo",
+    "en": "Transmetro does not take cash"
+   },
+   "texto": {
+    "es": "Para viajar necesitas la tarjeta. Se compra y recarga en las taquillas de las estaciones; también se recarga desde las apps SuperGIROS y Nequi.",
+    "en": "You need the card to ride. Buy and top it up at station ticket offices; you can also top up from the SuperGIROS and Nequi apps."
+   },
+   "fecha": "2026-09-25"
+  },
+  {
+   "id": "AV-2",
+   "tipo": "servicio",
+   "fuente": "real",
+   "titulo": {
+    "es": "B2 y R2 suspendidas",
+    "en": "B2 and R2 suspended"
+   },
+   "texto": {
+    "es": "Desde el 19 de mayo de 2026 Transmetro suspendió los despachos de las troncales B2 y R2. Usa B1, R1 o S1.",
+    "en": "Since 19 May 2026 Transmetro has suspended trunk routes B2 and R2. Use B1, R1 or S1."
+   },
+   "fecha": "2026-05-15"
+  },
+  {
+   "id": "AV-3",
+   "tipo": "clima",
+   "fuente": "real",
+   "titulo": {
+    "es": "Arroyos con lluvia fuerte",
+    "en": "Flash floods in heavy rain"
+   },
+   "texto": {
+    "es": "Con lluvia fuerte algunas calles se convierten en arroyos peligrosos. No los cruces a pie ni en vehículo; espera a que bajen.",
+    "en": "In heavy rain some streets turn into dangerous flash floods (arroyos). Do not cross them on foot or by car; wait until they go down."
+   },
+   "fecha": "2026-11-26"
+  },
+  {
+   "id": "AV-4",
+   "tipo": "restriccion",
+   "fuente": "simulado",
+   "titulo": {
+    "es": "Cierre parcial de la Calle 72 en día de evento",
+    "en": "Partial closure of Calle 72 on event day"
+   },
+   "texto": {
+    "es": "Simulación de Áurea Pulso: cierre entre la Carrera 46 y la Avenida del Río de 4:00 a 8:00 p. m. Las rutas GM y VM se desvían por la Calle 74.",
+    "en": "Áurea Pulso simulation: closure between Carrera 46 and Avenida del Río from 4:00 to 8:00 p.m. GM and VM routes detour via Calle 74."
+   },
+   "fecha": "2026-11-26"
+  },
+  {
+   "id": "AV-5",
+   "tipo": "evento",
+   "fuente": "simulado",
+   "titulo": {
+    "es": "Partido en el Metropolitano: refuerzo de servicio",
+    "en": "Match at the Metropolitano: extra service"
+   },
+   "texto": {
+    "es": "Simulación de Áurea Pulso: 82 viajes adicionales de 140 plazas entre Joe Arroyo, Portal de Soledad y el estadio. Retorno escalonado al final del partido.",
+    "en": "Áurea Pulso simulation: 82 extra trips of 140 seats between Joe Arroyo, Portal de Soledad and the stadium. Staggered return after the match."
+   },
+   "fecha": "2026-11-26"
+  }
+ ]
+}

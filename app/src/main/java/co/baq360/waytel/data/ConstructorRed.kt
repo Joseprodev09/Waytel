@@ -2,48 +2,76 @@ package co.baq360.waytel.data
 
 import kotlinx.serialization.json.Json
 
+/** Textos JSON de assets/data/, uno por archivo. */
+data class TextosDatos(
+    val estaciones: String,
+    val rutas: String,
+    val hoteles: String,
+    val lugares: String,
+    val corredores: String,
+    val encuentro: String,
+    val comercios: String,
+    val avisos: String,
+)
+
 /**
- * Convierte los textos JSON de assets/data/ en una [Red] lista para buscar rutas.
+ * Convierte los datos de assets/data/ en una [Red] lista para usar.
  * No depende de Android, por eso también se usa en las pruebas.
  */
 object ConstructorRed {
     private val json = Json { ignoreUnknownKeys = true }
 
-    /** Lugares de la lista de estaciones que también se ofrecen como destino turístico. */
-    private val ESTACIONES_TURISTICAS = listOf("pdc", "pdo", "vdc", "adu", "mdc", "vam", "tpm", "eco", "pco", "bv")
-
-    fun construir(estacionesJson: String, rutasJson: String, hotelesJson: String, lugaresJson: String): Red =
-        construir(
-            json.decodeFromString<ArchivoEstaciones>(estacionesJson).estaciones,
-            json.decodeFromString<ArchivoRutas>(rutasJson).rutas,
-            json.decodeFromString<ArchivoHoteles>(hotelesJson).hoteles,
-            json.decodeFromString<ArchivoLugares>(lugaresJson).lugares,
-        )
+    fun construir(t: TextosDatos): Red = construir(
+        json.decodeFromString<ArchivoEstaciones>(t.estaciones).estaciones,
+        json.decodeFromString<ArchivoRutas>(t.rutas).rutas,
+        json.decodeFromString<ArchivoHoteles>(t.hoteles).hoteles,
+        json.decodeFromString<ArchivoLugares>(t.lugares).lugares,
+        json.decodeFromString<ArchivoCorredores>(t.corredores).corredores,
+        json.decodeFromString<ArchivoEncuentro>(t.encuentro).puntos,
+        json.decodeFromString<ArchivoComercios>(t.comercios).comercios,
+        json.decodeFromString<ArchivoAvisos>(t.avisos).avisos,
+    )
 
     fun construir(
         estacionesJson: List<EstacionJson>,
         rutasJson: List<RutaJson>,
         hotelesJson: List<HotelJson>,
         lugaresJson: List<LugarJson>,
+        corredoresJson: List<CorredorJson>,
+        encuentroJson: List<PuntoEncuentroJson>,
+        comerciosJson: List<ComercioJson>,
+        avisosJson: List<AvisoJson>,
     ): Red {
         val estaciones = estacionesJson.map {
-            Estacion(it.id, it.nombre, LatLon(it.lat, it.lon), it.tipo == "hotel", it.tarjeta)
+            Estacion(
+                id = it.id,
+                nombre = it.nombre,
+                pos = LatLon(it.lat, it.lon),
+                esParadaHotel = it.tipo == "hotel",
+                esAproximada = it.tipo == "aprox" || Fuente.de(it.fuente) == Fuente.PENDIENTE,
+                fuente = Fuente.de(it.fuente),
+                tarjeta = it.tarjeta,
+            )
         }
         val porId = estaciones.associateBy { it.id }
         val rutas = rutasJson.map { crearRuta(it, porId) }
 
-        val hoteles = hotelesJson.map {
-            Destino(it.nombre, LatLon(it.lat, it.lon), TipoDestino.HOTEL, it.direccion)
-        }
+        val hoteles = hotelesJson.map { Destino(it.nombre, LatLon(it.lat, it.lon), TipoDestino.HOTEL, it.direccion) }
         val lugares = lugaresJson
-            .filter { it.tipo != "arroyo" } // los arroyos se marcan como peligro, no como destino
+            .filter { it.tipo != "arroyo" } // los arroyos son un peligro, no un destino
             .map { Destino(it.nombre, LatLon(it.lat, it.lon), TipoDestino.LUGAR, it.tipo) }
-        val extra = ESTACIONES_TURISTICAS.mapNotNull { porId[it] }
-            .filter { e -> lugares.none { Geo.distancia(it.pos, e.pos) < 400 } }
-            .map { Destino(it.nombre, it.pos, TipoDestino.LUGAR, "lugar") }
+        val destinos = (hoteles.distinctBy { it.nombre } + lugares).sortedBy { it.nombre }
 
-        val destinos = (hoteles.distinctBy { it.nombre } + lugares + extra).sortedBy { it.nombre }
-        return Red(rutas, estaciones, destinos)
+        val corredores = corredoresJson.map { c ->
+            Corredor(c.codigo, colorArgb(c.color), colorArgb(c.texto), c.nombre, c.descripcion, c.anclas.map { LatLon(it[0], it[1]) })
+        }
+        val encuentro = encuentroJson.map {
+            PuntoEncuentro(it.codigo, it.nombre, LatLon(it.lat, it.lon), it.nivel, it.servicios, it.horario, Fuente.de(it.fuente))
+        }
+        val comercios = comerciosJson.map { Comercio(it.nombre, LatLon(it.lat, it.lon), it.categoria, it.descripcion, Fuente.de(it.fuente)) }
+        val avisos = avisosJson.map { Aviso(it.id, it.tipo, Fuente.de(it.fuente), it.titulo, it.texto, it.fecha) }
+
+        return Red(rutas, estaciones, destinos, corredores, encuentro, comercios, avisos)
     }
 
     private fun crearRuta(r: RutaJson, porId: Map<String, Estacion>): Ruta {

@@ -1,1 +1,108 @@
-{"fuente":"OpenStreetMap (© colaboradores de OpenStreetMap, licencia ODbL)","consultado":"2026-11-26","lugares":[{"nombre":"Estadio Metropolitano","lat":10.92695,"lon":-74.80051,"tipo":"estadio"},{"nombre":"Estadio Romelio Martínez","lat":10.99382,"lon":-74.80706,"tipo":"estadio"},{"nombre":"Catedral Metropolitana","lat":10.9885,"lon":-74.79061,"tipo":"lugar"},{"nombre":"Paseo Bolívar","lat":10.98192,"lon":-74.7778,"tipo":"lugar"},{"nombre":"Arroyo El Salado","lat":10.91968,"lon":-74.7991,"tipo":"arroyo"},{"nombre":"Aeropuerto Ernesto Cortissoz","lat":10.88689,"lon":-74.77679,"tipo":"lugar"},{"nombre":"Gran Malecón del Río","lat":11.01578,"lon":-74.789,"tipo":"lugar"},{"nombre":"Ventana al Mundo","lat":11.03316,"lon":-74.83143,"tipo":"lugar"},{"nombre":"Muelle de Puerto Colombia","lat":10.98958,"lon":-74.95888,"tipo":"lugar"}]}
+{
+ "fuente": "Ubicaciones de OpenStreetMap (© colaboradores de OpenStreetMap, ODbL).",
+ "consultado": "2026-11-26",
+ "lugares": [
+  {
+   "nombre": "Estadio Metropolitano",
+   "lat": 10.92695,
+   "lon": -74.80051,
+   "tipo": "estadio"
+  },
+  {
+   "nombre": "Estadio Romelio Martínez",
+   "lat": 10.99382,
+   "lon": -74.80706,
+   "tipo": "estadio"
+  },
+  {
+   "nombre": "Catedral Metropolitana",
+   "lat": 10.9885,
+   "lon": -74.79061,
+   "tipo": "lugar"
+  },
+  {
+   "nombre": "Paseo Bolívar",
+   "lat": 10.98192,
+   "lon": -74.7778,
+   "tipo": "lugar"
+  },
+  {
+   "nombre": "Aeropuerto Ernesto Cortissoz",
+   "lat": 10.88689,
+   "lon": -74.77679,
+   "tipo": "lugar"
+  },
+  {
+   "nombre": "Gran Malecón del Río",
+   "lat": 11.01578,
+   "lon": -74.789,
+   "tipo": "lugar"
+  },
+  {
+   "nombre": "Ventana al Mundo",
+   "lat": 11.03316,
+   "lon": -74.83143,
+   "tipo": "lugar"
+  },
+  {
+   "nombre": "Muelle de Puerto Colombia",
+   "lat": 10.98958,
+   "lon": -74.95888,
+   "tipo": "lugar"
+  },
+  {
+   "nombre": "Ventana de Campeones",
+   "lat": 10.9982,
+   "lon": -74.7724,
+   "tipo": "lugar"
+  },
+  {
+   "nombre": "Antigua Aduana",
+   "lat": 10.98923,
+   "lon": -74.77867,
+   "tipo": "lugar"
+  },
+  {
+   "nombre": "Museo del Carnaval",
+   "lat": 10.99303,
+   "lon": -74.7877,
+   "tipo": "lugar"
+  },
+  {
+   "nombre": "Parque Cultural del Caribe",
+   "lat": 10.98592,
+   "lon": -74.77844,
+   "tipo": "lugar"
+  },
+  {
+   "nombre": "Barrio Abajo",
+   "lat": 10.98707,
+   "lon": -74.78409,
+   "tipo": "lugar"
+  },
+  {
+   "nombre": "Gran Malecón · Puerta de Oro",
+   "lat": 11.02293,
+   "lon": -74.80078,
+   "tipo": "lugar"
+  },
+  {
+   "nombre": "Tren de Puerto Mocho",
+   "lat": 11.046,
+   "lon": -74.83004,
+   "tipo": "naturaleza"
+  },
+  {
+   "nombre": "Ecoparque Ciénaga de Mallorquín",
+   "lat": 11.03116,
+   "lon": -74.84511,
+   "tipo": "naturaleza"
+  },
+  {
+   "nombre": "C. C. Buenavista",
+   "lat": 11.01432,
+   "lon": -74.82716,
+   "tipo": "comercio"
+  }
+ ]
+}

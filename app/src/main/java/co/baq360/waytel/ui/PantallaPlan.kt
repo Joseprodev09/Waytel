@@ -1,6 +1,5 @@
 package co.baq360.waytel.ui
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -11,7 +10,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -44,7 +42,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -59,11 +56,12 @@ fun PantallaPlan(
     alCambiarOrigen: () -> Unit,
     alPedirPermiso: () -> Unit,
     alSeleccionar: (Int) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     var acercaDe by remember { mutableStateOf(false) }
     val opcion = estado.opciones.getOrNull(estado.seleccion)
 
-    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+    Column(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         Box(Modifier.weight(0.46f).fillMaxWidth()) {
             MapaViaje(
                 estado = estado,
@@ -77,15 +75,8 @@ fun PantallaPlan(
                 Modifier.statusBarsPadding().padding(12.dp).fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Surface(shape = RoundedCornerShape(14.dp), shadowElevation = 4.dp, color = MaterialTheme.colorScheme.surface) {
-                    Row(Modifier.padding(horizontal = 10.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Image(painterResource(R.drawable.logo_baq360), contentDescription = "BAQ360", modifier = Modifier.height(30.dp))
-                        Spacer(Modifier.width(8.dp))
-                        Column {
-                            Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                            Text(stringResource(R.string.eslogan), style = MaterialTheme.typography.labelSmall)
-                        }
-                    }
+                Surface(shape = RoundedCornerShape(14.dp), shadowElevation = 4.dp, color = AzulOscuro) {
+                    Marca(Modifier.padding(horizontal = 12.dp, vertical = 6.dp), claro = true)
                 }
                 Spacer(Modifier.weight(1f))
                 FilledIconButton(
@@ -102,7 +93,7 @@ fun PantallaPlan(
             color = MaterialTheme.colorScheme.surface,
         ) {
             LazyColumn(
-                Modifier.fillMaxSize().navigationBarsPadding(),
+                Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
@@ -134,12 +125,13 @@ fun PantallaPlan(
                             }
                         }
                         if (estado.opciones.isEmpty()) {
-                            item { Text(stringResource(R.string.sin_opciones)) }
+                            item { SinRuta(estado) }
                         }
                         itemsIndexed(estado.opciones) { i, o ->
                             TarjetaOpcion(
                                 opcion = o,
                                 destino = estado.destino,
+                                corredor = estado.red.corredorDe(estado.destino.pos),
                                 esMejor = i == 0,
                                 seleccionada = i == estado.seleccion,
                                 alTocar = { alSeleccionar(i) },
@@ -191,7 +183,7 @@ private fun BotonDestino(estado: EstadoUi, alTocar: () -> Unit) {
         modifier = Modifier.fillMaxWidth(),
     ) {
         Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Filled.Search, contentDescription = null, tint = Naranja)
+            Icon(Icons.Filled.Search, contentDescription = null, tint = Dorado)
             Spacer(Modifier.width(12.dp))
             Column {
                 val d = estado.destino
@@ -207,9 +199,39 @@ private fun BotonDestino(estado: EstadoUi, alTocar: () -> Unit) {
     }
 }
 
+/**
+ * Cuando ninguna ruta de Transmetro llega caminando (aeropuerto, Puerto Colombia) no se
+ * inventa una: se indica la parada más cercana y el corredor de orientación a seguir.
+ */
+@Composable
+private fun SinRuta(estado: EstadoUi) {
+    val red = estado.red ?: return
+    val origen = estado.origen?.pos ?: return
+    val destino = estado.destino ?: return
+    val plan = co.baq360.waytel.data.Planificador(red)
+    val lang = idioma()
+    val km = { m: Double -> String.format(java.util.Locale.getDefault(), "%.1f", m / 1000.0) }
+    val desdeOrigen = plan.paradaMasCercana(origen)
+    val texto = if (desdeOrigen != null && desdeOrigen.second > co.baq360.waytel.data.Planificador.CAMINATA_AMPLIADA / co.baq360.waytel.data.Planificador.FACTOR_CAMINATA) {
+        val c = red.corredorDe(desdeOrigen.first.pos)
+        stringResource(R.string.sin_ruta_origen, desdeOrigen.first.nombre, km(desdeOrigen.second), c?.let { "${it.codigo} · ${it.nombre.enIdioma(lang)}" } ?: "")
+    } else {
+        val cerca = plan.paradaMasCercana(destino.pos)
+        val c = red.corredorDe(destino.pos)
+        stringResource(
+            R.string.sin_ruta_destino,
+            destino.nombre,
+            cerca?.let { km(it.second) } ?: "—",
+            cerca?.first?.nombre ?: "—",
+            c?.let { "${it.codigo} · ${it.nombre.enIdioma(lang)}" } ?: "",
+        )
+    }
+    Aviso(texto) {}
+}
+
 @Composable
 private fun Aviso(texto: String, accion: @Composable () -> Unit) {
-    Card(colors = CardDefaults.cardColors(containerColor = Color(0x22E8700F)), modifier = Modifier.fillMaxWidth()) {
+    Card(colors = CardDefaults.cardColors(containerColor = Dorado.copy(alpha = 0.16f)), modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(14.dp)) {
             Text(texto, style = MaterialTheme.typography.bodyMedium)
             accion()

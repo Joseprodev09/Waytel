@@ -8,6 +8,15 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.filled.Campaign
+import androidx.compose.material.icons.filled.Directions
+import androidx.compose.material.icons.filled.Explore
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
@@ -45,6 +54,7 @@ fun AppWaytel(vm: RutasViewModel) {
     var permiso by remember { mutableStateOf(tienePermiso(contexto)) }
     var eligiendoDestino by rememberSaveable { mutableStateOf(false) }
     var eligiendoOrigen by rememberSaveable { mutableStateOf(false) }
+    var pestana by rememberSaveable { mutableStateOf(Pestana.RUMBO) }
 
     fun obtenerUbicacion() {
         vm.setBuscandoGps(true)
@@ -80,16 +90,45 @@ fun AppWaytel(vm: RutasViewModel) {
             alVolver = { eligiendoDestino = false },
         )
     } else {
-        PantallaPlan(
-            estado = estado,
-            permisoUbicacion = permiso,
-            alElegirDestino = { eligiendoDestino = true },
-            alCambiarOrigen = { eligiendoOrigen = true },
-            alPedirPermiso = {
-                pedirPermiso.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
+        Scaffold(
+            contentWindowInsets = WindowInsets(0, 0, 0, 0),
+            bottomBar = {
+                NavigationBar {
+                    Pestana.entries.forEach { p ->
+                        NavigationBarItem(
+                            selected = pestana == p,
+                            onClick = { pestana = p },
+                            icon = { Icon(p.icono, contentDescription = null) },
+                            label = { Text(stringResource(p.titulo)) },
+                        )
+                    }
+                }
             },
-            alSeleccionar = vm::seleccionar,
-        )
+        ) { relleno ->
+            val m = Modifier.padding(relleno)
+            when (pestana) {
+                Pestana.RUMBO -> PantallaPlan(
+                    estado = estado,
+                    permisoUbicacion = permiso,
+                    alElegirDestino = { eligiendoDestino = true },
+                    alCambiarOrigen = { eligiendoOrigen = true },
+                    alPedirPermiso = {
+                        pedirPermiso.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
+                    },
+                    alSeleccionar = vm::seleccionar,
+                    modifier = m,
+                )
+                Pestana.EXPLORAR -> PantallaExplorar(
+                    estado = estado,
+                    alIr = {
+                        vm.elegirDestino(it)
+                        pestana = Pestana.RUMBO
+                    },
+                    modifier = m,
+                )
+                Pestana.AVISOS -> PantallaAvisos(estado, modifier = m)
+            }
+        }
     }
 
     if (eligiendoOrigen) {
@@ -106,6 +145,13 @@ fun AppWaytel(vm: RutasViewModel) {
             alCerrar = { eligiendoOrigen = false },
         )
     }
+}
+
+/** Pestañas de Áurea Ciudad: cómo llegar (Áurea Rumbo), explorar (Áurea Encuentro) y avisos (Áurea Pulso). */
+enum class Pestana(val titulo: Int, val icono: ImageVector) {
+    RUMBO(R.string.tab_rumbo, Icons.Filled.Directions),
+    EXPLORAR(R.string.tab_explorar, Icons.Filled.Explore),
+    AVISOS(R.string.tab_avisos, Icons.Filled.Campaign),
 }
 
 /** Lista para cambiar el punto de partida: la ubicación actual o un lugar conocido de la ciudad. */

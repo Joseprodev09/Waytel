@@ -16,9 +16,10 @@ data class EstacionJson(
     val nombre: String,
     val lat: Double,
     val lon: Double,
-    /** "hotel" en las paradas frente a hoteles; "tarjeta" en los puntos de venta. */
+    /** "estacion", "hotel" (paradero frente a un hotel) o "aprox" (paradero aproximado). */
     val tipo: String? = null,
-    val hoteles: List<String> = emptyList(),
+    /** real, estimado, simulado o pendiente (de verificación). */
+    val fuente: String = "real",
     val tarjeta: TarjetaJson? = null,
 )
 
@@ -32,6 +33,64 @@ data class TarjetaJson(
 )
 
 @Serializable
+data class ArchivoCorredores(val corredores: List<CorredorJson>)
+
+@Serializable
+data class CorredorJson(
+    val codigo: String,
+    val color: String,
+    val texto: String,
+    val nombre: Map<String, String>,
+    val descripcion: Map<String, String>,
+    /** Puntos de referencia del corredor: sirven para saber qué señal seguir cerca de un lugar. */
+    val anclas: List<List<Double>>,
+)
+
+@Serializable
+data class ArchivoEncuentro(val puntos: List<PuntoEncuentroJson>)
+
+@Serializable
+data class PuntoEncuentroJson(
+    val codigo: String,
+    val nombre: String,
+    val lat: Double,
+    val lon: Double,
+    /** basic, plus o smart */
+    val nivel: String,
+    /** info, agua, sanitarios, descanso, asistencia, tarjeta, residuos */
+    val servicios: List<String>,
+    val horario: String,
+    val fuente: String = "simulado",
+)
+
+@Serializable
+data class ArchivoComercios(val comercios: List<ComercioJson>)
+
+@Serializable
+data class ComercioJson(
+    val nombre: String,
+    val lat: Double,
+    val lon: Double,
+    val categoria: String,
+    val descripcion: Map<String, String>,
+    val fuente: String = "simulado",
+)
+
+@Serializable
+data class ArchivoAvisos(val avisos: List<AvisoJson>)
+
+@Serializable
+data class AvisoJson(
+    val id: String,
+    /** servicio, clima, restriccion o evento */
+    val tipo: String,
+    val fuente: String,
+    val titulo: Map<String, String>,
+    val texto: Map<String, String>,
+    val fecha: String,
+)
+
+@Serializable
 data class ArchivoRutas(val rutas: List<RutaJson>)
 
 @Serializable
@@ -41,6 +100,7 @@ data class RutaJson(
     val destino: String,
     val color: String,
     val corredor: String? = null,
+    val fuente: String = "real",
     val estaciones: List<String>,
     val trazado: List<PuntoJson>,
     val opera: Map<String, String> = emptyMap(),
@@ -66,13 +126,70 @@ data class LugarJson(val nombre: String, val lat: Double, val lon: Double, val t
 
 data class LatLon(val lat: Double, val lon: Double)
 
+/** De dónde sale un dato: la app siempre lo muestra para no confundir lo real con lo simulado. */
+enum class Fuente {
+    REAL, ESTIMADO, SIMULADO, PENDIENTE;
+
+    companion object {
+        fun de(texto: String?): Fuente = when (texto?.lowercase()) {
+            "estimado" -> ESTIMADO
+            "simulado" -> SIMULADO
+            "pendiente" -> PENDIENTE
+            else -> REAL
+        }
+    }
+}
+
 data class Estacion(
     val id: String,
     val nombre: String,
     val pos: LatLon,
     val esParadaHotel: Boolean,
+    /** Paradero ubicado de forma aproximada (sin dato oficial). */
+    val esAproximada: Boolean,
+    val fuente: Fuente,
     val tarjeta: TarjetaJson?,
 )
+
+/** Corredor de orientación B01–B05: indica qué señalización seguir, no es una ruta de bus. */
+data class Corredor(
+    val codigo: String,
+    val color: Long,
+    val colorTexto: Long,
+    val nombre: Map<String, String>,
+    val descripcion: Map<String, String>,
+    val anclas: List<LatLon>,
+)
+
+data class PuntoEncuentro(
+    val codigo: String,
+    val nombre: String,
+    val pos: LatLon,
+    val nivel: String,
+    val servicios: List<String>,
+    val horario: String,
+    val fuente: Fuente,
+)
+
+data class Comercio(
+    val nombre: String,
+    val pos: LatLon,
+    val categoria: String,
+    val descripcion: Map<String, String>,
+    val fuente: Fuente,
+)
+
+data class Aviso(
+    val id: String,
+    val tipo: String,
+    val fuente: Fuente,
+    val titulo: Map<String, String>,
+    val texto: Map<String, String>,
+    val fecha: String,
+)
+
+/** Lugar donde se compra o recarga la tarjeta del bus. */
+data class PuntoTarjeta(val nombre: String, val pos: LatLon, val fuente: Fuente)
 
 /** Una parada dentro de una ruta: [s] son los metros recorridos desde el inicio de la ruta. */
 data class Parada(val estacion: Estacion, val s: Double, val indice: Int)
@@ -111,7 +228,7 @@ class Ruta(
     }
 }
 
-enum class TipoDestino { HOTEL, LUGAR }
+enum class TipoDestino { HOTEL, LUGAR, ENCUENTRO, COMERCIO }
 
 data class Destino(
     val nombre: String,
@@ -119,13 +236,25 @@ data class Destino(
     val tipo: TipoDestino,
     /** Dirección del hotel o tipo de lugar, para mostrar debajo del nombre. */
     val detalle: String?,
+    val fuente: Fuente = Fuente.REAL,
 )
 
-/** Todo lo que la app necesita para buscar rutas. */
+/** Todo lo que la app muestra: rutas, paradas, destinos, corredores, puntos Encuentro, comercios y avisos. */
 class Red(
     val rutas: List<Ruta>,
     val estaciones: List<Estacion>,
     val destinos: List<Destino>,
+    val corredores: List<Corredor>,
+    val encuentro: List<PuntoEncuentro>,
+    val comercios: List<Comercio>,
+    val avisos: List<Aviso>,
 ) {
-    val puntosTarjeta: List<Estacion> = estaciones.filter { it.tarjeta != null }
+    /** Taquillas reales de las estaciones y puntos Encuentro que venden la tarjeta. */
+    val puntosTarjeta: List<PuntoTarjeta> =
+        estaciones.filter { it.tarjeta != null }.distinctBy { it.id }.map { PuntoTarjeta(it.nombre, it.pos, it.fuente) } +
+            encuentro.filter { "tarjeta" in it.servicios }.map { PuntoTarjeta(it.nombre, it.pos, it.fuente) }
+
+    /** Corredor de orientación más cercano a un punto (el de la señalización que verá el visitante). */
+    fun corredorDe(pos: LatLon): Corredor? =
+        corredores.minByOrNull { c -> c.anclas.minOf { Geo.distancia(it, pos) } }
 }

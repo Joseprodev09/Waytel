@@ -10,6 +10,7 @@ import co.baq360.waytel.data.LatLon
 import co.baq360.waytel.data.Opcion
 import co.baq360.waytel.data.Planificador
 import co.baq360.waytel.data.Red
+import co.baq360.waytel.data.TextosDatos
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -23,11 +24,12 @@ data class Origen(val pos: LatLon, val nombre: String?, val esGps: Boolean)
 
 /** Puntos de partida para probar la app fuera de Barranquilla (o sin GPS). */
 val ORIGENES_PRUEBA = listOf(
-    "Aeropuerto Ernesto Cortissoz" to LatLon(10.88660, -74.77660),
     "Portal de Soledad" to LatLon(10.90742, -74.80030),
     "Estación Joe Arroyo" to LatLon(10.99467, -74.80772),
+    "Hotel El Prado" to LatLon(10.99916, -74.80031),
     "Zona hotelera norte (Calle 86)" to LatLon(11.00259, -74.82186),
     "Centro · Paseo Bolívar" to LatLon(10.98192, -74.77780),
+    "Aeropuerto Ernesto Cortissoz" to LatLon(10.88660, -74.77660),
 )
 
 data class EstadoUi(
@@ -70,7 +72,18 @@ class RutasViewModel(app: Application) : AndroidViewModel(app) {
     private fun cargarRed(): Red {
         val assets = getApplication<Application>().assets
         fun leer(nombre: String) = assets.open("data/$nombre.json").bufferedReader().use { it.readText() }
-        return ConstructorRed.construir(leer("estaciones"), leer("rutas"), leer("hoteles"), leer("lugares"))
+        return ConstructorRed.construir(
+            TextosDatos(
+                estaciones = leer("estaciones"),
+                rutas = leer("rutas"),
+                hoteles = leer("hoteles"),
+                lugares = leer("lugares"),
+                corredores = leer("corredores"),
+                encuentro = leer("encuentro"),
+                comercios = leer("comercios"),
+                avisos = leer("avisos"),
+            ),
+        )
     }
 
     fun setBuscandoGps(b: Boolean) = _estado.update { it.copy(buscandoGps = b) }

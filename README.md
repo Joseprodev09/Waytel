@@ -1,26 +1,37 @@
-# Waytel
+# Waytel · Áurea Ciudad
 
-App Android (Kotlin + Jetpack Compose) del programa **Barranquilla 360 (BAQ360)**.
-Toma tu ubicación actual y te dice qué ruta de bus te sirve para llegar a tu hotel o a un
-lugar turístico de Barranquilla: dónde subir, dónde bajar, cuánto caminar y dónde comprar
-o recargar la tarjeta del bus.
+App Android (Kotlin + Jetpack Compose) de **BAQ ÁUREA**, el programa del equipo Jesús Effect para el
+reto QUIJAM 2034. Es la parte pública, **Áurea Ciudad**: toma tu ubicación actual y te dice qué ruta de
+Transmetro te sirve para llegar a tu hotel o a un lugar turístico, dónde conseguir la tarjeta del bus y
+dónde hay hidratación, sanitarios, descanso y asistencia.
 
-## Qué hace
+*La Puerta de Oro hacia el mundo.*
 
-1. **Tu ubicación**: pide permiso de ubicación y la usa como punto de partida.
-   Si estás fuera de Barranquilla (o sin GPS) puedes elegir un punto de partida de prueba:
-   Aeropuerto, Portal de Soledad, estación Joe Arroyo, zona hotelera norte o Centro.
-2. **Destino**: buscas un hotel o lugar turístico (con o sin tildes); los más cercanos salen primero.
-3. **Cómo llegar**: hasta 4 opciones ordenadas por tiempo total:
-   - directas, con 1 transbordo o, para destinos lejanos, con 2;
-   - si el destino está cerca, también "Ve caminando";
-   - cuando dos rutas hacen el mismo tramo se muestran juntas ("R1 o B1").
-4. **Detalle**: pasos a pie y en bus, paradas intermedias, horario de la ruta y el
-   **punto de tarjeta** donde comprarla o recargarla antes de subir (en el bus no se paga en efectivo).
-5. **Mapa** (Google Maps): tramos a pie punteados, tramos en bus con el color de la ruta,
-   paradas de subida y bajada, y punto de tarjeta.
+## Pestañas
 
-Idiomas: español, inglés y portugués (según el idioma del teléfono).
+| Pestaña | Pilar | Qué hace |
+|---|---|---|
+| **Cómo llegar** | Áurea Rumbo | Desde tu ubicación (o un punto de partida de prueba) hasta un hotel o lugar: opciones directas o con transbordo, pasos a pie y en bus, el corredor de orientación (B01–B05) que debes seguir y el punto de tarjeta. Si Transmetro no llega (aeropuerto, Puerto Colombia) no inventa una ruta: indica la parada más cercana y el corredor. |
+| **Explorar** | Áurea Encuentro | Mapa y lista por capas: puntos Encuentro (Basic, Plus, Smart) con sus servicios y horario, hoteles, lugares, comercios locales y corredores. Cada elemento tiene "Cómo llegar". |
+| **Avisos** | Áurea Pulso | Avisos y restricciones publicados desde Áurea Pulso (servicio, clima, restricciones, eventos). |
+
+Idiomas: español e inglés (según el idioma del teléfono). No requiere registro.
+
+## Qué es real y qué no
+
+Cada dato muestra su fuente con una etiqueta:
+
+| Etiqueta | Qué incluye |
+|---|---|
+| **Dato real** | Rutas R1, B1, S1, GM, M, VM, A9-3 y A9-4 y estaciones troncales (OpenStreetMap); taquillas de las estaciones; hoteles y lugares |
+| **Estimado** | Tiempos de viaje (no hay información en tiempo real) |
+| **Pendiente de verificación** | Paraderos de las alimentadoras (no están en OpenStreetMap: se ubicaron cerca de lugares, hoteles y cruces) y sus horarios |
+| **Simulado** | Puntos Áurea Encuentro, comercios vinculados y algunos avisos de demostración |
+
+Los corredores **B01–B05** son señalización de orientación territorial, **no rutas nuevas de bus**:
+B01 Aeropuerto · B02 Estadio · B03 Ciudad · B04 Costa · B05 Región.
+
+El portal administrativo (Áurea Pulso: simulador, gestión de soluciones y territorio) no está en esta app.
 
 ## Abrir y ejecutar
 
@@ -38,30 +49,38 @@ Idiomas: español, inglés y portugués (según el idioma del teléfono).
 
 Pruebas del buscador de rutas: `./gradlew test`.
 
+Puntos de partida de prueba (tocando **Cambiar**): Portal de Soledad, Joe Arroyo, Hotel El Prado, zona hotelera norte, Centro y Aeropuerto.
+
 ## Estructura
 
 ```
 app/src/main/
-├── assets/data/             Datos copiados de la web BAQ360 (data/*.json)
-│   ├── estaciones.json      Paradas, paradas frente a hoteles y puntos de tarjeta
-│   ├── rutas.json           Recorridos sobre calles reales y paradas de cada ruta
-│   ├── hoteles.json
-│   └── lugares.json
+├── assets/data/               Datos (ver "Qué es real y qué no")
+│   ├── rutas.json             Rutas reales de Transmetro con su recorrido y paradas
+│   ├── estaciones.json        Estaciones, paraderos y taquillas
+│   ├── hoteles.json, lugares.json
+│   ├── corredores.json        Corredores de orientación B01–B05
+│   ├── encuentro.json         Puntos Áurea Encuentro
+│   ├── comercios.json
+│   └── avisos.json
 └── java/co/baq360/waytel/
     ├── MainActivity.kt
-    ├── data/                Lógica sin Android (se prueba con JUnit)
-    │   ├── Modelos.kt       Formato de los JSON y modelo de la app
-    │   ├── Geo.kt           Distancias en metros
-    │   ├── ConstructorRed.kt  JSON → rutas con sus paradas ubicadas sobre el trazado
-    │   └── Planificador.kt  Búsqueda de opciones (directas y con transbordo)
+    ├── data/                  Lógica sin Android (se prueba con JUnit)
+    │   ├── Modelos.kt         Formato de los JSON, fuentes de datos y modelo
+    │   ├── Geo.kt             Distancias en metros
+    │   ├── ConstructorRed.kt  JSON → red de rutas, destinos, corredores, puntos y avisos
+    │   └── Planificador.kt    Búsqueda de opciones (directas y con transbordo)
     └── ui/
-        ├── AppWaytel.kt     Permiso y lectura de la ubicación, navegación
-        ├── PantallaPlan.kt  Mapa + origen, destino y opciones
-        ├── TarjetaOpcion.kt Resumen y pasos de cada opción
-        ├── PantallaDestino.kt  Buscador de hoteles y lugares
-        ├── Mapa.kt          Dibujo del viaje en Google Maps
+        ├── AppWaytel.kt       Ubicación, pestañas y navegación
+        ├── PantallaPlan.kt    Cómo llegar (mapa + opciones)
+        ├── TarjetaOpcion.kt   Resumen y pasos de cada opción
+        ├── PantallaDestino.kt Buscador de hoteles y lugares
+        ├── PantallaExplorar.kt  Capas: Encuentro, hoteles, lugares, comercios, corredores
+        ├── PantallaAvisos.kt
+        ├── Mapa.kt            Dibujo del viaje en Google Maps
+        ├── Comunes.kt         Marca, etiqueta de fuente, código de corredor
         ├── RutasViewModel.kt
-        └── Tema.kt          Colores BAQ360
+        └── Tema.kt            Colores BAQ ÁUREA
 ```
 
 ## Cómo se calculan los tiempos
@@ -80,10 +99,11 @@ No hay información de buses en tiempo real.
 
 ## Actualizar los datos
 
-Los archivos de `app/src/main/assets/data/` son los mismos de la carpeta `data/` de la web
-BAQ360. Si cambian allá, cópialos aquí y vuelve a compilar.
+Los archivos de `app/src/main/assets/data/` se pueden editar a mano; vuelve a compilar después.
+Las rutas vienen de las relaciones de OpenStreetMap 2382291 (R1), 2382289 (B1), 2382290 (S1),
+17808836 (GM), 17808888 (M), 17808915 (VM), 6049076 (A9-3) y 6049077 (A9-4).
 
 ## Créditos
 
 Mapa © Google. Recorridos sobre calles de OpenStreetMap (© colaboradores de OpenStreetMap, ODbL).
-Proyecto del equipo Jesús Effect para el reto QUIJAM 2034 (escenario hipotético).
+BAQ ÁUREA · Equipo Jesús Effect · QUIJAM 2034 (escenario hipotético).

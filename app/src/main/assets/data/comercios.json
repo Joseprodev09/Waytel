@@ -1,0 +1,71 @@
+{
+ "nota": "Comercios de demostración (simulados): ejemplos de establecimientos que se vincularían de forma voluntaria.",
+ "comercios": [
+  {
+   "nombre": "Artesanías del Carnaval",
+   "lat": 10.9925,
+   "lon": -74.7884,
+   "categoria": "artesanias",
+   "descripcion": {
+    "es": "Máscaras y artesanías de Carnaval",
+    "en": "Carnival masks and crafts"
+   },
+   "fuente": "simulado"
+  },
+  {
+   "nombre": "Cocina típica de Barrio Abajo",
+   "lat": 10.989,
+   "lon": -74.785,
+   "categoria": "restaurante",
+   "descripcion": {
+    "es": "Comida costeña tradicional",
+    "en": "Traditional Caribbean food"
+   },
+   "fuente": "simulado"
+  },
+  {
+   "nombre": "Kiosco del Malecón",
+   "lat": 11.016,
+   "lon": -74.79,
+   "categoria": "comida",
+   "descripcion": {
+    "es": "Bebidas y comida rápida frente al río",
+    "en": "Drinks and snacks by the river"
+   },
+   "fuente": "simulado"
+  },
+  {
+   "nombre": "Café del Centro histórico",
+   "lat": 10.9825,
+   "lon": -74.779,
+   "categoria": "cafe",
+   "descripcion": {
+    "es": "Café y postres locales",
+    "en": "Coffee and local desserts"
+   },
+   "fuente": "simulado"
+  },
+  {
+   "nombre": "Pescados del Muelle",
+   "lat": 10.9895,
+   "lon": -74.9575,
+   "categoria": "restaurante",
+   "descripcion": {
+    "es": "Pescado frito y mariscos",
+    "en": "Fried fish and seafood"
+   },
+   "fuente": "simulado"
+  },
+  {
+   "nombre": "Recuerdos Ventana al Mundo",
+   "lat": 11.0328,
+   "lon": -74.8305,
+   "categoria": "recuerdos",
+   "descripcion": {
+    "es": "Souvenirs de Barranquilla",
+    "en": "Barranquilla souvenirs"
+   },
+   "fuente": "simulado"
+  }
+ ]
+}
