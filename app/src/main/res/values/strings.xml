@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Waytel</string>
+    <string name="eslogan">Tu ruta en Barranquilla</string>
+    <string name="desde">Desde</string>
+    <string name="tu_ubicacion">Tu ubicación</string>
+    <string name="buscando_ubicacion">Buscando tu ubicación…</string>
+    <string name="cambiar">Cambiar</string>
+    <string name="a_donde">¿A dónde vas?</string>
+    <string name="elegir_destino">Elige un hotel o un lugar turístico</string>
+    <string name="buscar_hint">Busca un hotel o lugar</string>
+    <string name="filtro_todos">Todos</string>
+    <string name="filtro_hoteles">Hoteles</string>
+    <string name="filtro_lugares">Lugares</string>
+    <string name="sin_permiso">Activa la ubicación para saber desde dónde sales.</string>
+    <string name="permitir">Permitir ubicación</string>
+    <string name="fuera_ciudad">Estás fuera de Barranquilla. Elige un punto de partida:</string>
+    <string name="origen_titulo">¿Desde dónde sales?</string>
+    <string name="usar_mi_ubicacion">Usar mi ubicación actual</string>
+    <string name="como_llegar">Cómo llegar</string>
+    <string name="sin_opciones">No encontramos una ruta cerca de ti. Prueba con otro punto de partida.</string>
+    <string name="minutos">%1$d min</string>
+    <string name="a_pie_min">%1$d min a pie</string>
+    <string name="directo">Directo</string>
+    <string name="un_transbordo">1 transbordo</string>
+    <string name="ve_caminando">Ve caminando</string>
+    <string name="mejor_opcion">Mejor opción</string>
+    <string name="paso_caminar">Camina %1$d min (%2$d m) hasta %3$s</string>
+    <string name="paso_subir">Toma la %1$s hacia %2$s</string>
+    <string name="paso_subir_en">Sube en %1$s · espera aprox. %2$d min</string>
+    <string name="paso_bajar">Bájate en %1$s · %2$d paradas · %3$d min</string>
+    <string name="o">o</string>
+    <string name="llegas">Llegas a %1$s</string>
+    <string name="ver_paradas">Ver paradas</string>
+    <string name="ocultar_paradas">Ocultar paradas</string>
+    <string name="tarjeta_titulo">Tarjeta para el bus</string>
+    <string name="tarjeta_aqui">Compra o recarga tu tarjeta en %1$s, donde subes.</string>
+    <string name="tarjeta_cerca">Compra o recarga tu tarjeta en %1$s (a %2$d min a pie) antes de subir.</string>
+    <string name="sin_efectivo">En el bus no se paga en efectivo.</string>
+    <string name="opera">Opera</string>
+    <string name="horario">Horario</string>
+    <string name="estimado">Tiempos estimados, sin información en tiempo real.</string>
+    <string name="acerca">Acerca de Waytel</string>
+    <string name="acerca_texto">Waytel es parte del programa Barranquilla 360 (BAQ360) para el reto QUIJAM 2034. Te dice qué ruta tomar desde donde estás hasta tu hotel o un lugar turístico, y dónde conseguir la tarjeta del bus.\n\nLos tiempos son estimados. Mapa © Google. Recorridos sobre calles de OpenStreetMap (© colaboradores de OpenStreetMap, ODbL).</string>
+    <string name="cerrar">Cerrar</string>
+    <string name="volver">Volver</string>
+    <string name="cargando">Cargando rutas…</string>
+    <string name="error_datos">No se pudieron cargar las rutas.</string>
+    <string name="a_km">a %1$s km</string>
+    <string name="tipo_estadio">Estadio</string>
+    <string name="tipo_lugar">Lugar turístico</string>
+    <string name="hotel">Hotel</string>
+    <string name="n_transbordos">%1$d transbordos</string>
+</resources>

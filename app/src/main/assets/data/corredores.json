@@ -1,0 +1,55 @@
+{
+  "_fuente": "Documento «Barranquilla 360 · Sprint 2 · Plan operativo y prototipo», sección 05 (señalización y despliegue). Color + código + destino + pictograma; el color no sustituye señales oficiales.",
+  "corredores": [
+    {
+      "codigo": "B01",
+      "color": "#1565C0",
+      "texto": "#FFFFFF",
+      "nombre": {
+        "es": "AEROPUERTO",
+        "en": "AIRPORT"
+      },
+      "vias": "Llegadas · Calle 30 · Portal de Soledad"
+    },
+    {
+      "codigo": "B02",
+      "color": "#C62828",
+      "texto": "#FFFFFF",
+      "nombre": {
+        "es": "ESTADIO",
+        "en": "STADIUM"
+      },
+      "vias": "Murillo · accesos al Metro y retorno · Circunvalar"
+    },
+    {
+      "codigo": "B03",
+      "color": "#FBC02D",
+      "texto": "#17202A",
+      "nombre": {
+        "es": "CULTURA",
+        "en": "CULTURE"
+      },
+      "vias": "Centro · Barrio Abajo · Cra. 46/53 · Malecón"
+    },
+    {
+      "codigo": "B04",
+      "color": "#2E7D32",
+      "texto": "#FFFFFF",
+      "nombre": {
+        "es": "COSTA",
+        "en": "COAST"
+      },
+      "vias": "Cra. 51B · Vía al Mar · Puerto Colombia"
+    },
+    {
+      "codigo": "B05",
+      "color": "#7B1FA2",
+      "texto": "#FFFFFF",
+      "nombre": {
+        "es": "REGIÓN",
+        "en": "REGION"
+      },
+      "vias": "Prosperidad · Cordialidad · Troncal Caribe · terminales"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pin de ubicación naranja con un bus blanco, sobre fondo azul marino. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#E8700F"
+        android:pathData="M54,24c-12.7,0 -23,10.3 -23,23c0,17.3 23,37 23,37s23,-19.7 23,-37C77,34.3 66.7,24 54,24z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M44,36h20c2.2,0 4,1.8 4,4v14c0,1.1 -0.9,2 -2,2h-1v3c0,0.6 -0.4,1 -1,1h-2c-0.6,0 -1,-0.4 -1,-1v-3h-14v3c0,0.6 -0.4,1 -1,1h-2c-0.6,0 -1,-0.4 -1,-1v-3h-1c-1.1,0 -2,-0.9 -2,-2V40C40,37.8 41.8,36 44,36zM44,40v7h20v-7H44zM46,50.5c-1.1,0 -2,0.9 -2,2s0.9,2 2,2s2,-0.9 2,-2S47.1,50.5 46,50.5zM62,50.5c-1.1,0 -2,0.9 -2,2s0.9,2 2,2s2,-0.9 2,-2S63.1,50.5 62,50.5z" />
+</vector>
