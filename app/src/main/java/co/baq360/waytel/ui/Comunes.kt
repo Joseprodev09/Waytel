@@ -1,6 +1,16 @@
 package co.baq360.waytel.ui
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.filled.Flight
+import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.filled.Map
+import androidx.compose.material.icons.filled.Waves
+import androidx.compose.material3.Icon
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Water
 import androidx.compose.material.icons.filled.Museum
@@ -54,22 +64,53 @@ fun Map<String, String>.enIdioma(idioma: String): String? = this[idioma] ?: this
 @Composable
 fun idioma(): String = LocalConfiguration.current.locales[0].language
 
-/** Marca BAQ ÁUREA · Áurea Ciudad con el eslogan. */
+/** Marca: logo ¡Ey, BAQ! con "Áurea Ciudad · La Puerta de Oro hacia el mundo". */
 @Composable
 fun Marca(modifier: Modifier = Modifier, claro: Boolean = false) {
-    Column(modifier) {
-        Text(
-            stringResource(R.string.marca),
-            color = Dorado,
-            fontWeight = FontWeight.Black,
-            letterSpacing = 2.sp,
-            style = MaterialTheme.typography.titleMedium,
+    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+        Image(
+            painterResource(R.drawable.logo_ey_baq),
+            contentDescription = stringResource(R.string.logo_descripcion),
+            modifier = Modifier.height(40.dp),
         )
-        Text(
-            "${stringResource(R.string.portal)} · ${stringResource(R.string.eslogan)}",
-            style = MaterialTheme.typography.labelSmall,
-            color = if (claro) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        Spacer(Modifier.width(8.dp))
+        Column {
+            Text(
+                stringResource(R.string.portal),
+                color = if (claro) Color.White else MaterialTheme.colorScheme.onSurface,
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Text(
+                stringResource(R.string.eslogan),
+                style = MaterialTheme.typography.labelSmall,
+                color = if (claro) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+/** Cambia la app entre español e inglés, sin depender del idioma del teléfono. */
+@Composable
+fun BotonIdioma(modifier: Modifier = Modifier) {
+    val contexto = LocalContext.current
+    val actual = idioma()
+    val otro = if (actual == "es") "en" else "es"
+    Surface(
+        onClick = { Idioma.cambiar(contexto, otro) },
+        shape = RoundedCornerShape(50),
+        color = MaterialTheme.colorScheme.surface,
+        shadowElevation = 4.dp,
+        modifier = modifier,
+    ) {
+        Row(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Filled.Language, contentDescription = stringResource(R.string.cambiar_idioma), modifier = Modifier.size(18.dp), tint = ColorRumbo)
+            Spacer(Modifier.width(4.dp))
+            Text(
+                if (actual == "es") "ES · en" else "EN · es",
+                fontWeight = FontWeight.Bold,
+                style = MaterialTheme.typography.labelLarge,
+            )
+        }
     }
 }
 
@@ -100,13 +141,24 @@ fun FuenteChip(fuente: Fuente, modifier: Modifier = Modifier) {
 @Composable
 fun CodigoCorredor(c: Corredor, conNombre: Boolean = false) {
     val texto = if (conNombre) "${c.codigo} · ${c.nombre.enIdioma(idioma()) ?: ""}" else c.codigo
-    Text(
-        texto,
-        color = Color(c.colorTexto),
-        fontWeight = FontWeight.Bold,
-        style = MaterialTheme.typography.labelMedium,
-        modifier = Modifier.background(Color(c.color), RoundedCornerShape(4.dp)).padding(horizontal = 6.dp, vertical = 2.dp),
-    )
+    Row(
+        Modifier.background(Color(c.color), RoundedCornerShape(6.dp)).padding(horizontal = 6.dp, vertical = 2.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        // Pictograma universal del corredor, para quien no lee español.
+        Icon(iconoCorredor(c.codigo), contentDescription = null, tint = Color(c.colorTexto), modifier = Modifier.size(14.dp))
+        Spacer(Modifier.width(3.dp))
+        Text(texto, color = Color(c.colorTexto), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium)
+    }
+}
+
+/** B01 aeropuerto, B02 estadio, B03 ciudad, B04 costa, B05 región. */
+fun iconoCorredor(codigo: String): ImageVector = when (codigo) {
+    "B01" -> Icons.Filled.Flight
+    "B02" -> Icons.Filled.SportsSoccer
+    "B03" -> Icons.Filled.LocationCity
+    "B04" -> Icons.Filled.Waves
+    else -> Icons.Filled.Map
 }
 
 /**

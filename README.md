@@ -9,12 +9,17 @@ dónde hay hidratación, sanitarios, descanso y asistencia.
 
 ## Dos modos
 
+**Diseño ¡Ey, BAQ!:** los colores salen del logo y cada uno tiene una función fija: azul = moverse,
+amarillo = tarjeta, verde = Encuentro (agua, sombra), rojo = avisos y contingencias, azul marino = textos.
+Títulos con Baloo 2 (licencia OFL, `res/font`). Los corredores llevan pictograma (✈ B01, ⚽ B02, ciudad B03,
+olas B04, mapa B05) y hay un botón **ES / EN** para cambiar el idioma dentro de la app.
+
 **Modo Ciudadano** (abierto, sin registro):
 
 | Pestaña | Pilar | Qué hace |
 |---|---|---|
-| **Cómo llegar** | Áurea Rumbo | Desde tu ubicación (o un punto de partida de prueba) hasta un hotel o lugar: opciones directas o con transbordo, pasos a pie y en bus, el corredor de orientación (B01–B05) y el punto de tarjeta. Botón **Cómo volver** (invierte origen y destino) y **Guía rápida Áurea Pass**. Muestra arriba los avisos de evento activo y de contingencia. Si Transmetro no llega (aeropuerto, Puerto Colombia) no inventa una ruta: indica la parada más cercana y el corredor. |
-| **Explorar** | Áurea Encuentro | Filtros por necesidad: **Agua**, **Baños**, **Sombra y descanso**, **Información bilingüe**, **Tarjetas** (taquillas reales y quioscos de tarjeta precargada), **Comercio local**, **Turismo**, **Circuitos Rumbo Explora** (Centro/Barrio Abajo, Gran Malecón, Puerto Mocho/Mallorquín, con transporte, aforo y horario), hoteles y corredores. Con un evento activo aparece **Evento** (puntos de articulación y lanzaderas). Cada punto Encuentro tiene ficha: nivel **Esencial / Integral / Inteligente**, estado (**Disponible / Alta demanda / Contingencia**) y accesibilidad. |
+| **Cómo llegar** | Áurea Rumbo | Desde tu ubicación (o un punto de partida de prueba) hasta un hotel o lugar: opciones directas o con transbordo, pasos a pie y en bus, el corredor de orientación (B01–B05) y el punto de tarjeta. Botón **Cómo volver** (invierte origen y destino) y **Guía rápida Áurea Pass**. Al inicio: destinos con un toque, atajos a Agua, Tarjeta y Paradas, y "¿Por qué ir en Transmetro?". En cada viaje muestra los puntos Encuentro en el camino. Muestra arriba los avisos de evento activo y de contingencia. Si Transmetro no llega (aeropuerto, Puerto Colombia) no inventa una ruta: indica la parada más cercana y el corredor. |
+| **Explorar** | Áurea Encuentro | Filtros por necesidad: **Paradas** (todas las paradas con las rutas que pasan), **Agua**, **Baños**, **Sombra y descanso**, **Información bilingüe**, **Tarjetas** (taquillas reales y quioscos de tarjeta precargada), **Comercio local**, **Turismo**, **Circuitos Rumbo Explora** (Centro/Barrio Abajo, Gran Malecón, Puerto Mocho/Mallorquín, con transporte, aforo y horario), hoteles y corredores. Con un evento activo aparece **Evento** (puntos de articulación y lanzaderas). Cada punto Encuentro tiene ficha: nivel **Esencial / Integral / Inteligente**, estado (**Disponible / Alta demanda / Contingencia**) y accesibilidad. |
 | **Avisos** | Áurea Pulso | Avisos y restricciones. Botón **Admin** para entrar al modo Gestión. |
 
 **Modo Gestión** (Áurea Pulso, con usuario y contraseña):
@@ -53,7 +58,7 @@ Cada dato muestra su fuente con una etiqueta:
 | **Dato real** | Rutas R1, B1, S1, GM, M, VM, A9-3 y A9-4 y estaciones troncales (OpenStreetMap); taquillas de las estaciones; hoteles y lugares |
 | **Estimado** | Tiempos de viaje (no hay información en tiempo real) |
 | **Pendiente de verificación** | Paraderos de las alimentadoras (no están en OpenStreetMap: se ubicaron cerca de lugares, hoteles y cruces) y sus horarios |
-| **Simulado** | Puntos Áurea Encuentro (ubicación, nivel, estado, accesibilidad), hidratación, quioscos de tarjeta precargada, comercios vinculados, puntos de articulación de evento, aforos de los circuitos, capacidades del simulador, rutas alternas de contingencia y algunos avisos de demostración |
+| **Simulado** | Puntos Áurea Encuentro, incluidas las 10 **Paradas Áurea** en paradas intermedias de las rutas (ubicación, nivel, estado, accesibilidad), hidratación, quioscos de tarjeta precargada, comercios vinculados, puntos de articulación de evento, aforos de los circuitos, capacidades del simulador, rutas alternas de contingencia y algunos avisos de demostración |
 
 Los corredores **B01–B05** son señalización de orientación territorial, **no rutas nuevas de bus**:
 B01 Aeropuerto · B02 Estadio · B03 Ciudad · B04 Costa · B05 Región.
@@ -94,6 +99,7 @@ app/src/main/
     │   ├── Modelos.kt         Formato de los JSON, fuentes de datos y modelo
     │   ├── Geo.kt             Distancias en metros
     │   ├── ConstructorRed.kt  JSON → red de rutas, destinos, corredores, puntos y avisos
+    │   ├── Movilidad.kt       Rutas que pasan por cada parada
     │   ├── Planificador.kt    Búsqueda de opciones (directas y con transbordo)
     │   └── Simulador.kt       Simulador ida/retorno, acciones sugeridas y brecha restante
     └── ui/

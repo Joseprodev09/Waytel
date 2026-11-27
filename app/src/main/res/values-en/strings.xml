@@ -10,7 +10,7 @@
     <string name="tu_ubicacion">Your location</string>
     <string name="buscando_ubicacion">Finding your location…</string>
     <string name="cambiar">Change</string>
-    <string name="a_donde">Where are you going?</string>
+    <string name="a_donde">Hey! Where to?</string>
     <string name="elegir_destino">Pick a hotel or a tourist spot</string>
     <string name="buscar_hint">Search a hotel or place</string>
     <string name="filtro_todos">All</string>
@@ -204,4 +204,22 @@
     <string name="cont_nota">Turning on a contingency posts the notice with the alternate route and marks the corridor ⚠ on the map.</string>
     <string name="cont_arroyo">Flash flood / heavy rain</string>
     <string name="cont_cierre">Road closure</string>
+    <string name="logo_descripcion">¡Ey, BAQ! logo</string>
+    <string name="cambiar_idioma">Change language</string>
+    <string name="capa_paradas">Bus stops</string>
+    <string name="rutas_que_pasan">Routes</string>
+    <string name="ubicacion_aproximada">approximate location</string>
+    <string name="inicio_rapido">One-tap destinations</string>
+    <string name="mi_hotel">My hotel</string>
+    <string name="atajo_agua">Water nearby</string>
+    <string name="atajo_tarjeta">Top up card</string>
+    <string name="atajo_paradas">Bus stops</string>
+    <string name="por_que_titulo">Why ride Transmetro?</string>
+    <string name="por_que_carril">Dedicated bus lane on the trunk line: no traffic jams.</string>
+    <string name="por_que_parqueo">No hunting for parking at the stadium, the riverfront or downtown.</string>
+    <string name="por_que_tarjeta">One card for every route. How to use it: Áurea Pass guide.</string>
+    <string name="beneficio_carro">One car fewer on the road</string>
+    <string name="beneficio_texto">No hunting for parking and no driving in traffic.</string>
+    <string name="beneficio_en_camino">Encuentro points along your way (shade, water, info):</string>
+    <string name="por_que_paradas">Áurea Stops with shade, water and information along the routes.</string>
 </resources>

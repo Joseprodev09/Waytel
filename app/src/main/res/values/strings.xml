@@ -11,7 +11,7 @@
     <string name="tu_ubicacion">Tu ubicación</string>
     <string name="buscando_ubicacion">Buscando tu ubicación…</string>
     <string name="cambiar">Cambiar</string>
-    <string name="a_donde">¿A dónde vas?</string>
+    <string name="a_donde">¡Ey! ¿A dónde vas?</string>
     <string name="elegir_destino">Elige un hotel o un lugar turístico</string>
     <string name="buscar_hint">Busca un hotel o lugar</string>
     <string name="filtro_todos">Todos</string>
@@ -205,4 +205,22 @@
     <string name="cont_nota">Al activar una contingencia se publica el aviso con la ruta alterna y el corredor se marca ⚠ en el mapa.</string>
     <string name="cont_arroyo">Arroyo / lluvia fuerte</string>
     <string name="cont_cierre">Cierre vial</string>
+    <string name="logo_descripcion">Logo ¡Ey, BAQ!</string>
+    <string name="cambiar_idioma">Cambiar idioma</string>
+    <string name="capa_paradas">Paradas</string>
+    <string name="rutas_que_pasan">Rutas</string>
+    <string name="ubicacion_aproximada">ubicación aproximada</string>
+    <string name="inicio_rapido">Destinos con un toque</string>
+    <string name="mi_hotel">Mi hotel</string>
+    <string name="atajo_agua">Agua cerca</string>
+    <string name="atajo_tarjeta">Recargar tarjeta</string>
+    <string name="atajo_paradas">Paradas</string>
+    <string name="por_que_titulo">¿Por qué ir en Transmetro?</string>
+    <string name="por_que_carril">Carril exclusivo en la troncal: el bus no se queda en el trancón.</string>
+    <string name="por_que_parqueo">Sin buscar parqueadero en el Estadio, el Malecón o el Centro.</string>
+    <string name="por_que_tarjeta">Una sola tarjeta para todas las rutas. Cómo usarla: Guía Áurea Pass.</string>
+    <string name="beneficio_carro">Un carro menos en la vía</string>
+    <string name="beneficio_texto">Sin buscar parqueadero y sin manejar en el trancón.</string>
+    <string name="beneficio_en_camino">Puntos Encuentro en tu camino (sombra, agua, info):</string>
+    <string name="por_que_paradas">Paradas Áurea con sombra, agua e información a lo largo de las rutas.</string>
 </resources>

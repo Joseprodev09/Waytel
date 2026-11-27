@@ -6,6 +6,7 @@ import co.baq360.waytel.data.EstadoAccion
 import co.baq360.waytel.data.Fuente
 import co.baq360.waytel.data.LatLon
 import co.baq360.waytel.data.Planificador
+import co.baq360.waytel.data.rutasPorParada
 import co.baq360.waytel.data.Red
 import co.baq360.waytel.data.Sentido
 import co.baq360.waytel.data.Simulador
@@ -103,5 +104,11 @@ class PlanificadorTest {
         val acciones = Simulador.accionesSugeridas(r)
         assertEquals(r.deficit, Simulador.brechaRestante(r.deficit, acciones.map { it.copy(estado = EstadoAccion.RECURSO_CONFIRMADO) }))
         assertEquals(0, Simulador.brechaRestante(r.deficit, acciones.map { it.copy(estado = EstadoAccion.VERIFICADA) }))
+    }
+
+    @Test
+    fun hayParadasAureaEnLasRutas() {
+        assertEquals(10, red.encuentro.count { it.nombre.startsWith("Parada Áurea") })
+        assertTrue(red.rutasPorParada().getValue("ps").any { it.id == "R1" })
     }
 }

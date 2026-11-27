@@ -1,5 +1,5 @@
 {
- "nota": "Red Áurea Encuentro de demostración, solo dentro del Distrito de Barranquilla: ubicaciones, servicios, horarios, accesibilidad y estado son simulados. Niveles: Esencial, Integral, Inteligente.",
+ "nota": "Red Áurea Encuentro de demostración, solo dentro del Distrito de Barranquilla: ubicaciones, servicios, horarios, accesibilidad y estado son simulados. Niveles: Esencial, Integral, Inteligente. Incluye Paradas Áurea: puntos de espera con sombra e información en paradas intermedias de las rutas.",
  "puntos": [
   {
    "codigo": "AE-003",
@@ -562,6 +562,194 @@
     "info"
    ],
    "horario": "7:00–22:00",
+   "fuente": "simulado",
+   "accesibilidad": [
+    "rampa"
+   ],
+   "estado": "disponible"
+  },
+  {
+   "codigo": "AE-037",
+   "nombre": "Parada Áurea · Buenos Aires",
+   "lat": 10.94202,
+   "lon": -74.79961,
+   "nivel": "integral",
+   "servicios": [
+    "info",
+    "sombra",
+    "descanso",
+    "agua",
+    "tarjeta"
+   ],
+   "horario": "5:00–22:00",
+   "fuente": "simulado",
+   "accesibilidad": [
+    "rampa"
+   ],
+   "estado": "disponible"
+  },
+  {
+   "codigo": "AE-038",
+   "nombre": "Parada Áurea · Chiquinquirá",
+   "lat": 10.9772,
+   "lon": -74.78782,
+   "nivel": "integral",
+   "servicios": [
+    "info",
+    "sombra",
+    "descanso",
+    "agua",
+    "tarjeta"
+   ],
+   "horario": "5:00–22:00",
+   "fuente": "simulado",
+   "accesibilidad": [
+    "rampa"
+   ],
+   "estado": "disponible"
+  },
+  {
+   "codigo": "AE-039",
+   "nombre": "Parada Áurea · Avenida Calle 72 con Carrera 66B",
+   "lat": 11.00578,
+   "lon": -74.79358,
+   "nivel": "esencial",
+   "servicios": [
+    "info",
+    "sombra",
+    "descanso",
+    "agua"
+   ],
+   "horario": "6:00–20:00",
+   "fuente": "simulado",
+   "accesibilidad": [
+    "rampa"
+   ],
+   "estado": "disponible"
+  },
+  {
+   "codigo": "AE-040",
+   "nombre": "Parada Áurea · Vía 40 (sur)",
+   "lat": 11.03103,
+   "lon": -74.80798,
+   "nivel": "esencial",
+   "servicios": [
+    "info",
+    "sombra",
+    "descanso"
+   ],
+   "horario": "6:00–20:00",
+   "fuente": "simulado",
+   "accesibilidad": [
+    "rampa"
+   ],
+   "estado": "disponible"
+  },
+  {
+   "codigo": "AE-041",
+   "nombre": "Parada Áurea · Vía 40 (norte)",
+   "lat": 11.03822,
+   "lon": -74.81999,
+   "nivel": "esencial",
+   "servicios": [
+    "info",
+    "sombra",
+    "descanso",
+    "agua"
+   ],
+   "horario": "6:00–20:00",
+   "fuente": "simulado",
+   "accesibilidad": [
+    "rampa"
+   ],
+   "estado": "disponible"
+  },
+  {
+   "codigo": "AE-042",
+   "nombre": "Parada Áurea · Autopista Circunvalar de la Prosperidad",
+   "lat": 11.03042,
+   "lon": -74.85517,
+   "nivel": "esencial",
+   "servicios": [
+    "info",
+    "sombra",
+    "descanso"
+   ],
+   "horario": "6:00–20:00",
+   "fuente": "simulado",
+   "accesibilidad": [
+    "rampa"
+   ],
+   "estado": "disponible"
+  },
+  {
+   "codigo": "AE-043",
+   "nombre": "Parada Áurea · Avenida Circunvalar con Carrera 22",
+   "lat": 11.0247,
+   "lon": -74.83512,
+   "nivel": "esencial",
+   "servicios": [
+    "info",
+    "sombra",
+    "descanso",
+    "agua"
+   ],
+   "horario": "6:00–20:00",
+   "fuente": "simulado",
+   "accesibilidad": [
+    "rampa"
+   ],
+   "estado": "disponible"
+  },
+  {
+   "codigo": "AE-044",
+   "nombre": "Parada Áurea · Avenida Circunvalar con Salida a Vía al Mar",
+   "lat": 11.01303,
+   "lon": -74.83986,
+   "nivel": "esencial",
+   "servicios": [
+    "info",
+    "sombra",
+    "descanso"
+   ],
+   "horario": "6:00–20:00",
+   "fuente": "simulado",
+   "accesibilidad": [
+    "rampa"
+   ],
+   "estado": "disponible"
+  },
+  {
+   "codigo": "AE-045",
+   "nombre": "Parada Áurea · Avenida Carrera 46 con Salida a Avenida Carrera 46",
+   "lat": 11.00771,
+   "lon": -74.83329,
+   "nivel": "esencial",
+   "servicios": [
+    "info",
+    "sombra",
+    "descanso",
+    "agua"
+   ],
+   "horario": "6:00–20:00",
+   "fuente": "simulado",
+   "accesibilidad": [
+    "rampa"
+   ],
+   "estado": "disponible"
+  },
+  {
+   "codigo": "AE-046",
+   "nombre": "Parada Áurea · NH Collection Barranquilla Royal",
+   "lat": 11.00394,
+   "lon": -74.81267,
+   "nivel": "esencial",
+   "servicios": [
+    "info",
+    "sombra",
+    "descanso"
+   ],
+   "horario": "6:00–20:00",
    "fuente": "simulado",
    "accesibilidad": [
     "rampa"

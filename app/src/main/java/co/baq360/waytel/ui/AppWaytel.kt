@@ -57,6 +57,7 @@ fun AppWaytel(vm: RutasViewModel) {
     var pestana by rememberSaveable { mutableStateOf(Pestana.RUMBO) }
     var pidiendoLogin by rememberSaveable { mutableStateOf(false) }
     var enAdmin by rememberSaveable { mutableStateOf(false) }
+    var capaExplorar by rememberSaveable { mutableStateOf(Capa.AGUA) }
 
     fun obtenerUbicacion() {
         vm.setBuscandoGps(true)
@@ -136,10 +137,17 @@ fun AppWaytel(vm: RutasViewModel) {
                     },
                     alSeleccionar = vm::seleccionar,
                     alInvertir = { vm.invertir(contexto.getString(R.string.tu_ubicacion)) },
+                    alElegirDestinoDirecto = vm::elegirDestino,
+                    alAbrirExplorar = {
+                        capaExplorar = it
+                        pestana = Pestana.EXPLORAR
+                    },
                     modifier = m,
                 )
                 Pestana.EXPLORAR -> PantallaExplorar(
                     estado = estado,
+                    capaPedida = capaExplorar,
+                    alCambiarCapa = { capaExplorar = it },
                     alIr = {
                         vm.elegirDestino(it)
                         pestana = Pestana.RUMBO

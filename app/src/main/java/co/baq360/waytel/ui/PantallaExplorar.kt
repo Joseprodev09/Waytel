@@ -42,13 +42,17 @@ import co.baq360.waytel.data.Fuente
 import co.baq360.waytel.data.LatLon
 import co.baq360.waytel.data.PuntoEncuentro
 import co.baq360.waytel.data.Red
+import co.baq360.waytel.data.rutasPorParada
 import co.baq360.waytel.data.TipoDestino
 
 /** Filtros de Explorar, por necesidad del visitante o del residente. */
-enum class Capa { AGUA, BANOS, SOMBRA, INFO, TARJETAS, COMERCIO, TURISMO, CIRCUITOS, HOTELES, CORREDORES, EVENTO }
+enum class Capa { AGUA, BANOS, SOMBRA, INFO, PARADAS, TARJETAS, COMERCIO, TURISMO, CIRCUITOS, HOTELES, CORREDORES, EVENTO }
+
+/** Nombre con el que empiezan los puntos Encuentro ubicados en paradas intermedias de las rutas. */
+const val PREFIJO_PARADA_AUREA = "Parada Áurea"
 
 /** Azul agua para los puntos de hidratación. */
-val ColorAgua = Color(0xFF0288D1)
+val ColorAgua = AzulRio
 
 /** Un elemento de la lista y del mapa de "Explorar". */
 private data class Elemento(
@@ -69,15 +73,20 @@ private data class Elemento(
  * si hay un evento activo, los puntos de articulación y lanzaderas.
  */
 @Composable
-fun PantallaExplorar(estado: EstadoUi, alIr: (Destino) -> Unit, modifier: Modifier = Modifier) {
+fun PantallaExplorar(
+    estado: EstadoUi,
+    capaPedida: Capa,
+    alCambiarCapa: (Capa) -> Unit,
+    alIr: (Destino) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val red = estado.red
-    var capa by rememberSaveable { mutableStateOf(Capa.AGUA) }
     // Elemento tocado en la lista: el mapa se acerca a él.
     var foco by remember { mutableStateOf<LatLon?>(null) }
     var circuitoFoco by rememberSaveable { mutableStateOf<String?>(null) }
     val lang = idioma()
     // Si el administrador apaga el evento, se vuelve a un filtro disponible.
-    if (capa == Capa.EVENTO && !estado.eventoActivo) capa = Capa.AGUA
+    val capa = if (capaPedida == Capa.EVENTO && !estado.eventoActivo) Capa.AGUA else capaPedida
     val capas = Capa.entries.filter { it != Capa.EVENTO || estado.eventoActivo }
 
     val nombresServicio = mapOf(
@@ -98,6 +107,8 @@ fun PantallaExplorar(estado: EstadoUi, alIr: (Destino) -> Unit, modifier: Modifi
     val lugarTexto = stringResource(R.string.tipo_lugar)
     val hotelTexto = stringResource(R.string.hotel)
     val taquillaTexto = stringResource(R.string.taquilla)
+    val rutasTexto = stringResource(R.string.rutas_que_pasan)
+    val aproxTexto = stringResource(R.string.ubicacion_aproximada)
     val nombresArticulacion = mapOf(
         "lanzadera" to stringResource(R.string.articulacion_lanzadera),
         "retorno" to stringResource(R.string.articulacion_retorno),
@@ -126,6 +137,18 @@ fun PantallaExplorar(estado: EstadoUi, alIr: (Destino) -> Unit, modifier: Modifi
                     e.pos, e.fuente, Destino(e.nombre, e.pos, TipoDestino.LUGAR, null, e.fuente),
                 )
             }
+        // Paradas de todas las rutas, con las rutas que pasan por cada una.
+        capa == Capa.PARADAS -> {
+            val porParada = red.rutasPorParada()
+            red.estaciones.filter { it.id in porParada }.distinctBy { it.id }.map { e ->
+                val rutas = porParada[e.id].orEmpty().joinToString(" · ") { it.id }
+                Elemento(
+                    "par-${e.id}", e.nombre,
+                    "$rutasTexto: $rutas" + if (e.esAproximada) " · $aproxTexto" else "",
+                    e.pos, e.fuente, Destino(e.nombre, e.pos, TipoDestino.LUGAR, null, e.fuente),
+                )
+            }
+        }
         capa == Capa.COMERCIO -> red.comercios.map { c ->
             Elemento(c.nombre, c.nombre, c.descripcion.enIdioma(lang) ?: c.categoria, c.pos, c.fuente, Destino(c.nombre, c.pos, TipoDestino.COMERCIO, c.categoria, c.fuente))
         }
@@ -148,6 +171,7 @@ fun PantallaExplorar(estado: EstadoUi, alIr: (Destino) -> Unit, modifier: Modifi
 
     val colorCapa = when (capa) {
         Capa.AGUA -> ColorAgua
+        Capa.PARADAS -> ColorRumbo
         Capa.BANOS, Capa.SOMBRA, Capa.INFO -> ColorEncuentro
         Capa.TARJETAS -> Dorado
         Capa.COMERCIO -> ColorPulso
@@ -177,6 +201,8 @@ fun PantallaExplorar(estado: EstadoUi, alIr: (Destino) -> Unit, modifier: Modifi
                     val color = if (c.codigo in estado.corredoresEnContingencia) ColorContingencia else Color(c.color)
                     c.anclas.forEach { a -> circulo(a, if (capa == Capa.CORREDORES) 700.0 else 600.0, color, if (capa == Capa.CORREDORES) 0.25f else 0.10f) }
                 }
+                // Paradas: el recorrido de cada ruta, para ver dónde para el bus.
+                if (capa == Capa.PARADAS) red?.rutas?.forEach { r -> linea(r.puntos, Color(r.color).copy(alpha = 0.6f), 4f) }
                 // Circuitos Rumbo Explora: los sitios unidos en el orden del recorrido.
                 if (capa == Capa.CIRCUITOS) {
                     circuitosMapa.forEach { c ->
@@ -188,7 +214,8 @@ fun PantallaExplorar(estado: EstadoUi, alIr: (Destino) -> Unit, modifier: Modifi
                 elementos.forEach { e ->
                     // Las taquillas reales se ven con borde azul oscuro; los puntos simulados con borde blanco.
                     punto(
-                        e.pos, colorCapa, 16f, e.titulo,
+                        e.pos, if (e.encuentro?.nombre?.startsWith(PREFIJO_PARADA_AUREA) == true) ColorEncuentro else colorCapa,
+                        if (capa == Capa.PARADAS) 11f else 16f, e.titulo,
                         borde = if (e.fuente == Fuente.REAL) AzulOscuro else Color.White,
                         cuadrado = capa == Capa.EVENTO,
                     )
@@ -198,8 +225,9 @@ fun PantallaExplorar(estado: EstadoUi, alIr: (Destino) -> Unit, modifier: Modifi
                 Modifier.statusBarsPadding().padding(12.dp),
                 shape = RoundedCornerShape(14.dp),
                 shadowElevation = 4.dp,
-                color = AzulOscuro,
-            ) { Marca(Modifier.padding(horizontal = 12.dp, vertical = 6.dp), claro = true) }
+                color = MaterialTheme.colorScheme.surface,
+            ) { Marca(Modifier.padding(horizontal = 10.dp, vertical = 4.dp)) }
+            BotonIdioma(Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(12.dp))
             LeyendaCorredores(
                 red?.corredores.orEmpty(),
                 Modifier.align(Alignment.BottomEnd).padding(8.dp),
@@ -222,7 +250,7 @@ fun PantallaExplorar(estado: EstadoUi, alIr: (Destino) -> Unit, modifier: Modifi
                             FilterChip(
                                 selected = capa == c,
                                 onClick = {
-                                    capa = c
+                                    alCambiarCapa(c)
                                     foco = null
                                     circuitoFoco = null
                                 },
@@ -234,6 +262,7 @@ fun PantallaExplorar(estado: EstadoUi, alIr: (Destino) -> Unit, modifier: Modifi
                                                 Capa.BANOS -> R.string.capa_banos
                                                 Capa.SOMBRA -> R.string.capa_sombra
                                                 Capa.INFO -> R.string.capa_info
+                                                Capa.PARADAS -> R.string.capa_paradas
                                                 Capa.TARJETAS -> R.string.capa_tarjetas
                                                 Capa.COMERCIO -> R.string.capa_comercios
                                                 Capa.TURISMO -> R.string.capa_lugares

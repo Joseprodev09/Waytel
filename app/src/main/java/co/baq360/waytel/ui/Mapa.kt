@@ -210,10 +210,13 @@ fun MapaViaje(estado: EstadoUi, opcion: Opcion?, modifier: Modifier = Modifier) 
         }
         if (opcion == null) {
             estado.red?.rutas?.forEach { r -> linea(r.puntos, Color(r.color).copy(alpha = 0.5f), 4f) }
-            // Sin viaje elegido: puntos de hidratación (azul) y de tarjeta precargada (dorado).
+            // Paradas de las rutas: puntos blancos pequeños con borde del color de la ruta.
+            estado.red?.rutas?.forEach { r -> r.paradas.forEach { punto(it.estacion.pos, Color.White, 7f, it.estacion.nombre, borde = Color(r.color)) } }
+            // Sin viaje elegido: Paradas Áurea (verde), hidratación (azul) y tarjeta precargada (dorado).
             estado.red?.encuentro?.forEach { p ->
                 when {
                     "tarjeta" in p.servicios -> punto(p.pos, Dorado, 12f, p.nombre)
+                    p.nombre.startsWith(PREFIJO_PARADA_AUREA) -> punto(p.pos, ColorEncuentro, 13f, p.nombre)
                     "agua" in p.servicios -> punto(p.pos, ColorAgua, 12f, p.nombre)
                 }
             }
