@@ -59,7 +59,7 @@ object ConstructorRed {
         val hoteles = hotelesJson.map { Destino(it.nombre, LatLon(it.lat, it.lon), TipoDestino.HOTEL, it.direccion) }
         val lugares = lugaresJson
             .filter { it.tipo != "arroyo" } // los arroyos son un peligro, no un destino
-            .map { Destino(it.nombre, LatLon(it.lat, it.lon), TipoDestino.LUGAR, it.tipo) }
+            .map { Destino(it.nombre, LatLon(it.lat, it.lon), TipoDestino.LUGAR, it.tipo, descripcion = it.descripcion) }
         val destinos = (hoteles.distinctBy { it.nombre } + lugares).sortedBy { it.nombre }
 
         val corredores = corredoresJson.map { c ->

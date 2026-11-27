@@ -79,11 +79,10 @@ fun PantallaExplorar(estado: EstadoUi, alIr: (Destino) -> Unit, modifier: Modifi
         "precargada" to stringResource(R.string.servicio_precargada),
         "residuos" to stringResource(R.string.servicio_residuos),
     )
-    val tipoLugar = mapOf(
-        "estadio" to stringResource(R.string.tipo_estadio),
-        "naturaleza" to stringResource(R.string.tipo_naturaleza),
-        "comercio" to stringResource(R.string.tipo_comercio),
-    )
+    val nombresTipoLugar = listOf(
+        "malecon", "museo", "monumento", "plaza", "parque", "iglesia", "teatro", "estadio",
+        "zoo", "historico", "naturaleza", "mirador", "barrio", "eventos", "comercio",
+    ).associateWith { nombreTipoLugar(it) }
     val lugarTexto = stringResource(R.string.tipo_lugar)
     val hotelTexto = stringResource(R.string.hotel)
     val taquillaTexto = stringResource(R.string.taquilla)
@@ -122,7 +121,9 @@ fun PantallaExplorar(estado: EstadoUi, alIr: (Destino) -> Unit, modifier: Modifi
             Elemento(it.nombre, it.nombre, it.detalle ?: hotelTexto, it.pos, it.fuente, it)
         }
         capa == Capa.LUGARES -> red.destinos.filter { it.tipo == TipoDestino.LUGAR }.map {
-            Elemento(it.nombre, it.nombre, tipoLugar[it.detalle] ?: lugarTexto, it.pos, it.fuente, it)
+            val tipo = nombresTipoLugar[it.detalle] ?: lugarTexto
+            val desc = it.descripcion.enIdioma(lang)
+            Elemento(it.nombre, it.nombre, if (desc != null) "$tipo · $desc" else tipo, it.pos, it.fuente, it)
         }
         capa == Capa.COMERCIOS -> red.comercios.map { c ->
             Elemento(c.nombre, c.nombre, c.descripcion.enIdioma(lang) ?: c.categoria, c.pos, c.fuente, Destino(c.nombre, c.pos, TipoDestino.COMERCIO, c.categoria, c.fuente))

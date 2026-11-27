@@ -15,7 +15,7 @@
     <string name="buscar_hint">Search a hotel or place</string>
     <string name="filtro_todos">All</string>
     <string name="filtro_hoteles">Hotels</string>
-    <string name="filtro_lugares">Places</string>
+    <string name="filtro_lugares">Tourism</string>
     <string name="sin_permiso">Turn on location so we know where you are starting from.</string>
     <string name="permitir">Allow location</string>
     <string name="fuera_ciudad">You are outside Barranquilla. Pick a starting point:</string>
@@ -55,7 +55,7 @@
     <string name="fuente_pendiente">Pending verification</string>
     <string name="capa_encuentro">Encuentro points</string>
     <string name="capa_hoteles">Hotels</string>
-    <string name="capa_lugares">Places</string>
+    <string name="capa_lugares">Tourist sites</string>
     <string name="capa_comercios">Shops</string>
     <string name="capa_corredores">Corridors</string>
     <string name="servicio_info">Information</string>
@@ -114,4 +114,16 @@
     <string name="admin_sin_avisos">You have not published any notices yet.</string>
     <string name="admin_borrar">Delete notice</string>
     <string name="admin_borrar_confirmar">The notice will no longer appear in the app. Delete it?</string>
+    <string name="tipo_malecon">Riverside promenade</string>
+    <string name="tipo_museo">Museum</string>
+    <string name="tipo_monumento">Monument</string>
+    <string name="tipo_plaza">Square</string>
+    <string name="tipo_parque">Park</string>
+    <string name="tipo_iglesia">Church</string>
+    <string name="tipo_teatro">Theatre</string>
+    <string name="tipo_zoo">Zoo</string>
+    <string name="tipo_historico">Heritage site</string>
+    <string name="tipo_mirador">Viewpoint</string>
+    <string name="tipo_barrio">Traditional neighbourhood</string>
+    <string name="tipo_eventos">Events centre</string>
 </resources>

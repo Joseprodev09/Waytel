@@ -15,7 +15,6 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Hotel
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.SportsSoccer
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
@@ -96,23 +95,16 @@ fun PantallaDestino(estado: EstadoUi, alElegir: (Destino) -> Unit, alVolver: () 
             LazyColumn(contentPadding = PaddingValues(bottom = 24.dp)) {
                 items(lista, key = { "${it.tipo}-${it.nombre}" }) { d ->
                     val km = origen?.let { Geo.distancia(it, d.pos) / 1000.0 }
-                    val detalle = when {
-                        d.tipo == TipoDestino.HOTEL -> d.detalle ?: stringResource(R.string.hotel)
-                        d.detalle == "estadio" -> stringResource(R.string.tipo_estadio)
-                        d.detalle == "naturaleza" -> stringResource(R.string.tipo_naturaleza)
-                        d.detalle == "comercio" -> stringResource(R.string.tipo_comercio)
-                        else -> stringResource(R.string.tipo_lugar)
+                    val detalle = when (d.tipo) {
+                        TipoDestino.HOTEL -> d.detalle ?: stringResource(R.string.hotel)
+                        else -> nombreTipoLugar(d.detalle)
                     }
                     ListItem(
                         headlineContent = { Text(d.nombre) },
                         supportingContent = { Text(detalle) },
                         leadingContent = {
                             Icon(
-                                when {
-                                    d.tipo == TipoDestino.HOTEL -> Icons.Filled.Hotel
-                                    d.detalle == "estadio" -> Icons.Filled.SportsSoccer
-                                    else -> Icons.Filled.Place
-                                },
+                                if (d.tipo == TipoDestino.HOTEL) Icons.Filled.Hotel else iconoTipoLugar(d.detalle),
                                 contentDescription = null,
                                 tint = if (d.tipo == TipoDestino.HOTEL) AzulCaminata else ColorEncuentro,
                             )

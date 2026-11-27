@@ -1,6 +1,24 @@
 package co.baq360.waytel.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Water
+import androidx.compose.material.icons.filled.Museum
+import androidx.compose.material.icons.filled.AccountBalance
+import androidx.compose.material.icons.filled.LocationCity
+import androidx.compose.material.icons.filled.Park
+import androidx.compose.material.icons.filled.Church
+import androidx.compose.material.icons.filled.TheaterComedy
+import androidx.compose.material.icons.filled.SportsSoccer
+import androidx.compose.material.icons.filled.Pets
+import androidx.compose.material.icons.filled.HistoryEdu
+import androidx.compose.material.icons.filled.Forest
+import androidx.compose.material.icons.filled.Landscape
+import androidx.compose.material.icons.filled.Celebration
+import androidx.compose.material.icons.filled.Event
+import androidx.compose.material.icons.filled.ShoppingBag
+import androidx.compose.material.icons.filled.Place
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -125,4 +143,47 @@ fun LeyendaCorredores(corredores: List<Corredor>, modifier: Modifier = Modifier)
             }
         }
     }
+}
+
+/** Nombre del tipo de sitio turístico en el idioma del teléfono. */
+@Composable
+fun nombreTipoLugar(tipo: String?): String = stringResource(
+    when (tipo) {
+        "malecon" -> R.string.tipo_malecon
+        "museo" -> R.string.tipo_museo
+        "monumento" -> R.string.tipo_monumento
+        "plaza" -> R.string.tipo_plaza
+        "parque" -> R.string.tipo_parque
+        "iglesia" -> R.string.tipo_iglesia
+        "teatro" -> R.string.tipo_teatro
+        "estadio" -> R.string.tipo_estadio
+        "zoo" -> R.string.tipo_zoo
+        "historico" -> R.string.tipo_historico
+        "naturaleza" -> R.string.tipo_naturaleza
+        "mirador" -> R.string.tipo_mirador
+        "barrio" -> R.string.tipo_barrio
+        "eventos" -> R.string.tipo_eventos
+        "comercio" -> R.string.tipo_comercio
+        else -> R.string.tipo_lugar
+    },
+)
+
+/** Ícono del tipo de sitio turístico. */
+fun iconoTipoLugar(tipo: String?): ImageVector = when (tipo) {
+    "malecon" -> Icons.Filled.Water
+    "museo" -> Icons.Filled.Museum
+    "monumento" -> Icons.Filled.AccountBalance
+    "plaza" -> Icons.Filled.LocationCity
+    "parque" -> Icons.Filled.Park
+    "iglesia" -> Icons.Filled.Church
+    "teatro" -> Icons.Filled.TheaterComedy
+    "estadio" -> Icons.Filled.SportsSoccer
+    "zoo" -> Icons.Filled.Pets
+    "historico" -> Icons.Filled.HistoryEdu
+    "naturaleza" -> Icons.Filled.Forest
+    "mirador" -> Icons.Filled.Landscape
+    "barrio" -> Icons.Filled.Celebration
+    "eventos" -> Icons.Filled.Event
+    "comercio" -> Icons.Filled.ShoppingBag
+    else -> Icons.Filled.Place
 }

@@ -120,7 +120,14 @@ data class HotelJson(val nombre: String, val lat: Double, val lon: Double, val d
 data class ArchivoLugares(val lugares: List<LugarJson>)
 
 @Serializable
-data class LugarJson(val nombre: String, val lat: Double, val lon: Double, val tipo: String)
+data class LugarJson(
+    val nombre: String,
+    val lat: Double,
+    val lon: Double,
+    /** malecon, museo, monumento, plaza, parque, iglesia, teatro, estadio, zoo, historico, naturaleza, mirador, barrio, eventos o comercio */
+    val tipo: String,
+    val descripcion: Map<String, String> = emptyMap(),
+)
 
 /* ---------- Modelo que usa la app ---------- */
 
@@ -239,6 +246,8 @@ data class Destino(
     /** Dirección del hotel o tipo de lugar, para mostrar debajo del nombre. */
     val detalle: String?,
     val fuente: Fuente = Fuente.REAL,
+    /** Descripción corta del sitio turístico (es/en). */
+    val descripcion: Map<String, String> = emptyMap(),
 )
 
 /** Todo lo que la app muestra: rutas, paradas, destinos, corredores, puntos Encuentro, comercios y avisos. */

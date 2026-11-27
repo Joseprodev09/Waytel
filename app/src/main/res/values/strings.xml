@@ -16,7 +16,7 @@
     <string name="buscar_hint">Busca un hotel o lugar</string>
     <string name="filtro_todos">Todos</string>
     <string name="filtro_hoteles">Hoteles</string>
-    <string name="filtro_lugares">Lugares</string>
+    <string name="filtro_lugares">Turismo</string>
     <string name="sin_permiso">Activa la ubicación para saber desde dónde sales.</string>
     <string name="permitir">Permitir ubicación</string>
     <string name="fuera_ciudad">Estás fuera de Barranquilla. Elige un punto de partida:</string>
@@ -56,7 +56,7 @@
     <string name="fuente_pendiente">Pendiente de verificación</string>
     <string name="capa_encuentro">Puntos Encuentro</string>
     <string name="capa_hoteles">Hoteles</string>
-    <string name="capa_lugares">Lugares</string>
+    <string name="capa_lugares">Sitios turísticos</string>
     <string name="capa_comercios">Comercios</string>
     <string name="capa_corredores">Corredores</string>
     <string name="servicio_info">Información</string>
@@ -115,4 +115,16 @@
     <string name="admin_sin_avisos">Todavía no has publicado avisos.</string>
     <string name="admin_borrar">Borrar aviso</string>
     <string name="admin_borrar_confirmar">El aviso dejará de verse en la app. ¿Borrarlo?</string>
+    <string name="tipo_malecon">Malecón</string>
+    <string name="tipo_museo">Museo</string>
+    <string name="tipo_monumento">Monumento</string>
+    <string name="tipo_plaza">Plaza</string>
+    <string name="tipo_parque">Parque</string>
+    <string name="tipo_iglesia">Iglesia</string>
+    <string name="tipo_teatro">Teatro</string>
+    <string name="tipo_zoo">Zoológico</string>
+    <string name="tipo_historico">Patrimonio histórico</string>
+    <string name="tipo_mirador">Mirador</string>
+    <string name="tipo_barrio">Barrio tradicional</string>
+    <string name="tipo_eventos">Centro de eventos</string>
 </resources>

@@ -1,108 +1,405 @@
 {
- "fuente": "Ubicaciones de OpenStreetMap (© colaboradores de OpenStreetMap, ODbL).",
- "consultado": "2026-11-26",
+ "fuente": "Ubicaciones de OpenStreetMap (© colaboradores de OpenStreetMap, ODbL), consultadas el 26/11/2026. Descripciones breves propias.",
  "lugares": [
   {
-   "nombre": "Estadio Metropolitano",
-   "lat": 10.92695,
-   "lon": -74.80051,
-   "tipo": "estadio"
-  },
-  {
-   "nombre": "Estadio Romelio Martínez",
-   "lat": 10.99382,
-   "lon": -74.80706,
-   "tipo": "estadio"
-  },
-  {
-   "nombre": "Catedral Metropolitana",
-   "lat": 10.9885,
-   "lon": -74.79061,
-   "tipo": "lugar"
-  },
-  {
-   "nombre": "Paseo Bolívar",
-   "lat": 10.98192,
-   "lon": -74.7778,
-   "tipo": "lugar"
-  },
-  {
-   "nombre": "Aeropuerto Ernesto Cortissoz",
-   "lat": 10.88689,
-   "lon": -74.77679,
-   "tipo": "lugar"
-  },
-  {
    "nombre": "Gran Malecón del Río",
-   "lat": 11.01578,
-   "lon": -74.789,
-   "tipo": "lugar"
+   "lat": 11.01662,
+   "lon": -74.78927,
+   "tipo": "malecon",
+   "descripcion": {
+    "es": "Paseo junto al río Magdalena con zonas gastronómicas, deportivas e infantiles.",
+    "en": "Riverside promenade on the Magdalena with food, sports and play areas."
+   }
+  },
+  {
+   "nombre": "Gran Malecón · Sector Puerta de Oro",
+   "lat": 11.02603,
+   "lon": -74.79935,
+   "tipo": "malecon",
+   "descripcion": {
+    "es": "Tramo norte del Malecón, frente al Centro de Convenciones.",
+    "en": "Northern stretch of the promenade, in front of the convention centre."
+   }
+  },
+  {
+   "nombre": "Gran Malecón · Sector gastronómico",
+   "lat": 11.02284,
+   "lon": -74.79574,
+   "tipo": "malecon",
+   "descripcion": {
+    "es": "Restaurantes y kioscos con vista al río.",
+    "en": "Restaurants and kiosks overlooking the river."
+   }
+  },
+  {
+   "nombre": "Plaza de las Luces",
+   "lat": 11.01724,
+   "lon": -74.79013,
+   "tipo": "plaza",
+   "descripcion": {
+    "es": "Plaza del Gran Malecón, punto de encuentro y eventos.",
+    "en": "Square on the promenade, a meeting and events spot."
+   }
+  },
+  {
+   "nombre": "Centro de Convenciones Puerta de Oro",
+   "lat": 11.02372,
+   "lon": -74.79984,
+   "tipo": "eventos",
+   "descripcion": {
+    "es": "Centro de convenciones y eventos junto al Malecón.",
+    "en": "Convention and events centre by the promenade."
+   }
   },
   {
    "nombre": "Ventana al Mundo",
    "lat": 11.03316,
    "lon": -74.83143,
-   "tipo": "lugar"
-  },
-  {
-   "nombre": "Muelle de Puerto Colombia",
-   "lat": 10.98958,
-   "lon": -74.95888,
-   "tipo": "lugar"
+   "tipo": "monumento",
+   "descripcion": {
+    "es": "Monumento emblemático a la entrada de la ciudad por la Avenida Circunvalar.",
+    "en": "Landmark monument at the city entrance on Avenida Circunvalar."
+   }
   },
   {
    "nombre": "Ventana de Campeones",
-   "lat": 10.9982,
-   "lon": -74.7724,
-   "tipo": "lugar"
+   "lat": 10.99831,
+   "lon": -74.77274,
+   "tipo": "monumento",
+   "descripcion": {
+    "es": "Homenaje a los deportistas del Atlántico, junto al río.",
+    "en": "Tribute to Atlántico athletes, by the river."
+   }
   },
   {
-   "nombre": "Antigua Aduana",
-   "lat": 10.98923,
-   "lon": -74.77867,
-   "tipo": "lugar"
+   "nombre": "Museo del Caribe · Parque Cultural del Caribe",
+   "lat": 10.9863,
+   "lon": -74.77842,
+   "tipo": "museo",
+   "descripcion": {
+    "es": "Museo sobre la naturaleza, la gente y la cultura del Caribe colombiano.",
+    "en": "Museum on the nature, people and culture of the Colombian Caribbean."
+   }
+  },
+  {
+   "nombre": "Museo de Arte Moderno de Barranquilla",
+   "lat": 10.98697,
+   "lon": -74.77805,
+   "tipo": "museo",
+   "descripcion": {
+    "es": "Arte moderno y contemporáneo, en el Parque Cultural del Caribe.",
+    "en": "Modern and contemporary art, at the Parque Cultural del Caribe."
+   }
   },
   {
    "nombre": "Museo del Carnaval",
-   "lat": 10.99303,
-   "lon": -74.7877,
-   "tipo": "lugar"
+   "lat": 10.99284,
+   "lon": -74.78767,
+   "tipo": "museo",
+   "descripcion": {
+    "es": "La historia del Carnaval de Barranquilla, en Barrio Abajo.",
+    "en": "The story of the Barranquilla Carnival, in Barrio Abajo."
+   }
   },
   {
-   "nombre": "Parque Cultural del Caribe",
-   "lat": 10.98592,
-   "lon": -74.77844,
-   "tipo": "lugar"
+   "nombre": "Museo del Atlántico",
+   "lat": 10.97824,
+   "lon": -74.77991,
+   "tipo": "museo",
+   "descripcion": {
+    "es": "Historia del departamento del Atlántico, en el Centro.",
+    "en": "History of the Atlántico department, downtown."
+   }
+  },
+  {
+   "nombre": "Museo Bolivariano",
+   "lat": 10.99647,
+   "lon": -74.7976,
+   "tipo": "museo",
+   "descripcion": {
+    "es": "Museo dedicado a Simón Bolívar.",
+    "en": "Museum dedicated to Simón Bolívar."
+   }
+  },
+  {
+   "nombre": "Antigua Aduana",
+   "lat": 10.98899,
+   "lon": -74.77906,
+   "tipo": "historico",
+   "descripcion": {
+    "es": "Edificio histórico de la antigua aduana, hoy centro cultural con biblioteca y galería.",
+    "en": "Historic former customs building, now a cultural centre with library and gallery."
+   }
+  },
+  {
+   "nombre": "Estación Montoya",
+   "lat": 10.98954,
+   "lon": -74.77957,
+   "tipo": "historico",
+   "descripcion": {
+    "es": "Antigua estación del ferrocarril, junto a la Aduana.",
+    "en": "Former railway station next to the Aduana."
+   }
+  },
+  {
+   "nombre": "Catedral Metropolitana María Reina",
+   "lat": 10.9885,
+   "lon": -74.79061,
+   "tipo": "iglesia",
+   "descripcion": {
+    "es": "Catedral de la ciudad, frente a la Plaza de la Paz.",
+    "en": "The city cathedral, facing Plaza de la Paz."
+   }
+  },
+  {
+   "nombre": "Iglesia de San Nicolás de Tolentino",
+   "lat": 10.98014,
+   "lon": -74.77796,
+   "tipo": "iglesia",
+   "descripcion": {
+    "es": "Iglesia del Centro histórico, frente a la Plaza San Nicolás.",
+    "en": "Church in the historic centre, on Plaza San Nicolás."
+   }
+  },
+  {
+   "nombre": "Plaza San Nicolás",
+   "lat": 10.97985,
+   "lon": -74.77763,
+   "tipo": "plaza",
+   "descripcion": {
+    "es": "Plaza tradicional del Centro histórico.",
+    "en": "Traditional square in the historic centre."
+   }
+  },
+  {
+   "nombre": "Paseo Bolívar",
+   "lat": 10.98192,
+   "lon": -74.7778,
+   "tipo": "plaza",
+   "descripcion": {
+    "es": "Bulevar principal del Centro, con la estatua de Simón Bolívar.",
+    "en": "Main downtown boulevard, with the Simón Bolívar statue."
+   }
+  },
+  {
+   "nombre": "Plaza de la Paz",
+   "lat": 10.98772,
+   "lon": -74.78793,
+   "tipo": "plaza",
+   "descripcion": {
+    "es": "Gran plaza frente a la Catedral, escenario de eventos del Carnaval.",
+    "en": "Large square facing the cathedral, a Carnival venue."
+   }
+  },
+  {
+   "nombre": "Teatro Amira de la Rosa",
+   "lat": 10.9935,
+   "lon": -74.78945,
+   "tipo": "teatro",
+   "descripcion": {
+    "es": "Principal teatro de la ciudad.",
+    "en": "The city’s main theatre."
+   }
   },
   {
    "nombre": "Barrio Abajo",
    "lat": 10.98707,
    "lon": -74.78409,
-   "tipo": "lugar"
+   "tipo": "barrio",
+   "descripcion": {
+    "es": "Barrio tradicional, cuna del Carnaval y de la cultura popular.",
+    "en": "Traditional neighbourhood, birthplace of the Carnival and popular culture."
+   }
   },
   {
-   "nombre": "Gran Malecón · Puerta de Oro",
-   "lat": 11.02293,
-   "lon": -74.80078,
-   "tipo": "lugar"
+   "nombre": "Casa Emilianis",
+   "lat": 10.99589,
+   "lon": -74.79282,
+   "tipo": "historico",
+   "descripcion": {
+    "es": "Casa de arquitectura republicana del barrio El Prado.",
+    "en": "Republican-style house in the El Prado neighbourhood."
+   }
+  },
+  {
+   "nombre": "Parque de los Fundadores",
+   "lat": 10.99482,
+   "lon": -74.79366,
+   "tipo": "parque",
+   "descripcion": {
+    "es": "Parque del barrio El Prado.",
+    "en": "Park in the El Prado neighbourhood."
+   }
+  },
+  {
+   "nombre": "Parque Sagrado Corazón",
+   "lat": 10.99358,
+   "lon": -74.81807,
+   "tipo": "parque",
+   "descripcion": {
+    "es": "Parque arborizado del norte de la ciudad.",
+    "en": "Leafy park in the north of the city."
+   }
+  },
+  {
+   "nombre": "Parque Washington",
+   "lat": 11.00549,
+   "lon": -74.81097,
+   "tipo": "parque",
+   "descripcion": {
+    "es": "Parque tradicional del barrio Alto Prado.",
+    "en": "Traditional park in Alto Prado."
+   }
+  },
+  {
+   "nombre": "Parque Venezuela",
+   "lat": 11.00146,
+   "lon": -74.82418,
+   "tipo": "parque",
+   "descripcion": {
+    "es": "Parque del barrio Altamira.",
+    "en": "Park in the Altamira neighbourhood."
+   }
+  },
+  {
+   "nombre": "Zoológico de Barranquilla",
+   "lat": 11.01097,
+   "lon": -74.798,
+   "tipo": "zoo",
+   "descripcion": {
+    "es": "Zoológico con fauna del Caribe y de otros ecosistemas.",
+    "en": "Zoo with Caribbean and other wildlife."
+   }
+  },
+  {
+   "nombre": "Estadio Metropolitano",
+   "lat": 10.92695,
+   "lon": -74.80051,
+   "tipo": "estadio",
+   "descripcion": {
+    "es": "Estadio Metropolitano Roberto Meléndez, casa de la Selección Colombia.",
+    "en": "Roberto Meléndez Metropolitan Stadium, home of the Colombia national team."
+   }
+  },
+  {
+   "nombre": "Escultura de Shakira",
+   "lat": 10.92455,
+   "lon": -74.80049,
+   "tipo": "monumento",
+   "descripcion": {
+    "es": "Escultura de la cantante barranquillera, cerca del Estadio Metropolitano.",
+    "en": "Statue of the Barranquilla-born singer, near the stadium."
+   }
+  },
+  {
+   "nombre": "Estadio Romelio Martínez",
+   "lat": 10.99382,
+   "lon": -74.80706,
+   "tipo": "estadio",
+   "descripcion": {
+    "es": "Estadio histórico de fútbol y atletismo.",
+    "en": "Historic football and athletics stadium."
+   }
+  },
+  {
+   "nombre": "Bosque Urbano de Miramar",
+   "lat": 10.99727,
+   "lon": -74.83464,
+   "tipo": "naturaleza",
+   "descripcion": {
+    "es": "Bosque urbano con senderos en el norte de la ciudad.",
+    "en": "Urban forest with trails in the north of the city."
+   }
+  },
+  {
+   "nombre": "Ecoparque Ciénaga de Mallorquín",
+   "lat": 11.03501,
+   "lon": -74.84451,
+   "tipo": "naturaleza",
+   "descripcion": {
+    "es": "Senderos y muelles sobre la ciénaga, con aves y manglares.",
+    "en": "Trails and boardwalks over the lagoon, with birds and mangroves."
+   }
+  },
+  {
+   "nombre": "Torre Mirador de Mallorquín",
+   "lat": 11.03506,
+   "lon": -74.84888,
+   "tipo": "mirador",
+   "descripcion": {
+    "es": "Mirador con vista a la ciénaga y al mar.",
+    "en": "Lookout over the lagoon and the sea."
+   }
   },
   {
    "nombre": "Tren de Puerto Mocho",
    "lat": 11.046,
    "lon": -74.83004,
-   "tipo": "naturaleza"
+   "tipo": "naturaleza",
+   "descripcion": {
+    "es": "Trayecto turístico hacia la playa de Puerto Mocho.",
+    "en": "Tourist ride to Puerto Mocho beach."
+   }
   },
   {
-   "nombre": "Ecoparque Ciénaga de Mallorquín",
-   "lat": 11.03116,
-   "lon": -74.84511,
-   "tipo": "naturaleza"
+   "nombre": "Puerto Mocho",
+   "lat": 11.05982,
+   "lon": -74.84619,
+   "tipo": "naturaleza",
+   "descripcion": {
+    "es": "Playa en la desembocadura del río Magdalena.",
+    "en": "Beach at the mouth of the Magdalena river."
+   }
+  },
+  {
+   "nombre": "Puente Pumarejo",
+   "lat": 10.9523,
+   "lon": -74.75682,
+   "tipo": "mirador",
+   "descripcion": {
+    "es": "Puente sobre el río Magdalena, ícono de la ciudad.",
+    "en": "Bridge over the Magdalena, a city landmark."
+   }
+  },
+  {
+   "nombre": "Muelle de Puerto Colombia",
+   "lat": 10.98929,
+   "lon": -74.96119,
+   "tipo": "historico",
+   "descripcion": {
+    "es": "Muelle histórico de Puerto Colombia, frente al mar Caribe.",
+    "en": "Historic pier of Puerto Colombia on the Caribbean Sea."
+   }
+  },
+  {
+   "nombre": "Castillo de San Antonio de Salgar",
+   "lat": 11.01822,
+   "lon": -74.94165,
+   "tipo": "historico",
+   "descripcion": {
+    "es": "Fortificación histórica en Salgar, Puerto Colombia.",
+    "en": "Historic fort in Salgar, Puerto Colombia."
+   }
+  },
+  {
+   "nombre": "Ventana de los Sueños",
+   "lat": 11.00146,
+   "lon": -74.95276,
+   "tipo": "monumento",
+   "descripcion": {
+    "es": "Monumento frente al mar en Puerto Colombia.",
+    "en": "Seaside monument in Puerto Colombia."
+   }
   },
   {
    "nombre": "C. C. Buenavista",
    "lat": 11.01432,
    "lon": -74.82716,
-   "tipo": "comercio"
+   "tipo": "comercio",
+   "descripcion": {
+    "es": "Centro comercial de la zona norte.",
+    "en": "Shopping mall in the north of the city."
+   }
   }
  ]
 }
