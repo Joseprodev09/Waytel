@@ -87,6 +87,11 @@ fun AppWaytel(vm: RutasViewModel) {
             estado = estado,
             alPublicar = vm::crearAviso,
             alBorrar = vm::borrarAviso,
+            alEvento = vm::setEventoActivo,
+            alContingencia = vm::alternarContingencia,
+            alCargarAcciones = vm::cargarAcciones,
+            alAvanzarAccion = vm::avanzarAccion,
+            alBorrarAcciones = vm::borrarAcciones,
             alSalir = {
                 vm.cerrarSesion()
                 enAdmin = false
@@ -130,6 +135,7 @@ fun AppWaytel(vm: RutasViewModel) {
                         pedirPermiso.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
                     },
                     alSeleccionar = vm::seleccionar,
+                    alInvertir = { vm.invertir(contexto.getString(R.string.tu_ubicacion)) },
                     modifier = m,
                 )
                 Pestana.EXPLORAR -> PantallaExplorar(

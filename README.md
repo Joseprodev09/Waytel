@@ -7,25 +7,40 @@ dónde hay hidratación, sanitarios, descanso y asistencia.
 
 *La Puerta de Oro hacia el mundo.*
 
-## Pestañas
+## Dos modos
+
+**Modo Ciudadano** (abierto, sin registro):
 
 | Pestaña | Pilar | Qué hace |
 |---|---|---|
-| **Cómo llegar** | Áurea Rumbo | Desde tu ubicación (o un punto de partida de prueba) hasta un hotel o lugar: opciones directas o con transbordo, pasos a pie y en bus, el corredor de orientación (B01–B05) que debes seguir y el punto de tarjeta. Si Transmetro no llega (aeropuerto, Puerto Colombia) no inventa una ruta: indica la parada más cercana y el corredor. |
-| **Explorar** | Áurea Encuentro | Mapa y lista por capas: **hidratación**, **tarjetas** (taquillas reales y quioscos de tarjeta precargada), módulos Encuentro (Basic, Plus, Smart), hoteles, lugares, comercios locales y corredores. Cada elemento tiene "Cómo llegar". |
-| **Avisos** | Áurea Pulso | Avisos y restricciones (servicio, clima, restricciones, eventos). Botón **Admin** para publicarlos. |
+| **Cómo llegar** | Áurea Rumbo | Desde tu ubicación (o un punto de partida de prueba) hasta un hotel o lugar: opciones directas o con transbordo, pasos a pie y en bus, el corredor de orientación (B01–B05) y el punto de tarjeta. Botón **Cómo volver** (invierte origen y destino) y **Guía rápida Áurea Pass**. Muestra arriba los avisos de evento activo y de contingencia. Si Transmetro no llega (aeropuerto, Puerto Colombia) no inventa una ruta: indica la parada más cercana y el corredor. |
+| **Explorar** | Áurea Encuentro | Filtros por necesidad: **Agua**, **Baños**, **Sombra y descanso**, **Información bilingüe**, **Tarjetas** (taquillas reales y quioscos de tarjeta precargada), **Comercio local**, **Turismo**, **Circuitos Rumbo Explora** (Centro/Barrio Abajo, Gran Malecón, Puerto Mocho/Mallorquín, con transporte, aforo y horario), hoteles y corredores. Con un evento activo aparece **Evento** (puntos de articulación y lanzaderas). Cada punto Encuentro tiene ficha: nivel **Esencial / Integral / Inteligente**, estado (**Disponible / Alta demanda / Contingencia**) y accesibilidad. |
+| **Avisos** | Áurea Pulso | Avisos y restricciones. Botón **Admin** para entrar al modo Gestión. |
 
-## Administración (botón Admin)
+**Modo Gestión** (Áurea Pulso, con usuario y contraseña):
+
+| Pestaña | Qué hace |
+|---|---|
+| **Simulador** | Ida vs. retorno: escenario (cotidiano, concierto, partido, evento mayor), sentido, % en transporte colectivo y rotaciones. Cuatro resultados: demanda, oferta libre (con la reserva del residente intocable), déficit y refuerzo (viajes y buses). Ejemplo del documento: 65.000 × 65 % = 42.250; oferta libre 30.800; déficit 11.450; 82 viajes de 140 plazas. |
+| **Acciones** | Tablero creado desde el simulador: responsable, corredor, plazas y estado **Pendiente → Aprobada → Recurso confirmado → Ejecución verificada**. La brecha solo baja con la ejecución verificada. |
+| **Evento y contingencias** | Interruptor de **evento activo** (muestra lanzaderas y articulación en la vista pública) y contingencias por corredor (arroyo o cierre vial) que publican el aviso con la ruta alterna y marcan el corredor con ⚠. |
+| **Avisos** | Crear y borrar avisos (tipo, fuente, texto en español y, opcional, en inglés). |
+
+## Acceso al modo Gestión
 
 La app **no pide login al entrar**: residentes y visitantes la usan sin registrarse. En la pestaña
-**Avisos** está el botón **Admin**, que pide usuario y contraseña y abre el panel para **crear y borrar avisos**
-(tipo, fuente real o simulada, texto en español y, opcional, en inglés).
+**Avisos** está el botón **Admin**, que pide usuario y contraseña.
 
 Acceso de demostración: usuario `admin` · contraseña `aurea2034`.
 En el código solo se guarda la huella SHA-256 de la contraseña (`ui/AdminAvisos.kt`).
 
-Es una demostración: los avisos se guardan en el teléfono. En la versión real los guardaría la base de datos
-de Áurea Pulso, con usuarios y permisos en el servidor.
+Es una demostración: avisos, acciones y el modo evento se guardan en el teléfono. En la versión real los
+guardaría la base de datos de Áurea Pulso, con usuarios y permisos en el servidor.
+
+Alcance: no hay pagos dentro de la app, no usa GPS de buses en tiempo real ni sensores, no exige cuenta
+al ciudadano, y los puntos operativos (Encuentro, hidratación, tarjetas, comercio, lanzaderas) están solo
+dentro del Distrito de Barranquilla. Puerto Colombia aparece únicamente como información turística y el
+aeropuerto y el Portal de Soledad solo como conexiones del corredor B01.
 
 Idiomas: español e inglés (según el idioma del teléfono). No requiere registro.
 
@@ -38,12 +53,10 @@ Cada dato muestra su fuente con una etiqueta:
 | **Dato real** | Rutas R1, B1, S1, GM, M, VM, A9-3 y A9-4 y estaciones troncales (OpenStreetMap); taquillas de las estaciones; hoteles y lugares |
 | **Estimado** | Tiempos de viaje (no hay información en tiempo real) |
 | **Pendiente de verificación** | Paraderos de las alimentadoras (no están en OpenStreetMap: se ubicaron cerca de lugares, hoteles y cruces) y sus horarios |
-| **Simulado** | Puntos Áurea Encuentro, puntos de hidratación, quioscos de tarjeta precargada, comercios vinculados y algunos avisos de demostración |
+| **Simulado** | Puntos Áurea Encuentro (ubicación, nivel, estado, accesibilidad), hidratación, quioscos de tarjeta precargada, comercios vinculados, puntos de articulación de evento, aforos de los circuitos, capacidades del simulador, rutas alternas de contingencia y algunos avisos de demostración |
 
 Los corredores **B01–B05** son señalización de orientación territorial, **no rutas nuevas de bus**:
 B01 Aeropuerto · B02 Estadio · B03 Ciudad · B04 Costa · B05 Región.
-
-El portal administrativo (Áurea Pulso: simulador, gestión de soluciones y territorio) no está en esta app.
 
 ## Abrir y ejecutar
 
@@ -70,7 +83,9 @@ app/src/main/
 │   ├── estaciones.json        Estaciones, paraderos y taquillas
 │   ├── hoteles.json, lugares.json
 │   ├── corredores.json        Corredores de orientación B01–B05
-│   ├── encuentro.json         Puntos Áurea Encuentro
+│   ├── encuentro.json         Puntos Áurea Encuentro (nivel, estado, accesibilidad)
+│   ├── articulacion.json      Lanzaderas y puntos de articulación de evento
+│   ├── circuitos.json         Circuitos Rumbo Explora
 │   ├── comercios.json
 │   └── avisos.json
 └── java/co/baq360/waytel/
@@ -79,16 +94,18 @@ app/src/main/
     │   ├── Modelos.kt         Formato de los JSON, fuentes de datos y modelo
     │   ├── Geo.kt             Distancias en metros
     │   ├── ConstructorRed.kt  JSON → red de rutas, destinos, corredores, puntos y avisos
-    │   └── Planificador.kt    Búsqueda de opciones (directas y con transbordo)
+    │   ├── Planificador.kt    Búsqueda de opciones (directas y con transbordo)
+    │   └── Simulador.kt       Simulador ida/retorno, acciones sugeridas y brecha restante
     └── ui/
         ├── AppWaytel.kt       Ubicación, pestañas y navegación
         ├── PantallaPlan.kt    Cómo llegar (mapa + opciones)
         ├── TarjetaOpcion.kt   Resumen y pasos de cada opción
         ├── PantallaDestino.kt Buscador de hoteles y lugares
-        ├── PantallaExplorar.kt  Capas: Encuentro, hoteles, lugares, comercios, corredores
+        ├── PantallaExplorar.kt  Filtros por necesidad, fichas Encuentro, circuitos y evento
         ├── PantallaAvisos.kt
-        ├── PantallaAdmin.kt   Login de administrador y panel para publicar avisos
-        ├── AdminAvisos.kt     Acceso de demostración y avisos guardados en el teléfono
+        ├── PantallaAdmin.kt   Login y modo Gestión (4 pestañas)
+        ├── PantallaGestion.kt Simulador, tablero de acciones, evento y contingencias
+        ├── AdminAvisos.kt     Acceso de demostración y datos de gestión guardados en el teléfono
         ├── Mapa.kt            Mapa OpenStreetMap (osmdroid) y dibujo del viaje
         ├── Comunes.kt         Marca, etiqueta de fuente, código de corredor
         ├── RutasViewModel.kt

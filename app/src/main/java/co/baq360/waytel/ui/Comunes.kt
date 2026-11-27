@@ -114,7 +114,7 @@ fun CodigoCorredor(c: Corredor, conNombre: Boolean = false) {
  * Al tocarla se pliega (solo los códigos) o se despliega (código y nombre).
  */
 @Composable
-fun LeyendaCorredores(corredores: List<Corredor>, modifier: Modifier = Modifier) {
+fun LeyendaCorredores(corredores: List<Corredor>, modifier: Modifier = Modifier, contingencias: Set<String> = emptySet()) {
     if (corredores.isEmpty()) return
     var abierta by rememberSaveable { mutableStateOf(true) }
     val lang = idioma()
@@ -138,6 +138,10 @@ fun LeyendaCorredores(corredores: List<Corredor>, modifier: Modifier = Modifier)
                     if (abierta) {
                         Spacer(Modifier.width(6.dp))
                         Text(c.nombre.enIdioma(lang) ?: "", style = MaterialTheme.typography.labelSmall)
+                    }
+                    // Corredor con contingencia activa.
+                    if (c.codigo in contingencias) {
+                        Text(" ⚠", style = MaterialTheme.typography.labelSmall, color = ColorContingencia, fontWeight = FontWeight.Bold)
                     }
                 }
             }

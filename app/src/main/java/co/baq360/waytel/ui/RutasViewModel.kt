@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import co.baq360.waytel.data.Aviso
+import co.baq360.waytel.data.AccionJson
 import co.baq360.waytel.data.AvisoJson
 import co.baq360.waytel.data.ConstructorRed
 import co.baq360.waytel.data.Destino
@@ -13,6 +14,7 @@ import co.baq360.waytel.data.Opcion
 import co.baq360.waytel.data.Planificador
 import co.baq360.waytel.data.Red
 import co.baq360.waytel.data.TextosDatos
+import co.baq360.waytel.data.TipoDestino
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -47,7 +49,15 @@ data class EstadoUi(
     val avisosAdmin: List<Aviso> = emptyList(),
     /** Sesión de administrador abierta (solo mientras la app está abierta). */
     val adminActivo: Boolean = false,
+    /** Hay un evento activo: se muestran los puntos de articulación y lanzaderas. */
+    val eventoActivo: Boolean = false,
+    /** Tablero de acciones de Áurea Pulso. */
+    val acciones: List<AccionJson> = emptyList(),
 ) {
+    /** Corredores con una contingencia activa (alerta de arroyo o cierre). */
+    val corredoresEnContingencia: Set<String>
+        get() = avisosAdmin.filter { it.id.startsWith("CONT-") }.map { it.id.split("-")[1] }.toSet()
+
     /** Todos los avisos: primero los del administrador, luego los de los datos. */
     val avisos: List<Aviso> get() = avisosAdmin + red?.avisos.orEmpty()
 
@@ -58,6 +68,8 @@ data class EstadoUi(
             return o.esGps && Geo.distancia(o.pos, Geo.CENTRO) > 40_000
         }
 }
+
+private const val ID_EVENTO = "EVENTO-ACTIVO"
 
 class RutasViewModel(app: Application) : AndroidViewModel(app) {
 
@@ -71,6 +83,7 @@ class RutasViewModel(app: Application) : AndroidViewModel(app) {
     init {
         avisosGuardados = almacen.leer()
         publicarAvisosAdmin()
+        _estado.update { it.copy(eventoActivo = almacen.eventoActivo, acciones = almacen.leerAcciones()) }
         viewModelScope.launch {
             val red = runCatching { withContext(Dispatchers.IO) { cargarRed() } }.getOrNull()
             if (red == null) {
@@ -96,6 +109,8 @@ class RutasViewModel(app: Application) : AndroidViewModel(app) {
                 encuentro = leer("encuentro"),
                 comercios = leer("comercios"),
                 avisos = leer("avisos"),
+                articulacion = leer("articulacion"),
+                circuitos = leer("circuitos"),
             ),
         )
     }
@@ -158,6 +173,66 @@ class RutasViewModel(app: Application) : AndroidViewModel(app) {
         avisosGuardados = avisosGuardados.filterNot { it.id == id }
         almacen.guardar(avisosGuardados)
         publicarAvisosAdmin()
+    }
+
+    /** "Cómo volver": el destino pasa a ser el punto de partida y viceversa. */
+    fun invertir(nombreMiUbicacion: String) {
+        val e = _estado.value
+        val origen = e.origen ?: return
+        val destino = e.destino ?: return
+        _estado.update {
+            it.copy(
+                origen = Origen(destino.pos, destino.nombre, esGps = false),
+                destino = Destino(origen.nombre ?: nombreMiUbicacion, origen.pos, TipoDestino.LUGAR, null),
+            )
+        }
+        recalcular()
+    }
+
+    /* ---------- Áurea Pulso: evento, contingencias y acciones ---------- */
+
+    fun setEventoActivo(activo: Boolean, aviso: AvisoJson?) {
+        if (!_estado.value.adminActivo) return
+        almacen.eventoActivo = activo
+        avisosGuardados = avisosGuardados.filterNot { it.id == ID_EVENTO }
+        if (activo && aviso != null) avisosGuardados = listOf(aviso.copy(id = ID_EVENTO)) + avisosGuardados
+        almacen.guardar(avisosGuardados)
+        publicarAvisosAdmin()
+        _estado.update { it.copy(eventoActivo = activo) }
+    }
+
+    /** Activa o quita una contingencia de un corredor; al activarla publica el aviso con la ruta alterna. */
+    fun alternarContingencia(corredor: String, tipo: String, aviso: AvisoJson) {
+        if (!_estado.value.adminActivo) return
+        val id = "CONT-$corredor-$tipo"
+        avisosGuardados = if (avisosGuardados.any { it.id == id }) {
+            avisosGuardados.filterNot { it.id == id }
+        } else {
+            listOf(aviso.copy(id = id)) + avisosGuardados
+        }
+        almacen.guardar(avisosGuardados)
+        publicarAvisosAdmin()
+    }
+
+    fun cargarAcciones(nuevas: List<AccionJson>) {
+        if (!_estado.value.adminActivo) return
+        val ids = nuevas.map { it.id }.toSet()
+        val lista = _estado.value.acciones.filterNot { it.id in ids } + nuevas
+        almacen.guardarAcciones(lista)
+        _estado.update { it.copy(acciones = lista) }
+    }
+
+    fun avanzarAccion(id: String) {
+        if (!_estado.value.adminActivo) return
+        val lista = _estado.value.acciones.map { if (it.id == id) it.copy(estado = it.estado.siguiente()) else it }
+        almacen.guardarAcciones(lista)
+        _estado.update { it.copy(acciones = lista) }
+    }
+
+    fun borrarAcciones() {
+        if (!_estado.value.adminActivo) return
+        almacen.guardarAcciones(emptyList())
+        _estado.update { it.copy(acciones = emptyList()) }
     }
 
     private fun publicarAvisosAdmin() {

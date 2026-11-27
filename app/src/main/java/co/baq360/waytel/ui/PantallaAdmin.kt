@@ -26,6 +26,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.PrimaryScrollableTabRow
+import androidx.compose.material3.Tab
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -34,6 +36,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -45,6 +48,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import co.baq360.waytel.R
+import co.baq360.waytel.data.AccionJson
+import co.baq360.waytel.data.AvisoJson
 
 /** Ventana de inicio de sesión del administrador (solo se abre desde el botón "Admin"). */
 @Composable
@@ -85,16 +90,34 @@ fun DialogoLoginAdmin(alEntrar: (usuario: String, clave: String) -> Boolean, alC
 
 private val TIPOS = listOf("servicio", "clima", "restriccion", "evento")
 
-/** Panel de administración (Áurea Pulso): publicar y borrar avisos para residentes y visitantes. */
+/** Pestañas del modo Gestión (Áurea Pulso). */
+enum class PestanaGestion(val titulo: Int) {
+    SIMULADOR(R.string.gestion_simulador),
+    ACCIONES(R.string.gestion_acciones),
+    CONTINGENCIAS(R.string.gestion_contingencias),
+    AVISOS(R.string.gestion_avisos),
+}
+
+/**
+ * Modo Gestión (Áurea Pulso), solo para administradores: simulador ida vs. retorno,
+ * tablero de acciones, evento y contingencias por corredor, y avisos.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PantallaAdmin(
     estado: EstadoUi,
     alPublicar: (tipo: String, fuente: String, tituloEs: String, textoEs: String, tituloEn: String, textoEn: String) -> Unit,
     alBorrar: (id: String) -> Unit,
+    alEvento: (Boolean, AvisoJson?) -> Unit,
+    alContingencia: (corredor: String, tipo: String, aviso: AvisoJson) -> Unit,
+    alCargarAcciones: (List<AccionJson>) -> Unit,
+    alAvanzarAccion: (String) -> Unit,
+    alBorrarAcciones: () -> Unit,
     alSalir: () -> Unit,
     alVolver: () -> Unit,
 ) {
+    var pestana by rememberSaveable { mutableStateOf(PestanaGestion.SIMULADOR) }
+    var parametros by remember { mutableStateOf(ParametrosSimulador()) }
     var tipo by rememberSaveable { mutableStateOf("servicio") }
     var fuente by rememberSaveable { mutableStateOf("real") }
     var tituloEs by rememberSaveable { mutableStateOf("") }
@@ -131,11 +154,25 @@ fun PantallaAdmin(
             )
         },
     ) { relleno ->
+      Column(Modifier.padding(relleno).fillMaxSize()) {
+        PrimaryScrollableTabRow(selectedTabIndex = pestana.ordinal, edgePadding = 8.dp) {
+            PestanaGestion.entries.forEach { p ->
+                Tab(selected = pestana == p, onClick = { pestana = p }, text = { Text(stringResource(p.titulo)) })
+            }
+        }
         LazyColumn(
-            Modifier.padding(relleno).fillMaxSize(),
+            Modifier.fillMaxSize(),
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+          when (pestana) {
+            PestanaGestion.SIMULADOR -> tabSimulador(parametros, { parametros = it }) {
+                alCargarAcciones(it)
+                pestana = PestanaGestion.ACCIONES
+            }
+            PestanaGestion.ACCIONES -> tabAcciones(estado.acciones, alAvanzarAccion, alBorrarAcciones)
+            PestanaGestion.CONTINGENCIAS -> tabContingencias(estado, alEvento, alContingencia)
+            PestanaGestion.AVISOS -> {
             item {
                 Card(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -194,7 +231,10 @@ fun PantallaAdmin(
                     }
                 }
             }
+            }
+          }
         }
+      }
     }
 
     porBorrar?.let { id ->

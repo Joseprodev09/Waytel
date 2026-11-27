@@ -1,0 +1,103 @@
+{
+ "nota": "Circuitos Rumbo Explora. Aforos y horarios recomendados son simulados.",
+ "circuitos": [
+  {
+   "fuente": "simulado",
+   "id": "centro",
+   "corredor": "B03",
+   "nombre": {
+    "es": "Centro histórico y Barrio Abajo",
+    "en": "Historic Centre and Barrio Abajo"
+   },
+   "descripcion": {
+    "es": "Recorrido cultural a pie por la Aduana, los museos, el Paseo Bolívar, la Catedral y la cuna del Carnaval.",
+    "en": "Walking cultural tour of the Aduana, museums, Paseo Bolívar, the cathedral and the birthplace of Carnival."
+   },
+   "sitios": [
+    "Antigua Aduana",
+    "Museo del Caribe · Parque Cultural del Caribe",
+    "Paseo Bolívar",
+    "Plaza de la Paz",
+    "Catedral Metropolitana María Reina",
+    "Museo del Carnaval",
+    "Barrio Abajo"
+   ],
+   "transporte": {
+    "es": "Troncales R1 y B1 (estaciones Parque Cultural del Caribe, Barrio Abajo y La Catedral).",
+    "en": "Trunk routes R1 and B1 (Parque Cultural del Caribe, Barrio Abajo and La Catedral stations)."
+   },
+   "aforo": {
+    "es": "Aforo simulado: 600 personas por hora en grupos guiados.",
+    "en": "Simulated capacity: 600 people per hour in guided groups."
+   },
+   "horario": {
+    "es": "Recomendado de 8:00 a 12:00 (calor menor).",
+    "en": "Recommended 8:00–12:00 (less heat)."
+   }
+  },
+  {
+   "fuente": "simulado",
+   "id": "malecon",
+   "corredor": "B03",
+   "nombre": {
+    "es": "Gran Malecón del Río",
+    "en": "Gran Malecón riverfront"
+   },
+   "descripcion": {
+    "es": "Paseo junto al río Magdalena: zonas gastronómicas, Plaza de las Luces, Puerta de Oro y Ventana de Campeones.",
+    "en": "Walk along the Magdalena: food areas, Plaza de las Luces, Puerta de Oro and Ventana de Campeones."
+   },
+   "sitios": [
+    "Gran Malecón del Río",
+    "Plaza de las Luces",
+    "Gran Malecón · Sector gastronómico",
+    "Gran Malecón · Sector Puerta de Oro",
+    "Centro de Convenciones Puerta de Oro"
+   ],
+   "transporte": {
+    "es": "Ruta GM desde la estación Joe Arroyo.",
+    "en": "GM route from Joe Arroyo station."
+   },
+   "aforo": {
+    "es": "Aforo simulado: 2.500 personas por hora.",
+    "en": "Simulated capacity: 2,500 people per hour."
+   },
+   "horario": {
+    "es": "Recomendado de 16:00 a 21:00 (atardecer).",
+    "en": "Recommended 16:00–21:00 (sunset)."
+   }
+  },
+  {
+   "fuente": "simulado",
+   "id": "costa",
+   "corredor": "B04",
+   "nombre": {
+    "es": "Puerto Mocho y Ciénaga de Mallorquín",
+    "en": "Puerto Mocho and Mallorquín lagoon"
+   },
+   "descripcion": {
+    "es": "Naturaleza y costa: Ventana al Mundo, Ecoparque y Torre Mirador de Mallorquín, tren y playa de Puerto Mocho.",
+    "en": "Nature and coast: Ventana al Mundo, Mallorquín ecopark and lookout tower, Puerto Mocho train and beach."
+   },
+   "sitios": [
+    "Ventana al Mundo",
+    "Ecoparque Ciénaga de Mallorquín",
+    "Torre Mirador de Mallorquín",
+    "Tren de Puerto Mocho",
+    "Puerto Mocho"
+   ],
+   "transporte": {
+    "es": "Rutas VM (desde Joe Arroyo) y M (desde el Gran Malecón, fines de semana).",
+    "en": "VM route (from Joe Arroyo) and M route (from the Gran Malecón, weekends)."
+   },
+   "aforo": {
+    "es": "Aforo simulado: 400 personas por hora, para cuidar el ecosistema.",
+    "en": "Simulated capacity: 400 people per hour, to protect the ecosystem."
+   },
+   "horario": {
+    "es": "Recomendado de 7:00 a 11:00 (aves y menos calor).",
+    "en": "Recommended 7:00–11:00 (birds and less heat)."
+   }
+  }
+ ]
+}

@@ -1,10 +1,14 @@
 package co.baq360.waytel
 
 import co.baq360.waytel.data.ConstructorRed
+import co.baq360.waytel.data.Escenario
+import co.baq360.waytel.data.EstadoAccion
 import co.baq360.waytel.data.Fuente
 import co.baq360.waytel.data.LatLon
 import co.baq360.waytel.data.Planificador
 import co.baq360.waytel.data.Red
+import co.baq360.waytel.data.Sentido
+import co.baq360.waytel.data.Simulador
 import co.baq360.waytel.data.TextosDatos
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -19,7 +23,9 @@ class PlanificadorTest {
     private val red: Red by lazy {
         fun leer(n: String) = File("src/main/assets/data/$n.json").readText()
         ConstructorRed.construir(
-            TextosDatos(leer("estaciones"), leer("rutas"), leer("hoteles"), leer("lugares"), leer("corredores"), leer("encuentro"), leer("comercios"), leer("avisos")),
+            TextosDatos(leer("estaciones"), leer("rutas"), leer("hoteles"), leer("lugares"), leer("corredores"), leer("encuentro"), leer("comercios"), leer("avisos"),
+                leer("articulacion"), leer("circuitos"),
+            ),
         )
     }
     private val planificador by lazy { Planificador(red) }
@@ -64,5 +70,38 @@ class PlanificadorTest {
         assertEquals("B02", red.corredorDe(destino("Estadio Metropolitano").pos)?.codigo)
         assertEquals("B04", red.corredorDe(destino("Ventana al Mundo").pos)?.codigo)
         assertTrue(red.encuentro.isNotEmpty() && red.encuentro.all { it.fuente == Fuente.SIMULADO })
+    }
+
+    @Test
+    fun losServiciosEncuentroQuedanDentroDelDistrito() {
+        // Nada en Soledad (sur de la Murillo, al oriente) ni en Puerto Colombia (occidente).
+        assertTrue(red.encuentro.none { (it.pos.lat < 10.9235 && it.pos.lon > -74.81) || it.pos.lon < -74.875 })
+        assertTrue(red.encuentro.all { it.nivel in setOf("esencial", "integral", "inteligente") })
+    }
+
+    @Test
+    fun losCircuitosYLaArticulacionCarganCompletos() {
+        assertEquals(3, red.circuitos.size)
+        assertTrue(red.circuitos.all { it.sitios.size >= 5 })
+        assertEquals(6, red.articulacion.size)
+    }
+
+    @Test
+    fun elSimuladorReproduceElEjemploDelDocumento() {
+        val r = Simulador.simular(Escenario.EVENTO_MAYOR, Sentido.IDA, 65, 2)
+        assertEquals(42_250, r.demanda)
+        assertEquals(30_800, r.ofertaLibre)
+        assertEquals(11_450, r.deficit)
+        assertEquals(82, r.viajes)
+        // El retorno concentrado tiene más déficit que la ida escalonada.
+        assertTrue(Simulador.simular(Escenario.EVENTO_MAYOR, Sentido.RETORNO, 65, 2).deficit > r.deficit)
+    }
+
+    @Test
+    fun laBrechaSoloBajaConEjecucionVerificada() {
+        val r = Simulador.simular(Escenario.EVENTO_MAYOR, Sentido.IDA, 65, 2)
+        val acciones = Simulador.accionesSugeridas(r)
+        assertEquals(r.deficit, Simulador.brechaRestante(r.deficit, acciones.map { it.copy(estado = EstadoAccion.RECURSO_CONFIRMADO) }))
+        assertEquals(0, Simulador.brechaRestante(r.deficit, acciones.map { it.copy(estado = EstadoAccion.VERIFICADA) }))
     }
 }

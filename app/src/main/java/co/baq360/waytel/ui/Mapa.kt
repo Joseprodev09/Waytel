@@ -139,12 +139,20 @@ fun MapView.linea(puntos: List<LatLon>, color: Color, anchoDp: Float, punteada: 
     overlays.add(p)
 }
 
-/** Punto redondo con borde blanco; si tiene título, al tocarlo muestra el nombre. */
-fun MapView.punto(pos: LatLon, color: Color, diametroDp: Float, titulo: String? = null, borde: Color = Color.White) {
+/** Punto redondo (o cuadrado, para los puntos de evento) con borde blanco; si tiene título, al tocarlo muestra el nombre. */
+fun MapView.punto(
+    pos: LatLon,
+    color: Color,
+    diametroDp: Float,
+    titulo: String? = null,
+    borde: Color = Color.White,
+    cuadrado: Boolean = false,
+) {
     val m = Marker(this)
     m.position = pos.g()
     m.icon = GradientDrawable().apply {
-        shape = GradientDrawable.OVAL
+        shape = if (cuadrado) GradientDrawable.RECTANGLE else GradientDrawable.OVAL
+        if (cuadrado) cornerRadius = dp(3f)
         setColor(color.toArgb())
         setStroke(dp(2.5f).toInt(), borde.toArgb())
         val d = dp(diametroDp).toInt()
@@ -191,7 +199,15 @@ fun MapaViaje(estado: EstadoUi, opcion: Opcion?, modifier: Modifier = Modifier) 
         modifier = modifier,
     ) {
         // Zonas de los corredores de orientación, siempre en tono suave (ver la leyenda).
-        estado.red?.corredores?.forEach { c -> c.anclas.forEach { circulo(it, 600.0, Color(c.color), 0.10f) } }
+        estado.red?.corredores?.forEach { c ->
+            // Un corredor en contingencia se marca en rojo.
+            val color = if (c.codigo in estado.corredoresEnContingencia) ColorContingencia else Color(c.color)
+            c.anclas.forEach { circulo(it, 600.0, color, if (c.codigo in estado.corredoresEnContingencia) 0.22f else 0.10f) }
+        }
+        // Evento activo: puntos de articulación y lanzaderas (cuadrados).
+        if (estado.eventoActivo) {
+            estado.red?.articulacion?.forEach { punto(it.pos, ColorEvento, 16f, it.nombre, cuadrado = true) }
+        }
         if (opcion == null) {
             estado.red?.rutas?.forEach { r -> linea(r.puntos, Color(r.color).copy(alpha = 0.5f), 4f) }
             // Sin viaje elegido: puntos de hidratación (azul) y de tarjeta precargada (dorado).

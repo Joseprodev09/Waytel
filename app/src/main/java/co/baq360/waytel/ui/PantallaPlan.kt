@@ -18,9 +18,11 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CreditCard
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.MyLocation
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -30,6 +32,7 @@ import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -56,9 +59,12 @@ fun PantallaPlan(
     alCambiarOrigen: () -> Unit,
     alPedirPermiso: () -> Unit,
     alSeleccionar: (Int) -> Unit,
+    alInvertir: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var acercaDe by remember { mutableStateOf(false) }
+    var guia by remember { mutableStateOf(false) }
+    val lang = idioma()
     val opcion = estado.opciones.getOrNull(estado.seleccion)
 
     Column(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
@@ -68,7 +74,11 @@ fun PantallaPlan(
                 opcion = opcion,
                 modifier = Modifier.fillMaxSize(),
             )
-            LeyendaCorredores(estado.red?.corredores.orEmpty(), Modifier.align(Alignment.BottomEnd).padding(8.dp))
+            LeyendaCorredores(
+                estado.red?.corredores.orEmpty(),
+                Modifier.align(Alignment.BottomEnd).padding(8.dp),
+                contingencias = estado.corredoresEnContingencia,
+            )
             // Barra superior sobre el mapa: logo, nombre y "Acerca de".
             Row(
                 Modifier.statusBarsPadding().padding(12.dp).fillMaxWidth(),
@@ -96,6 +106,26 @@ fun PantallaPlan(
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
+                // Avisos operativos publicados por Áurea Pulso: evento activo y contingencias por corredor.
+                val operativos = estado.avisosAdmin.filter { it.id.startsWith("CONT-") || it.id == "EVENTO-ACTIVO" }
+                operativos.forEach { a ->
+                    item(key = a.id) {
+                        val esCont = a.id.startsWith("CONT-")
+                        Card(
+                            colors = CardDefaults.cardColors(containerColor = (if (esCont) ColorContingencia else ColorEvento).copy(alpha = 0.12f)),
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Text(
+                                    (if (esCont) "⚠ " else "★ ") + (a.titulo.enIdioma(lang) ?: ""),
+                                    fontWeight = FontWeight.Bold,
+                                    color = if (esCont) ColorContingencia else ColorEvento,
+                                )
+                                Text(a.texto.enIdioma(lang) ?: "", style = MaterialTheme.typography.bodySmall)
+                            }
+                        }
+                    }
+                }
                 item { FilaOrigen(estado, alCambiarOrigen) }
                 if (!permisoUbicacion && estado.origen == null) {
                     item {
@@ -112,6 +142,22 @@ fun PantallaPlan(
                     }
                 }
                 item { BotonDestino(estado, alElegirDestino) }
+                item {
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                        if (estado.destino != null && estado.origen != null) {
+                            OutlinedButton(onClick = alInvertir, modifier = Modifier.weight(1f)) {
+                                Icon(Icons.Filled.SwapVert, contentDescription = null, modifier = Modifier.size(18.dp))
+                                Spacer(Modifier.width(6.dp))
+                                Text(stringResource(R.string.como_volver))
+                            }
+                        }
+                        OutlinedButton(onClick = { guia = true }, modifier = Modifier.weight(1f)) {
+                            Icon(Icons.Filled.CreditCard, contentDescription = null, modifier = Modifier.size(18.dp), tint = Dorado)
+                            Spacer(Modifier.width(6.dp))
+                            Text(stringResource(R.string.guia_pass))
+                        }
+                    }
+                }
 
                 when {
                     estado.errorDatos -> item { Text(stringResource(R.string.error_datos), color = MaterialTheme.colorScheme.error) }
@@ -141,6 +187,8 @@ fun PantallaPlan(
             }
         }
     }
+
+    if (guia) GuiaAureaPass { guia = false }
 
     if (acercaDe) {
         AlertDialog(
@@ -245,4 +293,26 @@ private fun Cargando(texto: String) {
         Spacer(Modifier.width(10.dp))
         Text(texto)
     }
+}
+
+/** Guía rápida Áurea Pass: cómo moverse con la tarjeta, sin pagos dentro de la app. */
+@Composable
+private fun GuiaAureaPass(alCerrar: () -> Unit) {
+    val pasos = listOf(R.string.guia_pass_1, R.string.guia_pass_2, R.string.guia_pass_3, R.string.guia_pass_4, R.string.guia_pass_5)
+    AlertDialog(
+        onDismissRequest = alCerrar,
+        title = { Text(stringResource(R.string.guia_pass_titulo)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                pasos.forEachIndexed { i, p ->
+                    Row {
+                        Text("${i + 1}.", fontWeight = FontWeight.Bold, color = Dorado, modifier = Modifier.width(22.dp))
+                        Text(stringResource(p), style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
+                Text(stringResource(R.string.guia_pass_nota), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        },
+        confirmButton = { TextButton(onClick = alCerrar) { Text(stringResource(R.string.cerrar)) } },
+    )
 }

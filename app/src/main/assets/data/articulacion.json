@@ -1,0 +1,83 @@
+{
+ "nota": "Puntos de articulación y lanzaderas de evento (simulados). Solo se muestran cuando hay un evento activo.",
+ "puntos": [
+  {
+   "codigo": "PA-B02-1",
+   "nombre": "Lanzadera Joe Arroyo → Estadio",
+   "lat": 10.9943,
+   "lon": -74.8072,
+   "corredor": "B02",
+   "tipo": "lanzadera",
+   "descripcion": {
+    "es": "Punto de articulación: buses de refuerzo directos al Estadio Metropolitano. Ida escalonada desde 3 h antes; retorno al terminar.",
+    "en": "Connection point: direct extra buses to the Metropolitano stadium. Staggered outbound from 3 h before; return after the match."
+   },
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "PA-B02-2",
+   "nombre": "Retorno organizado · Estadio, acceso sur",
+   "lat": 10.9242,
+   "lon": -74.799,
+   "corredor": "B02",
+   "tipo": "retorno",
+   "descripcion": {
+    "es": "Punto de encuentro para el retorno después del evento, con filas por corredor (B01, B03, B04).",
+    "en": "Meeting point for the return trip after the event, with queues by corridor (B01, B03, B04)."
+   },
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "PA-B02-3",
+   "nombre": "Lanzadera Estación Joaquín Barrios Polo",
+   "lat": 10.9333,
+   "lon": -74.7989,
+   "corredor": "B02",
+   "tipo": "lanzadera",
+   "descripcion": {
+    "es": "Transbordo de la troncal a la lanzadera del estadio.",
+    "en": "Transfer from the trunk line to the stadium shuttle."
+   },
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "PA-B03-1",
+   "nombre": "Lanzadera Plaza de la Paz",
+   "lat": 10.9874,
+   "lon": -74.7876,
+   "corredor": "B03",
+   "tipo": "lanzadera",
+   "descripcion": {
+    "es": "Salida de lanzaderas desde el Centro hacia el evento.",
+    "en": "Shuttles from downtown to the event."
+   },
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "PA-B03-2",
+   "nombre": "Articulación Gran Malecón · Puerta de Oro",
+   "lat": 11.0233,
+   "lon": -74.8005,
+   "corredor": "B03",
+   "tipo": "lanzadera",
+   "descripcion": {
+    "es": "Lanzaderas entre el Malecón, la zona hotelera y el evento.",
+    "en": "Shuttles between the riverfront, the hotel area and the event."
+   },
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "PA-B05-1",
+   "nombre": "Park & Ride Circunvalar – Cordialidad",
+   "lat": 10.94328,
+   "lon": -74.83368,
+   "corredor": "B05",
+   "tipo": "park_ride",
+   "descripcion": {
+    "es": "Parqueadero de evento con lanzadera al estadio para quien llega por carretera.",
+    "en": "Event car park with a shuttle to the stadium for visitors arriving by road."
+   },
+   "fuente": "simulado"
+  }
+ ]
+}

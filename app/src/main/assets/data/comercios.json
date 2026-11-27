@@ -46,17 +46,6 @@
    "fuente": "simulado"
   },
   {
-   "nombre": "Pescados del Muelle",
-   "lat": 10.9895,
-   "lon": -74.9575,
-   "categoria": "restaurante",
-   "descripcion": {
-    "es": "Pescado frito y mariscos",
-    "en": "Fried fish and seafood"
-   },
-   "fuente": "simulado"
-  },
-  {
    "nombre": "Recuerdos Ventana al Mundo",
    "lat": 11.0328,
    "lon": -74.8305,
@@ -64,6 +53,17 @@
    "descripcion": {
     "es": "Souvenirs de Barranquilla",
     "en": "Barranquilla souvenirs"
+   },
+   "fuente": "simulado"
+  },
+  {
+   "nombre": "Dulces típicos del Paseo Bolívar",
+   "lat": 10.9815,
+   "lon": -74.7785,
+   "categoria": "dulces",
+   "descripcion": {
+    "es": "Dulces y bebidas tradicionales del Caribe",
+    "en": "Traditional Caribbean sweets and drinks"
    },
    "fuente": "simulado"
   }

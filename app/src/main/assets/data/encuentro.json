@@ -1,65 +1,42 @@
 {
- "nota": "Red Áurea Encuentro de demostración: ubicaciones, servicios y horarios inventados (simulados) para el prototipo, en lugares estratégicos donde llega el visitante. Incluye puntos de hidratación y quioscos de tarjeta de Transmetro precargada.",
+ "nota": "Red Áurea Encuentro de demostración, solo dentro del Distrito de Barranquilla: ubicaciones, servicios, horarios, accesibilidad y estado son simulados. Niveles: Esencial, Integral, Inteligente.",
  "puntos": [
-  {
-   "codigo": "AE-001",
-   "nombre": "Aeropuerto Ernesto Cortissoz",
-   "lat": 10.88635,
-   "lon": -74.77613,
-   "nivel": "smart",
-   "servicios": [
-    "info",
-    "agua",
-    "sanitarios",
-    "descanso",
-    "asistencia",
-    "tarjeta",
-    "precargada"
-   ],
-   "horario": "24 h",
-   "fuente": "simulado"
-  },
-  {
-   "codigo": "AE-002",
-   "nombre": "Portal de Soledad",
-   "lat": 10.90742,
-   "lon": -74.8003,
-   "nivel": "smart",
-   "servicios": [
-    "info",
-    "agua",
-    "sanitarios",
-    "descanso",
-    "asistencia",
-    "tarjeta",
-    "precargada"
-   ],
-   "horario": "5:00–23:00",
-   "fuente": "simulado"
-  },
   {
    "codigo": "AE-003",
    "nombre": "Estación Joe Arroyo",
    "lat": 10.99467,
    "lon": -74.80772,
-   "nivel": "plus",
+   "nivel": "inteligente",
    "servicios": [
     "info",
     "agua",
-    "asistencia"
+    "sanitarios",
+    "sombra",
+    "descanso",
+    "asistencia",
+    "tarjeta",
+    "precargada"
    ],
    "horario": "5:00–23:00",
-   "fuente": "simulado"
+   "fuente": "simulado",
+   "accesibilidad": [
+    "rampa",
+    "bano_accesible",
+    "senal_tactil"
+   ],
+   "estado": "disponible"
   },
   {
    "codigo": "AE-004",
    "nombre": "Estadio Metropolitano",
    "lat": 10.92707,
    "lon": -74.79926,
-   "nivel": "plus",
+   "nivel": "integral",
    "servicios": [
+    "info",
     "agua",
     "sanitarios",
+    "sombra",
     "descanso",
     "asistencia",
     "tarjeta",
@@ -67,439 +44,529 @@
     "residuos"
    ],
    "horario": "Días de evento",
-   "fuente": "simulado"
+   "fuente": "simulado",
+   "accesibilidad": [
+    "rampa",
+    "bano_accesible"
+   ],
+   "estado": "alta_demanda"
   },
   {
    "codigo": "AE-005",
    "nombre": "Gran Malecón · Pabellón de Cristal",
    "lat": 11.0155,
    "lon": -74.7893,
-   "nivel": "plus",
+   "nivel": "integral",
    "servicios": [
     "info",
     "agua",
     "sanitarios",
+    "sombra",
     "descanso",
     "residuos"
    ],
    "horario": "9:00–21:00",
-   "fuente": "simulado"
+   "fuente": "simulado",
+   "accesibilidad": [
+    "rampa",
+    "bano_accesible"
+   ],
+   "estado": "alta_demanda"
   },
   {
    "codigo": "AE-006",
    "nombre": "Paseo Bolívar",
    "lat": 10.98192,
    "lon": -74.7778,
-   "nivel": "plus",
+   "nivel": "integral",
    "servicios": [
     "info",
     "agua",
+    "sombra",
     "descanso",
     "asistencia"
    ],
    "horario": "8:00–18:00",
-   "fuente": "simulado"
+   "fuente": "simulado",
+   "accesibilidad": [
+    "rampa"
+   ],
+   "estado": "disponible"
   },
   {
    "codigo": "AE-007",
    "nombre": "Museo del Carnaval",
    "lat": 10.99303,
    "lon": -74.7877,
-   "nivel": "basic",
+   "nivel": "esencial",
    "servicios": [
     "info"
    ],
    "horario": "9:00–17:00",
-   "fuente": "simulado"
+   "fuente": "simulado",
+   "accesibilidad": [
+    "rampa"
+   ],
+   "estado": "disponible"
   },
   {
    "codigo": "AE-008",
    "nombre": "C. C. Buenavista",
    "lat": 11.01432,
    "lon": -74.82716,
-   "nivel": "basic",
+   "nivel": "esencial",
    "servicios": [
     "info",
     "tarjeta",
     "precargada"
    ],
    "horario": "10:00–21:00",
-   "fuente": "simulado"
+   "fuente": "simulado",
+   "accesibilidad": [
+    "rampa"
+   ],
+   "estado": "disponible"
   },
   {
    "codigo": "AE-009",
    "nombre": "Ventana al Mundo",
    "lat": 11.033,
    "lon": -74.83107,
-   "nivel": "plus",
+   "nivel": "integral",
    "servicios": [
     "info",
     "agua",
+    "sombra",
     "descanso"
    ],
    "horario": "8:00–20:00",
-   "fuente": "simulado"
-  },
-  {
-   "codigo": "AE-010",
-   "nombre": "Puerto Colombia · Muelle",
-   "lat": 10.98934,
-   "lon": -74.95864,
-   "nivel": "basic",
-   "servicios": [
-    "info",
-    "tarjeta",
-    "precargada"
+   "fuente": "simulado",
+   "accesibilidad": [
+    "rampa"
    ],
-   "horario": "8:00–18:00",
-   "fuente": "simulado"
+   "estado": "disponible"
   },
   {
    "codigo": "AE-011",
    "nombre": "Hotel El Prado",
    "lat": 10.99916,
    "lon": -74.80031,
-   "nivel": "basic",
+   "nivel": "esencial",
    "servicios": [
     "info"
    ],
    "horario": "24 h",
-   "fuente": "simulado"
+   "fuente": "simulado",
+   "accesibilidad": [
+    "rampa"
+   ],
+   "estado": "disponible"
   },
   {
    "codigo": "AE-012",
    "nombre": "Zona hotelera norte (Calle 86)",
    "lat": 11.00259,
    "lon": -74.82186,
-   "nivel": "basic",
+   "nivel": "esencial",
    "servicios": [
     "info",
     "tarjeta",
     "precargada"
    ],
    "horario": "8:00–20:00",
-   "fuente": "simulado"
+   "fuente": "simulado",
+   "accesibilidad": [
+    "rampa"
+   ],
+   "estado": "disponible"
   },
   {
    "codigo": "AE-013",
    "nombre": "Hidratación · Estación La Catedral",
    "lat": 10.98875,
    "lon": -74.7885,
-   "nivel": "basic",
+   "nivel": "esencial",
    "servicios": [
     "agua",
+    "sombra",
     "descanso"
    ],
    "horario": "6:00–21:00",
-   "fuente": "simulado"
+   "fuente": "simulado",
+   "accesibilidad": [
+    "rampa"
+   ],
+   "estado": "disponible"
   },
   {
    "codigo": "AE-014",
    "nombre": "Hidratación · Estación Atlántico",
    "lat": 10.9686,
    "lon": -74.7906,
-   "nivel": "basic",
+   "nivel": "esencial",
    "servicios": [
     "agua"
    ],
    "horario": "6:00–21:00",
-   "fuente": "simulado"
+   "fuente": "simulado",
+   "accesibilidad": [
+    "rampa"
+   ],
+   "estado": "disponible"
   },
   {
    "codigo": "AE-015",
    "nombre": "Hidratación · Estación La Catorce",
    "lat": 10.9552,
    "lon": -74.7961,
-   "nivel": "basic",
+   "nivel": "esencial",
    "servicios": [
     "agua"
    ],
    "horario": "6:00–21:00",
-   "fuente": "simulado"
+   "fuente": "simulado",
+   "accesibilidad": [
+    "rampa"
+   ],
+   "estado": "disponible"
   },
   {
    "codigo": "AE-016",
    "nombre": "Hidratación · Ventana de Campeones",
    "lat": 10.9979,
    "lon": -74.7728,
-   "nivel": "basic",
+   "nivel": "esencial",
    "servicios": [
     "agua",
+    "sombra",
     "descanso"
    ],
    "horario": "8:00–20:00",
-   "fuente": "simulado"
+   "fuente": "simulado",
+   "accesibilidad": [
+    "rampa"
+   ],
+   "estado": "disponible"
   },
   {
    "codigo": "AE-017",
    "nombre": "Hidratación · Antigua Aduana",
    "lat": 10.98955,
    "lon": -74.779,
-   "nivel": "basic",
+   "nivel": "esencial",
    "servicios": [
     "agua",
+    "sombra",
     "descanso"
    ],
    "horario": "8:00–18:00",
-   "fuente": "simulado"
+   "fuente": "simulado",
+   "accesibilidad": [
+    "rampa"
+   ],
+   "estado": "disponible"
   },
   {
    "codigo": "AE-018",
    "nombre": "Hidratación · Barrio Abajo",
    "lat": 10.98735,
    "lon": -74.7845,
-   "nivel": "basic",
+   "nivel": "esencial",
    "servicios": [
     "agua"
    ],
    "horario": "8:00–20:00",
-   "fuente": "simulado"
+   "fuente": "simulado",
+   "accesibilidad": [
+    "rampa"
+   ],
+   "estado": "disponible"
   },
   {
    "codigo": "AE-019",
    "nombre": "Hidratación · Gran Malecón · Puerta de Oro",
    "lat": 11.0226,
    "lon": -74.8003,
-   "nivel": "basic",
+   "nivel": "esencial",
    "servicios": [
     "agua",
+    "sombra",
     "descanso",
     "sanitarios"
    ],
    "horario": "9:00–21:00",
-   "fuente": "simulado"
+   "fuente": "simulado",
+   "accesibilidad": [
+    "rampa",
+    "bano_accesible"
+   ],
+   "estado": "disponible"
   },
   {
    "codigo": "AE-020",
    "nombre": "Hidratación · Estadio, acceso sur",
    "lat": 10.9248,
    "lon": -74.7996,
-   "nivel": "basic",
+   "nivel": "esencial",
    "servicios": [
     "agua",
     "residuos"
    ],
    "horario": "Días de evento",
-   "fuente": "simulado"
+   "fuente": "simulado",
+   "accesibilidad": [
+    "rampa"
+   ],
+   "estado": "alta_demanda"
   },
   {
    "codigo": "AE-021",
    "nombre": "Hidratación · Estadio, acceso norte",
    "lat": 10.9295,
    "lon": -74.799,
-   "nivel": "basic",
+   "nivel": "esencial",
    "servicios": [
     "agua",
     "residuos"
    ],
    "horario": "Días de evento",
-   "fuente": "simulado"
+   "fuente": "simulado",
+   "accesibilidad": [
+    "rampa"
+   ],
+   "estado": "alta_demanda"
   },
   {
    "codigo": "AE-022",
    "nombre": "Hidratación · Ecoparque Mallorquín",
    "lat": 11.0315,
    "lon": -74.8447,
-   "nivel": "basic",
+   "nivel": "esencial",
    "servicios": [
     "agua",
+    "sombra",
     "descanso"
    ],
    "horario": "7:00–17:00",
-   "fuente": "simulado"
+   "fuente": "simulado",
+   "accesibilidad": [
+    "rampa"
+   ],
+   "estado": "disponible"
   },
   {
    "codigo": "AE-023",
    "nombre": "Hidratación · Tren de Puerto Mocho",
    "lat": 11.0457,
    "lon": -74.8297,
-   "nivel": "basic",
+   "nivel": "esencial",
    "servicios": [
     "agua"
    ],
    "horario": "8:00–17:00",
-   "fuente": "simulado"
-  },
-  {
-   "codigo": "AE-024",
-   "nombre": "Hidratación · Malecón de Puerto Colombia",
-   "lat": 10.9899,
-   "lon": -74.9579,
-   "nivel": "basic",
-   "servicios": [
-    "agua",
-    "descanso"
+   "fuente": "simulado",
+   "accesibilidad": [
+    "rampa"
    ],
-   "horario": "8:00–18:00",
-   "fuente": "simulado"
-  },
-  {
-   "codigo": "AE-025",
-   "nombre": "Tarjeta precargada · Aeropuerto, llegadas",
-   "lat": 10.8866,
-   "lon": -74.7758,
-   "nivel": "basic",
-   "servicios": [
-    "tarjeta",
-    "precargada",
-    "info"
-   ],
-   "horario": "24 h",
-   "fuente": "simulado"
+   "estado": "contingencia"
   },
   {
    "codigo": "AE-026",
    "nombre": "Tarjeta precargada · Hotel Dann Carlton",
    "lat": 11.013,
    "lon": -74.8265,
-   "nivel": "basic",
+   "nivel": "esencial",
    "servicios": [
     "tarjeta",
     "precargada",
     "info"
    ],
    "horario": "7:00–22:00",
-   "fuente": "simulado"
+   "fuente": "simulado",
+   "accesibilidad": [
+    "rampa"
+   ],
+   "estado": "disponible"
   },
   {
    "codigo": "AE-027",
    "nombre": "Tarjeta precargada · Hotel Hilton Garden Inn",
    "lat": 11.0157,
    "lon": -74.8312,
-   "nivel": "basic",
+   "nivel": "esencial",
    "servicios": [
     "tarjeta",
     "precargada",
     "info"
    ],
    "horario": "7:00–22:00",
-   "fuente": "simulado"
+   "fuente": "simulado",
+   "accesibilidad": [
+    "rampa"
+   ],
+   "estado": "disponible"
   },
   {
    "codigo": "AE-028",
    "nombre": "Tarjeta precargada · Movich Buró 51",
    "lat": 11.01045,
    "lon": -74.8252,
-   "nivel": "basic",
+   "nivel": "esencial",
    "servicios": [
     "tarjeta",
     "precargada",
     "info"
    ],
    "horario": "7:00–22:00",
-   "fuente": "simulado"
+   "fuente": "simulado",
+   "accesibilidad": [
+    "rampa"
+   ],
+   "estado": "disponible"
   },
   {
    "codigo": "AE-029",
    "nombre": "Tarjeta precargada · Hotel El Prado",
    "lat": 10.9989,
    "lon": -74.8,
-   "nivel": "basic",
+   "nivel": "esencial",
    "servicios": [
     "tarjeta",
     "precargada",
     "info"
    ],
    "horario": "7:00–22:00",
-   "fuente": "simulado"
+   "fuente": "simulado",
+   "accesibilidad": [
+    "rampa"
+   ],
+   "estado": "disponible"
   },
   {
    "codigo": "AE-030",
    "nombre": "Tarjeta precargada · Hotel Majestic (Centro)",
    "lat": 10.9915,
    "lon": -74.7905,
-   "nivel": "basic",
+   "nivel": "esencial",
    "servicios": [
     "tarjeta",
     "precargada",
     "info"
    ],
    "horario": "7:00–22:00",
-   "fuente": "simulado"
+   "fuente": "simulado",
+   "accesibilidad": [
+    "rampa"
+   ],
+   "estado": "disponible"
   },
   {
    "codigo": "AE-031",
    "nombre": "Tarjeta precargada · Gran Malecón · Puerta de Oro",
    "lat": 11.0232,
    "lon": -74.8011,
-   "nivel": "basic",
+   "nivel": "esencial",
    "servicios": [
     "tarjeta",
     "precargada",
     "info"
    ],
    "horario": "9:00–21:00",
-   "fuente": "simulado"
+   "fuente": "simulado",
+   "accesibilidad": [
+    "rampa"
+   ],
+   "estado": "disponible"
   },
   {
    "codigo": "AE-032",
    "nombre": "Tarjeta precargada · Museo del Carnaval",
    "lat": 10.99275,
    "lon": -74.7874,
-   "nivel": "basic",
+   "nivel": "esencial",
    "servicios": [
     "tarjeta",
     "precargada",
     "info"
    ],
    "horario": "9:00–17:00",
-   "fuente": "simulado"
+   "fuente": "simulado",
+   "accesibilidad": [
+    "rampa"
+   ],
+   "estado": "disponible"
   },
   {
    "codigo": "AE-033",
    "nombre": "Tarjeta precargada · Paseo Bolívar",
    "lat": 10.9822,
    "lon": -74.7775,
-   "nivel": "basic",
+   "nivel": "esencial",
    "servicios": [
     "tarjeta",
     "precargada",
     "info"
    ],
    "horario": "8:00–18:00",
-   "fuente": "simulado"
+   "fuente": "simulado",
+   "accesibilidad": [
+    "rampa"
+   ],
+   "estado": "disponible"
   },
   {
    "codigo": "AE-034",
    "nombre": "Tarjeta precargada · Ventana al Mundo",
    "lat": 11.0327,
    "lon": -74.8308,
-   "nivel": "basic",
+   "nivel": "esencial",
    "servicios": [
     "tarjeta",
     "precargada",
     "info"
    ],
    "horario": "8:00–20:00",
-   "fuente": "simulado"
+   "fuente": "simulado",
+   "accesibilidad": [
+    "rampa"
+   ],
+   "estado": "disponible"
   },
   {
    "codigo": "AE-035",
    "nombre": "Tarjeta precargada · Estadio Metropolitano",
    "lat": 10.9274,
    "lon": -74.7987,
-   "nivel": "basic",
+   "nivel": "esencial",
    "servicios": [
     "tarjeta",
     "precargada",
     "info"
    ],
    "horario": "Días de evento",
-   "fuente": "simulado"
+   "fuente": "simulado",
+   "accesibilidad": [
+    "rampa"
+   ],
+   "estado": "disponible"
   },
   {
    "codigo": "AE-036",
    "nombre": "Tarjeta precargada · Zona hotelera Calle 76",
    "lat": 10.9964,
    "lon": -74.809,
-   "nivel": "basic",
+   "nivel": "esencial",
    "servicios": [
     "tarjeta",
     "precargada",
     "info"
    ],
    "horario": "7:00–22:00",
-   "fuente": "simulado"
+   "fuente": "simulado",
+   "accesibilidad": [
+    "rampa"
+   ],
+   "estado": "disponible"
   }
  ]
 }

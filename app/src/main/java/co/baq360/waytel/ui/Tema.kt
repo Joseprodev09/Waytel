@@ -14,6 +14,12 @@ val ColorRumbo = Color(0xFF1565C0)
 val ColorEncuentro = Color(0xFF008F83)
 val ColorPulso = Color(0xFF6339A6)
 
+/** Puntos de articulación y lanzaderas de un evento activo. */
+val ColorEvento = Color(0xFFD81B60)
+
+/** Corredor con contingencia (arroyo, cierre). */
+val ColorContingencia = Color(0xFFD32F2F)
+
 /** Tramos a pie en el mapa y en los pasos. */
 val AzulCaminata = ColorRumbo
 val VerdeOk = Color(0xFF2E7D4F)

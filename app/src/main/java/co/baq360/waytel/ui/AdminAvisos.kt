@@ -1,6 +1,7 @@
 package co.baq360.waytel.ui
 
 import android.content.Context
+import co.baq360.waytel.data.AccionJson
 import co.baq360.waytel.data.AvisoJson
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
@@ -24,7 +25,7 @@ object AccesoAdmin {
         MessageDigest.getInstance("SHA-256").digest(texto.toByteArray()).joinToString("") { "%02x".format(it) }
 }
 
-/** Avisos publicados por el administrador, guardados en este teléfono. */
+/** Datos de gestión guardados en este teléfono: avisos del administrador, acciones del tablero y modo evento. */
 class AlmacenAvisos(contexto: Context) {
     private val preferencias = contexto.getSharedPreferences("avisos_admin", Context.MODE_PRIVATE)
     private val json = Json { ignoreUnknownKeys = true }
@@ -37,8 +38,23 @@ class AlmacenAvisos(contexto: Context) {
         preferencias.edit().putString(CLAVE, json.encodeToString(FORMATO, avisos)).apply()
     }
 
+    fun leerAcciones(): List<AccionJson> = runCatching {
+        json.decodeFromString(FORMATO_ACCIONES, preferencias.getString(CLAVE_ACCIONES, null) ?: "[]")
+    }.getOrDefault(emptyList())
+
+    fun guardarAcciones(acciones: List<AccionJson>) {
+        preferencias.edit().putString(CLAVE_ACCIONES, json.encodeToString(FORMATO_ACCIONES, acciones)).apply()
+    }
+
+    var eventoActivo: Boolean
+        get() = preferencias.getBoolean(CLAVE_EVENTO, false)
+        set(valor) = preferencias.edit().putBoolean(CLAVE_EVENTO, valor).apply()
+
     private companion object {
         const val CLAVE = "lista"
+        const val CLAVE_ACCIONES = "acciones"
+        const val CLAVE_EVENTO = "evento_activo"
+        val FORMATO_ACCIONES = ListSerializer(AccionJson.serializer())
 
         /** Formato JSON de la lista de avisos (se indica explícito para que Kotlin no tenga que adivinarlo). */
         val FORMATO = ListSerializer(AvisoJson.serializer())

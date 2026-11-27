@@ -12,6 +12,8 @@ data class TextosDatos(
     val encuentro: String,
     val comercios: String,
     val avisos: String,
+    val articulacion: String = """{"puntos":[]}""",
+    val circuitos: String = """{"circuitos":[]}""",
 )
 
 /**
@@ -30,6 +32,8 @@ object ConstructorRed {
         json.decodeFromString<ArchivoEncuentro>(t.encuentro).puntos,
         json.decodeFromString<ArchivoComercios>(t.comercios).comercios,
         json.decodeFromString<ArchivoAvisos>(t.avisos).avisos,
+        json.decodeFromString<ArchivoArticulacion>(t.articulacion).puntos,
+        json.decodeFromString<ArchivoCircuitos>(t.circuitos).circuitos,
     )
 
     fun construir(
@@ -41,6 +45,8 @@ object ConstructorRed {
         encuentroJson: List<PuntoEncuentroJson>,
         comerciosJson: List<ComercioJson>,
         avisosJson: List<AvisoJson>,
+        articulacionJson: List<ArticulacionJson> = emptyList(),
+        circuitosJson: List<CircuitoJson> = emptyList(),
     ): Red {
         val estaciones = estacionesJson.map {
             Estacion(
@@ -66,12 +72,27 @@ object ConstructorRed {
             Corredor(c.codigo, colorArgb(c.color), colorArgb(c.texto), c.nombre, c.descripcion, c.anclas.map { LatLon(it[0], it[1]) })
         }
         val encuentro = encuentroJson.map {
-            PuntoEncuentro(it.codigo, it.nombre, LatLon(it.lat, it.lon), it.nivel, it.servicios, it.horario, Fuente.de(it.fuente))
+            PuntoEncuentro(
+                it.codigo, it.nombre, LatLon(it.lat, it.lon), it.nivel, it.servicios, it.horario, Fuente.de(it.fuente),
+                it.accesibilidad, it.estado,
+            )
         }
         val comercios = comerciosJson.map { Comercio(it.nombre, LatLon(it.lat, it.lon), it.categoria, it.descripcion, Fuente.de(it.fuente)) }
         val avisos = avisosJson.map { aviso(it) }
 
-        return Red(rutas, estaciones, destinos, corredores, encuentro, comercios, avisos)
+        val articulacion = articulacionJson.map {
+            Articulacion(it.codigo, it.nombre, LatLon(it.lat, it.lon), it.corredor, it.tipo, it.descripcion, Fuente.de(it.fuente))
+        }
+        val porNombre = destinos.associateBy { it.nombre }
+        val circuitos = circuitosJson.map { c ->
+            Circuito(
+                c.id, c.corredor, c.nombre, c.descripcion,
+                c.sitios.mapNotNull { porNombre[it] },
+                c.transporte, c.aforo, c.horario, Fuente.de(c.fuente),
+            )
+        }
+
+        return Red(rutas, estaciones, destinos, corredores, encuentro, comercios, avisos, articulacion, circuitos)
     }
 
     private fun crearRuta(r: RutaJson, porId: Map<String, Estacion>): Ruta {

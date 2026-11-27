@@ -61,6 +61,45 @@ data class PuntoEncuentroJson(
     val servicios: List<String>,
     val horario: String,
     val fuente: String = "simulado",
+    /** rampa, bano_accesible, senal_tactil */
+    val accesibilidad: List<String> = emptyList(),
+    /** disponible, alta_demanda o contingencia */
+    val estado: String = "disponible",
+)
+
+@Serializable
+data class ArchivoArticulacion(val puntos: List<ArticulacionJson>)
+
+/** Punto de articulación o lanzadera de evento (solo visible con un evento activo). */
+@Serializable
+data class ArticulacionJson(
+    val codigo: String,
+    val nombre: String,
+    val lat: Double,
+    val lon: Double,
+    val corredor: String,
+    /** lanzadera, retorno o park_ride */
+    val tipo: String,
+    val descripcion: Map<String, String>,
+    val fuente: String = "simulado",
+)
+
+@Serializable
+data class ArchivoCircuitos(val circuitos: List<CircuitoJson>)
+
+/** Circuito Rumbo Explora: varios sitios turísticos que se recorren juntos. */
+@Serializable
+data class CircuitoJson(
+    val id: String,
+    val corredor: String,
+    val nombre: Map<String, String>,
+    val descripcion: Map<String, String>,
+    /** Nombres de lugares de lugares.json, en el orden del recorrido. */
+    val sitios: List<String>,
+    val transporte: Map<String, String>,
+    val aforo: Map<String, String>,
+    val horario: Map<String, String>,
+    val fuente: String = "simulado",
 )
 
 @Serializable
@@ -172,9 +211,34 @@ data class PuntoEncuentro(
     val codigo: String,
     val nombre: String,
     val pos: LatLon,
+    /** esencial, integral o inteligente */
     val nivel: String,
     val servicios: List<String>,
     val horario: String,
+    val fuente: Fuente,
+    val accesibilidad: List<String> = emptyList(),
+    val estado: String = "disponible",
+)
+
+data class Articulacion(
+    val codigo: String,
+    val nombre: String,
+    val pos: LatLon,
+    val corredor: String,
+    val tipo: String,
+    val descripcion: Map<String, String>,
+    val fuente: Fuente,
+)
+
+data class Circuito(
+    val id: String,
+    val corredor: String,
+    val nombre: Map<String, String>,
+    val descripcion: Map<String, String>,
+    val sitios: List<Destino>,
+    val transporte: Map<String, String>,
+    val aforo: Map<String, String>,
+    val horario: Map<String, String>,
     val fuente: Fuente,
 )
 
@@ -259,6 +323,8 @@ class Red(
     val encuentro: List<PuntoEncuentro>,
     val comercios: List<Comercio>,
     val avisos: List<Aviso>,
+    val articulacion: List<Articulacion> = emptyList(),
+    val circuitos: List<Circuito> = emptyList(),
 ) {
     /** Taquillas reales de las estaciones y puntos Encuentro que venden la tarjeta. */
     val puntosTarjeta: List<PuntoTarjeta> =
@@ -266,6 +332,8 @@ class Red(
             encuentro.filter { "tarjeta" in it.servicios }.map { PuntoTarjeta(it.nombre, it.pos, it.fuente) }
 
     /** Corredor de orientación más cercano a un punto (el de la señalización que verá el visitante). */
+    fun corredor(codigo: String): Corredor? = corredores.firstOrNull { it.codigo == codigo }
+
     fun corredorDe(pos: LatLon): Corredor? =
         corredores.minByOrNull { c -> c.anclas.minOf { Geo.distancia(it, pos) } }
 }
