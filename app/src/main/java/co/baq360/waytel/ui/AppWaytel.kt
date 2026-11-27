@@ -55,6 +55,8 @@ fun AppWaytel(vm: RutasViewModel) {
     var eligiendoDestino by rememberSaveable { mutableStateOf(false) }
     var eligiendoOrigen by rememberSaveable { mutableStateOf(false) }
     var pestana by rememberSaveable { mutableStateOf(Pestana.RUMBO) }
+    var pidiendoLogin by rememberSaveable { mutableStateOf(false) }
+    var enAdmin by rememberSaveable { mutableStateOf(false) }
 
     fun obtenerUbicacion() {
         vm.setBuscandoGps(true)
@@ -79,7 +81,19 @@ fun AppWaytel(vm: RutasViewModel) {
         else pedirPermiso.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
     }
 
-    if (eligiendoDestino) {
+    if (enAdmin && estado.adminActivo) {
+        BackHandler { enAdmin = false }
+        PantallaAdmin(
+            estado = estado,
+            alPublicar = vm::crearAviso,
+            alBorrar = vm::borrarAviso,
+            alSalir = {
+                vm.cerrarSesion()
+                enAdmin = false
+            },
+            alVolver = { enAdmin = false },
+        )
+    } else if (eligiendoDestino) {
         BackHandler { eligiendoDestino = false }
         PantallaDestino(
             estado = estado,
@@ -126,9 +140,28 @@ fun AppWaytel(vm: RutasViewModel) {
                     },
                     modifier = m,
                 )
-                Pestana.AVISOS -> PantallaAvisos(estado, modifier = m)
+                Pestana.AVISOS -> PantallaAvisos(
+                    estado = estado,
+                    // Si ya inició sesión, entra directo al panel; si no, pide usuario y clave.
+                    alAdmin = { if (estado.adminActivo) enAdmin = true else pidiendoLogin = true },
+                    modifier = m,
+                )
             }
         }
+    }
+
+    if (pidiendoLogin) {
+        DialogoLoginAdmin(
+            alEntrar = { usuario, clave ->
+                val ok = vm.iniciarSesion(usuario, clave)
+                if (ok) {
+                    pidiendoLogin = false
+                    enAdmin = true
+                }
+                ok
+            },
+            alCerrar = { pidiendoLogin = false },
+        )
     }
 
     if (eligiendoOrigen) {

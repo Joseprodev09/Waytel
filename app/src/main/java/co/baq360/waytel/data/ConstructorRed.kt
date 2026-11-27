@@ -69,7 +69,7 @@ object ConstructorRed {
             PuntoEncuentro(it.codigo, it.nombre, LatLon(it.lat, it.lon), it.nivel, it.servicios, it.horario, Fuente.de(it.fuente))
         }
         val comercios = comerciosJson.map { Comercio(it.nombre, LatLon(it.lat, it.lon), it.categoria, it.descripcion, Fuente.de(it.fuente)) }
-        val avisos = avisosJson.map { Aviso(it.id, it.tipo, Fuente.de(it.fuente), it.titulo, it.texto, it.fecha) }
+        val avisos = avisosJson.map { aviso(it) }
 
         return Red(rutas, estaciones, destinos, corredores, encuentro, comercios, avisos)
     }
@@ -115,6 +115,9 @@ object ConstructorRed {
         }
         return mejorS
     }
+
+    fun aviso(a: AvisoJson, delAdmin: Boolean = false) =
+        Aviso(a.id, a.tipo, Fuente.de(a.fuente), a.titulo, a.texto, a.fecha, delAdmin)
 
     /** "#1565C0" → 0xFF1565C0 */
     fun colorArgb(hex: String): Long = 0xFF000000L or hex.removePrefix("#").toLong(16)

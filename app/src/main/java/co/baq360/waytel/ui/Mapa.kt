@@ -192,6 +192,13 @@ fun MapaViaje(estado: EstadoUi, opcion: Opcion?, modifier: Modifier = Modifier) 
     ) {
         if (opcion == null) {
             estado.red?.rutas?.forEach { r -> linea(r.puntos, Color(r.color).copy(alpha = 0.5f), 4f) }
+            // Sin viaje elegido: puntos de hidratación (azul) y de tarjeta precargada (dorado).
+            estado.red?.encuentro?.forEach { p ->
+                when {
+                    "tarjeta" in p.servicios -> punto(p.pos, Dorado, 12f, p.nombre)
+                    "agua" in p.servicios -> punto(p.pos, ColorAgua, 12f, p.nombre)
+                }
+            }
         }
         opcion?.pasos?.forEach { p ->
             when (p) {

@@ -1,5 +1,5 @@
 {
- "nota": "Red Áurea Encuentro de demostración: ubicaciones, servicios y horarios simulados para el prototipo.",
+ "nota": "Red Áurea Encuentro de demostración: ubicaciones, servicios y horarios inventados (simulados) para el prototipo, en lugares estratégicos donde llega el visitante. Incluye puntos de hidratación y quioscos de tarjeta de Transmetro precargada.",
  "puntos": [
   {
    "codigo": "AE-001",
@@ -13,7 +13,8 @@
     "sanitarios",
     "descanso",
     "asistencia",
-    "tarjeta"
+    "tarjeta",
+    "precargada"
    ],
    "horario": "24 h",
    "fuente": "simulado"
@@ -30,7 +31,8 @@
     "sanitarios",
     "descanso",
     "asistencia",
-    "tarjeta"
+    "tarjeta",
+    "precargada"
    ],
    "horario": "5:00–23:00",
    "fuente": "simulado"
@@ -61,6 +63,7 @@
     "descanso",
     "asistencia",
     "tarjeta",
+    "precargada",
     "residuos"
    ],
    "horario": "Días de evento",
@@ -117,7 +120,8 @@
    "nivel": "basic",
    "servicios": [
     "info",
-    "tarjeta"
+    "tarjeta",
+    "precargada"
    ],
    "horario": "10:00–21:00",
    "fuente": "simulado"
@@ -144,7 +148,8 @@
    "nivel": "basic",
    "servicios": [
     "info",
-    "tarjeta"
+    "tarjeta",
+    "precargada"
    ],
    "horario": "8:00–18:00",
    "fuente": "simulado"
@@ -169,9 +174,331 @@
    "nivel": "basic",
    "servicios": [
     "info",
-    "tarjeta"
+    "tarjeta",
+    "precargada"
    ],
    "horario": "8:00–20:00",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "AE-013",
+   "nombre": "Hidratación · Estación La Catedral",
+   "lat": 10.98875,
+   "lon": -74.7885,
+   "nivel": "basic",
+   "servicios": [
+    "agua",
+    "descanso"
+   ],
+   "horario": "6:00–21:00",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "AE-014",
+   "nombre": "Hidratación · Estación Atlántico",
+   "lat": 10.9686,
+   "lon": -74.7906,
+   "nivel": "basic",
+   "servicios": [
+    "agua"
+   ],
+   "horario": "6:00–21:00",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "AE-015",
+   "nombre": "Hidratación · Estación La Catorce",
+   "lat": 10.9552,
+   "lon": -74.7961,
+   "nivel": "basic",
+   "servicios": [
+    "agua"
+   ],
+   "horario": "6:00–21:00",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "AE-016",
+   "nombre": "Hidratación · Ventana de Campeones",
+   "lat": 10.9979,
+   "lon": -74.7728,
+   "nivel": "basic",
+   "servicios": [
+    "agua",
+    "descanso"
+   ],
+   "horario": "8:00–20:00",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "AE-017",
+   "nombre": "Hidratación · Antigua Aduana",
+   "lat": 10.98955,
+   "lon": -74.779,
+   "nivel": "basic",
+   "servicios": [
+    "agua",
+    "descanso"
+   ],
+   "horario": "8:00–18:00",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "AE-018",
+   "nombre": "Hidratación · Barrio Abajo",
+   "lat": 10.98735,
+   "lon": -74.7845,
+   "nivel": "basic",
+   "servicios": [
+    "agua"
+   ],
+   "horario": "8:00–20:00",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "AE-019",
+   "nombre": "Hidratación · Gran Malecón · Puerta de Oro",
+   "lat": 11.0226,
+   "lon": -74.8003,
+   "nivel": "basic",
+   "servicios": [
+    "agua",
+    "descanso",
+    "sanitarios"
+   ],
+   "horario": "9:00–21:00",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "AE-020",
+   "nombre": "Hidratación · Estadio, acceso sur",
+   "lat": 10.9248,
+   "lon": -74.7996,
+   "nivel": "basic",
+   "servicios": [
+    "agua",
+    "residuos"
+   ],
+   "horario": "Días de evento",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "AE-021",
+   "nombre": "Hidratación · Estadio, acceso norte",
+   "lat": 10.9295,
+   "lon": -74.799,
+   "nivel": "basic",
+   "servicios": [
+    "agua",
+    "residuos"
+   ],
+   "horario": "Días de evento",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "AE-022",
+   "nombre": "Hidratación · Ecoparque Mallorquín",
+   "lat": 11.0315,
+   "lon": -74.8447,
+   "nivel": "basic",
+   "servicios": [
+    "agua",
+    "descanso"
+   ],
+   "horario": "7:00–17:00",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "AE-023",
+   "nombre": "Hidratación · Tren de Puerto Mocho",
+   "lat": 11.0457,
+   "lon": -74.8297,
+   "nivel": "basic",
+   "servicios": [
+    "agua"
+   ],
+   "horario": "8:00–17:00",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "AE-024",
+   "nombre": "Hidratación · Malecón de Puerto Colombia",
+   "lat": 10.9899,
+   "lon": -74.9579,
+   "nivel": "basic",
+   "servicios": [
+    "agua",
+    "descanso"
+   ],
+   "horario": "8:00–18:00",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "AE-025",
+   "nombre": "Tarjeta precargada · Aeropuerto, llegadas",
+   "lat": 10.8866,
+   "lon": -74.7758,
+   "nivel": "basic",
+   "servicios": [
+    "tarjeta",
+    "precargada",
+    "info"
+   ],
+   "horario": "24 h",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "AE-026",
+   "nombre": "Tarjeta precargada · Hotel Dann Carlton",
+   "lat": 11.013,
+   "lon": -74.8265,
+   "nivel": "basic",
+   "servicios": [
+    "tarjeta",
+    "precargada",
+    "info"
+   ],
+   "horario": "7:00–22:00",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "AE-027",
+   "nombre": "Tarjeta precargada · Hotel Hilton Garden Inn",
+   "lat": 11.0157,
+   "lon": -74.8312,
+   "nivel": "basic",
+   "servicios": [
+    "tarjeta",
+    "precargada",
+    "info"
+   ],
+   "horario": "7:00–22:00",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "AE-028",
+   "nombre": "Tarjeta precargada · Movich Buró 51",
+   "lat": 11.01045,
+   "lon": -74.8252,
+   "nivel": "basic",
+   "servicios": [
+    "tarjeta",
+    "precargada",
+    "info"
+   ],
+   "horario": "7:00–22:00",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "AE-029",
+   "nombre": "Tarjeta precargada · Hotel El Prado",
+   "lat": 10.9989,
+   "lon": -74.8,
+   "nivel": "basic",
+   "servicios": [
+    "tarjeta",
+    "precargada",
+    "info"
+   ],
+   "horario": "7:00–22:00",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "AE-030",
+   "nombre": "Tarjeta precargada · Hotel Majestic (Centro)",
+   "lat": 10.9915,
+   "lon": -74.7905,
+   "nivel": "basic",
+   "servicios": [
+    "tarjeta",
+    "precargada",
+    "info"
+   ],
+   "horario": "7:00–22:00",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "AE-031",
+   "nombre": "Tarjeta precargada · Gran Malecón · Puerta de Oro",
+   "lat": 11.0232,
+   "lon": -74.8011,
+   "nivel": "basic",
+   "servicios": [
+    "tarjeta",
+    "precargada",
+    "info"
+   ],
+   "horario": "9:00–21:00",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "AE-032",
+   "nombre": "Tarjeta precargada · Museo del Carnaval",
+   "lat": 10.99275,
+   "lon": -74.7874,
+   "nivel": "basic",
+   "servicios": [
+    "tarjeta",
+    "precargada",
+    "info"
+   ],
+   "horario": "9:00–17:00",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "AE-033",
+   "nombre": "Tarjeta precargada · Paseo Bolívar",
+   "lat": 10.9822,
+   "lon": -74.7775,
+   "nivel": "basic",
+   "servicios": [
+    "tarjeta",
+    "precargada",
+    "info"
+   ],
+   "horario": "8:00–18:00",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "AE-034",
+   "nombre": "Tarjeta precargada · Ventana al Mundo",
+   "lat": 11.0327,
+   "lon": -74.8308,
+   "nivel": "basic",
+   "servicios": [
+    "tarjeta",
+    "precargada",
+    "info"
+   ],
+   "horario": "8:00–20:00",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "AE-035",
+   "nombre": "Tarjeta precargada · Estadio Metropolitano",
+   "lat": 10.9274,
+   "lon": -74.7987,
+   "nivel": "basic",
+   "servicios": [
+    "tarjeta",
+    "precargada",
+    "info"
+   ],
+   "horario": "Días de evento",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "AE-036",
+   "nombre": "Tarjeta precargada · Zona hotelera Calle 76",
+   "lat": 10.9964,
+   "lon": -74.809,
+   "nivel": "basic",
+   "servicios": [
+    "tarjeta",
+    "precargada",
+    "info"
+   ],
+   "horario": "7:00–22:00",
    "fuente": "simulado"
   }
  ]

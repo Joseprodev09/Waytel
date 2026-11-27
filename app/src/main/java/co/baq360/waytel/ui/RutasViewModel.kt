@@ -3,6 +3,8 @@ package co.baq360.waytel.ui
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import co.baq360.waytel.data.Aviso
+import co.baq360.waytel.data.AvisoJson
 import co.baq360.waytel.data.ConstructorRed
 import co.baq360.waytel.data.Destino
 import co.baq360.waytel.data.Geo
@@ -18,6 +20,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.time.LocalDate
 
 /** De dónde sale el viaje: la ubicación del teléfono o un punto de partida elegido en la lista. */
 data class Origen(val pos: LatLon, val nombre: String?, val esGps: Boolean)
@@ -40,7 +43,14 @@ data class EstadoUi(
     val destino: Destino? = null,
     val opciones: List<Opcion> = emptyList(),
     val seleccion: Int = 0,
+    /** Avisos publicados desde el panel de administración (los más nuevos primero). */
+    val avisosAdmin: List<Aviso> = emptyList(),
+    /** Sesión de administrador abierta (solo mientras la app está abierta). */
+    val adminActivo: Boolean = false,
 ) {
+    /** Todos los avisos: primero los del administrador, luego los de los datos. */
+    val avisos: List<Aviso> get() = avisosAdmin + red?.avisos.orEmpty()
+
     /** Más de 40 km del centro: probablemente quien prueba la app no está en Barranquilla. */
     val fueraDeLaCiudad: Boolean
         get() {
@@ -55,8 +65,12 @@ class RutasViewModel(app: Application) : AndroidViewModel(app) {
     val estado: StateFlow<EstadoUi> = _estado.asStateFlow()
 
     private var planificador: Planificador? = null
+    private val almacen = AlmacenAvisos(app)
+    private var avisosGuardados: List<AvisoJson> = emptyList()
 
     init {
+        avisosGuardados = almacen.leer()
+        publicarAvisosAdmin()
         viewModelScope.launch {
             val red = runCatching { withContext(Dispatchers.IO) { cargarRed() } }.getOrNull()
             if (red == null) {
@@ -104,6 +118,52 @@ class RutasViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun seleccionar(i: Int) = _estado.update { it.copy(seleccion = i) }
+
+    /* ---------- Administración de avisos ---------- */
+
+    /** Devuelve true si el usuario y la clave son correctos. */
+    fun iniciarSesion(usuario: String, clave: String): Boolean {
+        val ok = AccesoAdmin.valido(usuario, clave)
+        if (ok) _estado.update { it.copy(adminActivo = true) }
+        return ok
+    }
+
+    fun cerrarSesion() = _estado.update { it.copy(adminActivo = false) }
+
+    fun crearAviso(tipo: String, fuente: String, tituloEs: String, textoEs: String, tituloEn: String, textoEn: String) {
+        if (!_estado.value.adminActivo) return
+        val titulo = buildMap {
+            put("es", tituloEs.trim())
+            if (tituloEn.isNotBlank()) put("en", tituloEn.trim())
+        }
+        val texto = buildMap {
+            put("es", textoEs.trim())
+            if (textoEn.isNotBlank()) put("en", textoEn.trim())
+        }
+        val nuevo = AvisoJson(
+            id = "ADM-${System.currentTimeMillis()}",
+            tipo = tipo,
+            fuente = fuente,
+            titulo = titulo,
+            texto = texto,
+            fecha = LocalDate.now().toString(),
+        )
+        avisosGuardados = listOf(nuevo) + avisosGuardados
+        almacen.guardar(avisosGuardados)
+        publicarAvisosAdmin()
+    }
+
+    fun borrarAviso(id: String) {
+        if (!_estado.value.adminActivo) return
+        avisosGuardados = avisosGuardados.filterNot { it.id == id }
+        almacen.guardar(avisosGuardados)
+        publicarAvisosAdmin()
+    }
+
+    private fun publicarAvisosAdmin() {
+        val lista = avisosGuardados.map { ConstructorRed.aviso(it, delAdmin = true) }
+        _estado.update { it.copy(avisosAdmin = lista) }
+    }
 
     private fun recalcular() {
         val e = _estado.value

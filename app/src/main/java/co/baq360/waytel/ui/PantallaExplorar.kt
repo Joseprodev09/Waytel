@@ -41,7 +41,10 @@ import co.baq360.waytel.data.Fuente
 import co.baq360.waytel.data.LatLon
 import co.baq360.waytel.data.TipoDestino
 
-enum class Capa { ENCUENTRO, HOTELES, LUGARES, COMERCIOS, CORREDORES }
+enum class Capa { HIDRATACION, TARJETAS, ENCUENTRO, HOTELES, LUGARES, COMERCIOS, CORREDORES }
+
+/** Azul agua para los puntos de hidratación. */
+val ColorAgua = Color(0xFF0288D1)
 
 /** Un elemento de la lista y del mapa de "Explorar". */
 private data class Elemento(
@@ -61,7 +64,7 @@ private data class Elemento(
 @Composable
 fun PantallaExplorar(estado: EstadoUi, alIr: (Destino) -> Unit, modifier: Modifier = Modifier) {
     val red = estado.red
-    var capa by rememberSaveable { mutableStateOf(Capa.ENCUENTRO) }
+    var capa by rememberSaveable { mutableStateOf(Capa.HIDRATACION) }
     // Elemento tocado en la lista: el mapa se acerca a él.
     var foco by remember { mutableStateOf<LatLon?>(null) }
     val lang = idioma()
@@ -73,6 +76,7 @@ fun PantallaExplorar(estado: EstadoUi, alIr: (Destino) -> Unit, modifier: Modifi
         "descanso" to stringResource(R.string.servicio_descanso),
         "asistencia" to stringResource(R.string.servicio_asistencia),
         "tarjeta" to stringResource(R.string.servicio_tarjeta),
+        "precargada" to stringResource(R.string.servicio_precargada),
         "residuos" to stringResource(R.string.servicio_residuos),
     )
     val tipoLugar = mapOf(
@@ -82,10 +86,32 @@ fun PantallaExplorar(estado: EstadoUi, alIr: (Destino) -> Unit, modifier: Modifi
     )
     val lugarTexto = stringResource(R.string.tipo_lugar)
     val hotelTexto = stringResource(R.string.hotel)
+    val taquillaTexto = stringResource(R.string.taquilla)
 
     val elementos: List<Elemento> = when {
         red == null -> emptyList()
-        capa == Capa.ENCUENTRO -> red.encuentro.map { p ->
+        capa == Capa.HIDRATACION -> red.encuentro.filter { "agua" in it.servicios }.map { p ->
+            Elemento(
+                p.codigo, p.nombre,
+                "${p.horario}\n" + p.servicios.joinToString(" · ") { nombresServicio[it] ?: it },
+                p.pos, p.fuente, Destino(p.nombre, p.pos, TipoDestino.ENCUENTRO, null, p.fuente),
+            )
+        }
+        // Tarjetas: taquillas reales de las estaciones + quioscos de tarjeta precargada (simulados).
+        capa == Capa.TARJETAS ->
+            red.encuentro.filter { "tarjeta" in it.servicios }.map { p ->
+                Elemento(
+                    p.codigo, p.nombre,
+                    "${p.horario}\n" + p.servicios.filter { it != "info" }.joinToString(" · ") { nombresServicio[it] ?: it },
+                    p.pos, p.fuente, Destino(p.nombre, p.pos, TipoDestino.ENCUENTRO, null, p.fuente),
+                )
+            } + red.estaciones.filter { it.tarjeta != null }.distinctBy { it.id }.map { e ->
+                Elemento(
+                    "est-${e.id}", "${taquillaTexto} · ${e.nombre}", nombresServicio["tarjeta"] ?: "",
+                    e.pos, e.fuente, Destino(e.nombre, e.pos, TipoDestino.LUGAR, null, e.fuente),
+                )
+            }
+        capa == Capa.ENCUENTRO -> red.encuentro.filter { !it.nombre.startsWith("Hidratación") && !it.nombre.startsWith("Tarjeta precargada") }.map { p ->
             Elemento(
                 p.codigo, "${p.codigo} · ${p.nombre}",
                 "${p.nivel.replaceFirstChar { it.uppercase() }} · ${p.horario}\n" + p.servicios.joinToString(" · ") { nombresServicio[it] ?: it },
@@ -105,9 +131,11 @@ fun PantallaExplorar(estado: EstadoUi, alIr: (Destino) -> Unit, modifier: Modifi
     }
 
     val colorCapa = when (capa) {
+        Capa.HIDRATACION -> ColorAgua
+        Capa.TARJETAS -> Dorado
         Capa.ENCUENTRO -> ColorEncuentro
         Capa.HOTELES -> ColorRumbo
-        Capa.LUGARES -> Dorado
+        Capa.LUGARES -> Color(0xFFE8700F)
         Capa.COMERCIOS -> ColorPulso
         Capa.CORREDORES -> AzulOscuro
     }
@@ -120,7 +148,10 @@ fun PantallaExplorar(estado: EstadoUi, alIr: (Destino) -> Unit, modifier: Modifi
                 puntosEncuadre = foco?.let { listOf(it) } ?: if (capa == Capa.CORREDORES) anclas else elementos.map { it.pos },
                 modifier = Modifier.fillMaxSize(),
             ) {
-                elementos.forEach { e -> punto(e.pos, colorCapa, 16f, e.titulo) }
+                elementos.forEach { e ->
+                    // Las taquillas reales se ven con borde azul oscuro; los puntos simulados con borde blanco.
+                    punto(e.pos, colorCapa, 16f, e.titulo, borde = if (e.fuente == Fuente.REAL) AzulOscuro else Color.White)
+                }
                 if (capa == Capa.CORREDORES) {
                     red?.corredores?.forEach { c -> c.anclas.forEach { a -> circulo(a, 700.0, Color(c.color)) } }
                 }
@@ -155,6 +186,8 @@ fun PantallaExplorar(estado: EstadoUi, alIr: (Destino) -> Unit, modifier: Modifi
                                     Text(
                                         stringResource(
                                             when (c) {
+                                                Capa.HIDRATACION -> R.string.capa_hidratacion
+                                                Capa.TARJETAS -> R.string.capa_tarjetas
                                                 Capa.ENCUENTRO -> R.string.capa_encuentro
                                                 Capa.HOTELES -> R.string.capa_hoteles
                                                 Capa.LUGARES -> R.string.capa_lugares

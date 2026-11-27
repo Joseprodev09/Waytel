@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AdminPanelSettings
 import androidx.compose.material.icons.filled.Block
 import androidx.compose.material.icons.filled.DirectionsBus
 import androidx.compose.material.icons.filled.Event
@@ -26,6 +27,7 @@ import androidx.compose.material.icons.filled.Thunderstorm
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -39,18 +41,28 @@ import co.baq360.waytel.data.Aviso
 
 /** Áurea Ciudad · Avisos y restricciones publicados desde Áurea Pulso. */
 @Composable
-fun PantallaAvisos(estado: EstadoUi, modifier: Modifier = Modifier) {
+fun PantallaAvisos(estado: EstadoUi, alAdmin: () -> Unit, modifier: Modifier = Modifier) {
     val lang = idioma()
     LazyColumn(
         modifier.fillMaxSize().statusBarsPadding(),
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        item { Marca() }
+        item {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Marca(Modifier.weight(1f))
+                // Acceso de administrador: la app no pide login al entrar, solo aquí.
+                OutlinedButton(onClick = alAdmin) {
+                    Icon(Icons.Filled.AdminPanelSettings, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text(stringResource(R.string.admin_boton))
+                }
+            }
+        }
         item {
             Text(stringResource(R.string.avisos_titulo), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         }
-        items(estado.red?.avisos.orEmpty(), key = { it.id }) { a -> TarjetaAviso(a, lang) }
+        items(estado.avisos, key = { it.id }) { a -> TarjetaAviso(a, lang) }
     }
 }
 
@@ -77,7 +89,7 @@ private fun TarjetaAviso(a: Aviso, lang: String) {
                 Text(a.titulo.enIdioma(lang) ?: "", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
                 Text(a.texto.enIdioma(lang) ?: "", style = MaterialTheme.typography.bodyMedium)
                 Text(
-                    stringResource(R.string.avisos_publicado, a.fecha),
+                    stringResource(if (a.delAdmin) R.string.avisos_publicado_admin else R.string.avisos_publicado, a.fecha),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

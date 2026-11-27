@@ -12,8 +12,20 @@ dónde hay hidratación, sanitarios, descanso y asistencia.
 | Pestaña | Pilar | Qué hace |
 |---|---|---|
 | **Cómo llegar** | Áurea Rumbo | Desde tu ubicación (o un punto de partida de prueba) hasta un hotel o lugar: opciones directas o con transbordo, pasos a pie y en bus, el corredor de orientación (B01–B05) que debes seguir y el punto de tarjeta. Si Transmetro no llega (aeropuerto, Puerto Colombia) no inventa una ruta: indica la parada más cercana y el corredor. |
-| **Explorar** | Áurea Encuentro | Mapa y lista por capas: puntos Encuentro (Basic, Plus, Smart) con sus servicios y horario, hoteles, lugares, comercios locales y corredores. Cada elemento tiene "Cómo llegar". |
-| **Avisos** | Áurea Pulso | Avisos y restricciones publicados desde Áurea Pulso (servicio, clima, restricciones, eventos). |
+| **Explorar** | Áurea Encuentro | Mapa y lista por capas: **hidratación**, **tarjetas** (taquillas reales y quioscos de tarjeta precargada), módulos Encuentro (Basic, Plus, Smart), hoteles, lugares, comercios locales y corredores. Cada elemento tiene "Cómo llegar". |
+| **Avisos** | Áurea Pulso | Avisos y restricciones (servicio, clima, restricciones, eventos). Botón **Admin** para publicarlos. |
+
+## Administración (botón Admin)
+
+La app **no pide login al entrar**: residentes y visitantes la usan sin registrarse. En la pestaña
+**Avisos** está el botón **Admin**, que pide usuario y contraseña y abre el panel para **crear y borrar avisos**
+(tipo, fuente real o simulada, texto en español y, opcional, en inglés).
+
+Acceso de demostración: usuario `admin` · contraseña `aurea2034`.
+En el código solo se guarda la huella SHA-256 de la contraseña (`ui/AdminAvisos.kt`).
+
+Es una demostración: los avisos se guardan en el teléfono. En la versión real los guardaría la base de datos
+de Áurea Pulso, con usuarios y permisos en el servidor.
 
 Idiomas: español e inglés (según el idioma del teléfono). No requiere registro.
 
@@ -26,7 +38,7 @@ Cada dato muestra su fuente con una etiqueta:
 | **Dato real** | Rutas R1, B1, S1, GM, M, VM, A9-3 y A9-4 y estaciones troncales (OpenStreetMap); taquillas de las estaciones; hoteles y lugares |
 | **Estimado** | Tiempos de viaje (no hay información en tiempo real) |
 | **Pendiente de verificación** | Paraderos de las alimentadoras (no están en OpenStreetMap: se ubicaron cerca de lugares, hoteles y cruces) y sus horarios |
-| **Simulado** | Puntos Áurea Encuentro, comercios vinculados y algunos avisos de demostración |
+| **Simulado** | Puntos Áurea Encuentro, puntos de hidratación, quioscos de tarjeta precargada, comercios vinculados y algunos avisos de demostración |
 
 Los corredores **B01–B05** son señalización de orientación territorial, **no rutas nuevas de bus**:
 B01 Aeropuerto · B02 Estadio · B03 Ciudad · B04 Costa · B05 Región.
@@ -75,6 +87,8 @@ app/src/main/
         ├── PantallaDestino.kt Buscador de hoteles y lugares
         ├── PantallaExplorar.kt  Capas: Encuentro, hoteles, lugares, comercios, corredores
         ├── PantallaAvisos.kt
+        ├── PantallaAdmin.kt   Login de administrador y panel para publicar avisos
+        ├── AdminAvisos.kt     Acceso de demostración y avisos guardados en el teléfono
         ├── Mapa.kt            Mapa OpenStreetMap (osmdroid) y dibujo del viaje
         ├── Comunes.kt         Marca, etiqueta de fuente, código de corredor
         ├── RutasViewModel.kt

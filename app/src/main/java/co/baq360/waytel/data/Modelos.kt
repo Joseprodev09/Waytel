@@ -186,6 +186,8 @@ data class Aviso(
     val titulo: Map<String, String>,
     val texto: Map<String, String>,
     val fecha: String,
+    /** true si lo publicó un administrador desde la app (se puede borrar). */
+    val delAdmin: Boolean = false,
 )
 
 /** Lugar donde se compra o recarga la tarjeta del bus. */
