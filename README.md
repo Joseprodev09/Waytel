@@ -36,16 +36,14 @@ El portal administrativo (Áurea Pulso: simulador, gestión de soluciones y terr
 ## Abrir y ejecutar
 
 1. Abre esta carpeta en **Android Studio** (Ladybug o más reciente) y espera a que sincronice Gradle.
-2. Crea una clave de **Google Maps SDK for Android** en Google Cloud Console
-   (APIs y servicios → Credenciales → Crear clave de API, y activa "Maps SDK for Android").
-3. En la raíz del proyecto, abre o crea `local.properties` y agrega:
-   ```
-   MAPS_API_KEY=tu_clave_aqui
-   ```
-   `local.properties` no se sube a git. Sin clave la app funciona, pero el mapa sale en gris.
-4. Ejecuta en un teléfono o emulador (Android 8.0 / API 26 o superior).
+2. Ejecuta en un teléfono o emulador (Android 8.0 / API 26 o superior).
    En el emulador puedes fijar la ubicación en **Extended controls → Location**
-   (por ejemplo 10.8866, -74.7766, el aeropuerto).
+   (por ejemplo 10.90742, -74.80030, el Portal de Soledad).
+
+El mapa es **OpenStreetMap** (librería osmdroid): no necesita clave de API ni cuenta de pago,
+solo conexión a internet para descargar el mapa la primera vez.
+
+> Evita guardar el proyecto dentro de **OneDrive**: bloquea los archivos que Gradle genera al compilar.
 
 Pruebas del buscador de rutas: `./gradlew test`.
 
@@ -77,7 +75,7 @@ app/src/main/
         ├── PantallaDestino.kt Buscador de hoteles y lugares
         ├── PantallaExplorar.kt  Capas: Encuentro, hoteles, lugares, comercios, corredores
         ├── PantallaAvisos.kt
-        ├── Mapa.kt            Dibujo del viaje en Google Maps
+        ├── Mapa.kt            Mapa OpenStreetMap (osmdroid) y dibujo del viaje
         ├── Comunes.kt         Marca, etiqueta de fuente, código de corredor
         ├── RutasViewModel.kt
         └── Tema.kt            Colores BAQ ÁUREA
@@ -105,5 +103,5 @@ Las rutas vienen de las relaciones de OpenStreetMap 2382291 (R1), 2382289 (B1), 
 
 ## Créditos
 
-Mapa © Google. Recorridos sobre calles de OpenStreetMap (© colaboradores de OpenStreetMap, ODbL).
+Mapa y recorridos © colaboradores de OpenStreetMap (ODbL).
 BAQ ÁUREA · Equipo Jesús Effect · QUIJAM 2034 (escenario hipotético).

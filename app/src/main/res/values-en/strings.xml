@@ -75,7 +75,7 @@
     <string name="explorar_titulo">Explore the city</string>
     <string name="corredores_titulo">Wayfinding corridors</string>
     <string name="acerca">About Waytel</string>
-    <string name="acerca_texto">Waytel is Áurea Ciudad, the public side of BAQ ÁUREA, the Jesús Effect team programme for the QUIJAM 2034 challenge. It tells you which Transmetro route to take to your hotel or a tourist spot, where to get the bus card, and where to find water, toilets, rest areas and assistance.\n\nEvery item shows its source: real, estimate, simulated or pending verification. Routes and stations are real (OpenStreetMap); feeder stops are approximate; Encuentro points, shops and some notices are demo data. Corridors B01–B05 are wayfinding signs, not new routes.\n\nMap © Google. Routes © OpenStreetMap contributors (ODbL).</string>
+    <string name="acerca_texto">Waytel is Áurea Ciudad, the public side of BAQ ÁUREA, the Jesús Effect team programme for the QUIJAM 2034 challenge. It tells you which Transmetro route to take to your hotel or a tourist spot, where to get the bus card, and where to find water, toilets, rest areas and assistance.\n\nEvery item shows its source: real, estimate, simulated or pending verification. Routes and stations are real (OpenStreetMap); feeder stops are approximate; Encuentro points, shops and some notices are demo data. Corridors B01–B05 are wayfinding signs, not new routes.\n\nMap and routes © OpenStreetMap contributors (ODbL).</string>
     <string name="cerrar">Close</string>
     <string name="volver">Back</string>
     <string name="cargando">Loading routes…</string>

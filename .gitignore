@@ -10,3 +10,6 @@
 .cxx/
 *.apk
 *.aab
+
+# Archivos temporales del compilador de Kotlin
+.kotlin/

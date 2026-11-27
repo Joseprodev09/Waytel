@@ -66,8 +66,6 @@ fun PantallaPlan(
             MapaViaje(
                 estado = estado,
                 opcion = opcion,
-                miUbicacionVisible = permisoUbicacion && estado.origen?.esGps == true,
-                relleno = PaddingValues(top = 72.dp),
                 modifier = Modifier.fillMaxSize(),
             )
             // Barra superior sobre el mapa: logo, nombre y "Acerca de".

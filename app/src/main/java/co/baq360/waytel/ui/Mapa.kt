@@ -1,146 +1,214 @@
 package co.baq360.waytel.ui
 
+import android.graphics.DashPathEffect
+import android.graphics.Paint
+import android.graphics.drawable.GradientDrawable
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import co.baq360.waytel.data.LatLon
 import co.baq360.waytel.data.Opcion
 import co.baq360.waytel.data.Paso
-import com.google.android.gms.maps.CameraUpdateFactory
-import com.google.android.gms.maps.model.BitmapDescriptorFactory
-import com.google.android.gms.maps.model.CameraPosition
-import com.google.android.gms.maps.model.Dot
-import com.google.android.gms.maps.model.Gap
-import com.google.android.gms.maps.model.JointType
-import com.google.android.gms.maps.model.LatLng
-import com.google.android.gms.maps.model.LatLngBounds
-import com.google.maps.android.compose.Circle
-import com.google.maps.android.compose.GoogleMap
-import com.google.maps.android.compose.MapProperties
-import com.google.maps.android.compose.MapUiSettings
-import com.google.maps.android.compose.Marker
-import com.google.maps.android.compose.MarkerState
-import com.google.maps.android.compose.Polyline
-import com.google.maps.android.compose.rememberCameraPositionState
+import org.osmdroid.config.Configuration
+import org.osmdroid.tileprovider.tilesource.TileSourceFactory
+import org.osmdroid.util.BoundingBox
+import org.osmdroid.util.GeoPoint
+import org.osmdroid.views.CustomZoomButtonsController
+import org.osmdroid.views.MapView
+import org.osmdroid.views.overlay.CopyrightOverlay
+import org.osmdroid.views.overlay.Marker
+import org.osmdroid.views.overlay.Polygon
+import org.osmdroid.views.overlay.Polyline
+import java.io.File
 
-private fun LatLon.g() = LatLng(lat, lon)
+private fun LatLon.g() = GeoPoint(lat, lon)
 
 /**
- * Mapa de Google con el viaje elegido: tramos a pie punteados, tramos en bus con el
- * color de la ruta, paradas donde subes y bajas, tu posición y el destino.
- * Sin viaje elegido, muestra todas las rutas en tono suave.
+ * Mapa de OpenStreetMap (osmdroid): no necesita clave de API.
+ *
+ * @param claveEncuadre cuando cambia, el mapa se encuadra de nuevo sobre [puntosEncuadre].
+ * @param dibujar agrega las líneas y puntos; se llama cada vez que cambia lo que se muestra.
  */
 @Composable
-fun MapaViaje(
-    estado: EstadoUi,
-    opcion: Opcion?,
-    miUbicacionVisible: Boolean,
-    relleno: PaddingValues,
+fun MapaOsm(
+    claveEncuadre: Any?,
+    puntosEncuadre: List<LatLon>,
     modifier: Modifier = Modifier,
+    dibujar: MapView.() -> Unit,
 ) {
-    val camara = rememberCameraPositionState {
-        position = CameraPosition.fromLatLngZoom(LatLng(10.975, -74.81), 11.5f)
-    }
-    var cargado by remember { mutableStateOf(false) }
-    val origen = estado.origen?.pos
-    val destino = estado.destino
-
-    // Encuadra el viaje (o el origen) cada vez que cambia.
-    LaunchedEffect(cargado, opcion, origen, destino) {
-        if (!cargado) return@LaunchedEffect
-        val puntos = buildList {
-            origen?.let { add(it.g()) }
-            destino?.let { add(it.pos.g()) }
-            opcion?.pasos?.forEach { p ->
-                when (p) {
-                    is Paso.Caminar -> { add(p.desde.g()); add(p.hasta.g()) }
-                    is Paso.Bus -> p.ruta.tramo(p.sube.s, p.baja.s).forEach { add(it.g()) }
-                }
-            }
+    val contexto = LocalContext.current
+    val vista = remember {
+        // osmdroid pide identificar la app ante el servidor de mapas y guarda los mosaicos en la caché de la app.
+        Configuration.getInstance().apply {
+            userAgentValue = contexto.packageName
+            osmdroidBasePath = File(contexto.cacheDir, "osmdroid")
+            osmdroidTileCache = File(osmdroidBasePath, "tiles")
         }
-        runCatching {
-            when {
-                puntos.size >= 2 -> {
-                    val b = LatLngBounds.builder().apply { puntos.forEach { include(it) } }.build()
-                    camara.animate(CameraUpdateFactory.newLatLngBounds(b, 120), 700)
-                }
-                puntos.size == 1 -> camara.animate(CameraUpdateFactory.newLatLngZoom(puntos[0], 14f), 700)
-            }
+        MapView(contexto).apply {
+            setTileSource(TileSourceFactory.MAPNIK)
+            setMultiTouchControls(true)
+            zoomController.setVisibility(CustomZoomButtonsController.Visibility.NEVER)
+            isTilesScaledToDpi = true
+            minZoomLevel = 9.0
+            maxZoomLevel = 19.0
+            controller.setZoom(12.0)
+            controller.setCenter(GeoPoint(10.975, -74.81))
         }
     }
 
-    GoogleMap(
+    // El mapa se pausa y reanuda con la pantalla.
+    val ciclo = LocalLifecycleOwner.current.lifecycle
+    DisposableEffect(ciclo) {
+        val observador = LifecycleEventObserver { _, evento ->
+            when (evento) {
+                Lifecycle.Event.ON_RESUME -> vista.onResume()
+                Lifecycle.Event.ON_PAUSE -> vista.onPause()
+                else -> Unit
+            }
+        }
+        ciclo.addObserver(observador)
+        onDispose {
+            ciclo.removeObserver(observador)
+            vista.onDetach()
+        }
+    }
+
+    // Última clave encuadrada (no es estado de Compose: no debe provocar otra recomposición).
+    val ultimaClave = remember { arrayOfNulls<Any>(1).also { it[0] = Any() } }
+
+    AndroidView(
+        factory = { vista },
         modifier = modifier,
-        cameraPositionState = camara,
-        contentPadding = relleno,
-        properties = MapProperties(isMyLocationEnabled = miUbicacionVisible),
-        uiSettings = MapUiSettings(zoomControlsEnabled = false, myLocationButtonEnabled = false, mapToolbarEnabled = false),
-        onMapLoaded = { cargado = true },
-    ) {
-        if (opcion == null) {
-            estado.red?.rutas?.forEach { r ->
-                Polyline(points = r.puntos.map { it.g() }, color = Color(r.color).copy(alpha = 0.45f), width = 8f)
+        update = { mapa ->
+            mapa.overlays.clear()
+            mapa.dibujar()
+            mapa.overlays.add(CopyrightOverlay(mapa.context)) // "© OpenStreetMap contributors"
+            mapa.invalidate()
+            if (ultimaClave[0] != claveEncuadre) {
+                ultimaClave[0] = claveEncuadre
+                encuadrar(mapa, puntosEncuadre)
             }
-        }
+        },
+    )
+}
 
+private fun encuadrar(mapa: MapView, puntos: List<LatLon>) {
+    if (puntos.isEmpty()) return
+    val accion = {
+        if (puntos.size == 1) {
+            mapa.controller.animateTo(puntos[0].g(), 15.0, 600L)
+        } else {
+            val caja = BoundingBox.fromGeoPointsSafe(puntos.map { it.g() })
+            val borde = (48 * mapa.resources.displayMetrics.density).toInt()
+            mapa.zoomToBoundingBox(caja, true, borde)
+        }
+    }
+    // Antes del primer dibujo el mapa no tiene tamaño: se espera a que lo tenga.
+    if (mapa.width == 0) {
+        mapa.addOnFirstLayoutListener { _, _, _, _, _ -> accion() }
+    } else {
+        mapa.post { accion() }
+    }
+}
+
+/* ---------- Ayudas para dibujar ---------- */
+
+private fun MapView.dp(v: Float) = v * resources.displayMetrics.density
+
+/** Línea; punteada para los tramos a pie. */
+fun MapView.linea(puntos: List<LatLon>, color: Color, anchoDp: Float, punteada: Boolean = false) {
+    if (puntos.size < 2) return
+    val p = Polyline(this)
+    p.setPoints(puntos.map { it.g() })
+    p.outlinePaint.apply {
+        this.color = color.toArgb()
+        strokeWidth = dp(anchoDp)
+        strokeCap = Paint.Cap.ROUND
+        strokeJoin = Paint.Join.ROUND
+        if (punteada) pathEffect = DashPathEffect(floatArrayOf(dp(1f), dp(7f)), 0f)
+    }
+    p.infoWindow = null
+    overlays.add(p)
+}
+
+/** Punto redondo con borde blanco; si tiene título, al tocarlo muestra el nombre. */
+fun MapView.punto(pos: LatLon, color: Color, diametroDp: Float, titulo: String? = null, borde: Color = Color.White) {
+    val m = Marker(this)
+    m.position = pos.g()
+    m.icon = GradientDrawable().apply {
+        shape = GradientDrawable.OVAL
+        setColor(color.toArgb())
+        setStroke(dp(2.5f).toInt(), borde.toArgb())
+        val d = dp(diametroDp).toInt()
+        setSize(d, d)
+    }
+    m.setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
+    if (titulo != null) m.title = titulo else m.infoWindow = null
+    overlays.add(m)
+}
+
+/** Círculo de un radio en metros (zonas de los corredores, punto de tarjeta). */
+fun MapView.circulo(centro: LatLon, radioM: Double, color: Color, alfaRelleno: Float = 0.25f) {
+    val p = Polygon(this)
+    p.points = Polygon.pointsAsCircle(centro.g(), radioM)
+    p.fillPaint.color = color.copy(alpha = alfaRelleno).toArgb()
+    p.outlinePaint.color = color.toArgb()
+    p.outlinePaint.strokeWidth = dp(1.5f)
+    p.infoWindow = null
+    overlays.add(p)
+}
+
+/**
+ * Mapa del viaje elegido: tramos a pie punteados, tramos en bus con el color de la ruta,
+ * paradas, punto de tarjeta, tu posición y el destino. Sin viaje elegido, todas las rutas en tono suave.
+ */
+@Composable
+fun MapaViaje(estado: EstadoUi, opcion: Opcion?, modifier: Modifier = Modifier) {
+    val origen = estado.origen
+    val destino = estado.destino
+    val encuadre = buildList {
+        origen?.let { add(it.pos) }
+        destino?.let { add(it.pos) }
         opcion?.pasos?.forEach { p ->
             when (p) {
-                is Paso.Caminar -> Polyline(
-                    points = listOf(p.desde.g(), p.hasta.g()),
-                    color = AzulCaminata,
-                    width = 12f,
-                    pattern = listOf(Dot(), Gap(14f)),
-                )
+                is Paso.Caminar -> { add(p.desde); add(p.hasta) }
+                is Paso.Bus -> addAll(p.ruta.tramo(p.sube.s, p.baja.s))
+            }
+        }
+    }
+
+    MapaOsm(
+        claveEncuadre = Triple(opcion, origen, destino),
+        puntosEncuadre = encuadre,
+        modifier = modifier,
+    ) {
+        if (opcion == null) {
+            estado.red?.rutas?.forEach { r -> linea(r.puntos, Color(r.color).copy(alpha = 0.5f), 4f) }
+        }
+        opcion?.pasos?.forEach { p ->
+            when (p) {
+                is Paso.Caminar -> linea(listOf(p.desde, p.hasta), AzulCaminata, 5f, punteada = true)
                 is Paso.Bus -> {
+                    val tramo = p.ruta.tramo(p.sube.s, p.baja.s)
                     val color = Color(p.ruta.color)
-                    Polyline(points = p.ruta.tramo(p.sube.s, p.baja.s).map { it.g() }, color = Color.White, width = 22f, jointType = JointType.ROUND)
-                    Polyline(points = p.ruta.tramo(p.sube.s, p.baja.s).map { it.g() }, color = color, width = 14f, jointType = JointType.ROUND)
-                    p.paradasIntermedias.forEach {
-                        Circle(center = it.estacion.pos.g(), radius = 14.0, fillColor = Color.White, strokeColor = color, strokeWidth = 4f)
-                    }
-                    listOf(p.sube, p.baja).forEach { parada ->
-                        key(p.ruta.id, parada.estacion.id, parada.indice) {
-                            val pos = parada.estacion.pos.g()
-                            Marker(
-                                state = remember(pos) { MarkerState(position = pos) },
-                                title = parada.estacion.nombre,
-                                snippet = p.ruta.id,
-                                icon = BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_YELLOW),
-                            )
-                        }
-                    }
+                    linea(tramo, Color.White, 9f)
+                    linea(tramo, color, 6f)
+                    p.paradasIntermedias.forEach { punto(it.estacion.pos, Color.White, 9f, it.estacion.nombre, borde = color) }
+                    punto(p.sube.estacion.pos, color, 16f, p.sube.estacion.nombre)
+                    punto(p.baja.estacion.pos, color, 16f, p.baja.estacion.nombre)
                 }
             }
         }
-
-        opcion?.puntoTarjeta?.let { t ->
-            Circle(center = t.pos.g(), radius = 30.0, fillColor = ColorEncuentro.copy(alpha = 0.3f), strokeColor = ColorEncuentro, strokeWidth = 5f)
-        }
-
-        // Sin GPS (punto de partida de prueba) se marca el origen con un pin.
-        if (origen != null && estado.origen?.esGps != true) {
-            Marker(
-                state = remember(origen) { MarkerState(position = origen.g()) },
-                title = estado.origen?.nombre,
-                icon = BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_AZURE),
-            )
-        }
-        if (origen != null && estado.origen?.esGps == true && !miUbicacionVisible) {
-            Marker(state = remember(origen) { MarkerState(position = origen.g()) })
-        }
-        destino?.let { d ->
-            Marker(
-                state = remember(d.pos) { MarkerState(position = d.pos.g()) },
-                title = d.nombre,
-                icon = BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_ORANGE),
-            )
-        }
+        opcion?.puntoTarjeta?.let { circulo(it.pos, 35.0, ColorEncuentro, 0.35f) }
+        origen?.let { punto(it.pos, AzulCaminata, 18f, it.nombre) }
+        destino?.let { punto(it.pos, Dorado, 22f, it.nombre, borde = AzulOscuro) }
     }
 }

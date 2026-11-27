@@ -25,10 +25,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -42,17 +40,6 @@ import co.baq360.waytel.data.Destino
 import co.baq360.waytel.data.Fuente
 import co.baq360.waytel.data.LatLon
 import co.baq360.waytel.data.TipoDestino
-import com.google.android.gms.maps.CameraUpdateFactory
-import com.google.android.gms.maps.model.BitmapDescriptorFactory
-import com.google.android.gms.maps.model.CameraPosition
-import com.google.android.gms.maps.model.LatLng
-import com.google.maps.android.compose.Circle
-import com.google.maps.android.compose.GoogleMap
-import com.google.maps.android.compose.MapUiSettings
-import com.google.maps.android.compose.Marker
-import com.google.maps.android.compose.MarkerState
-import com.google.maps.android.compose.rememberCameraPositionState
-import kotlinx.coroutines.launch
 
 enum class Capa { ENCUENTRO, HOTELES, LUGARES, COMERCIOS, CORREDORES }
 
@@ -75,8 +62,8 @@ private data class Elemento(
 fun PantallaExplorar(estado: EstadoUi, alIr: (Destino) -> Unit, modifier: Modifier = Modifier) {
     val red = estado.red
     var capa by rememberSaveable { mutableStateOf(Capa.ENCUENTRO) }
-    val camara = rememberCameraPositionState { position = CameraPosition.fromLatLngZoom(LatLng(10.985, -74.81), 11.3f) }
-    val alcance = rememberCoroutineScope()
+    // Elemento tocado en la lista: el mapa se acerca a él.
+    var foco by remember { mutableStateOf<LatLon?>(null) }
     val lang = idioma()
 
     val nombresServicio = mapOf(
@@ -117,45 +104,25 @@ fun PantallaExplorar(estado: EstadoUi, alIr: (Destino) -> Unit, modifier: Modifi
         else -> emptyList()
     }
 
-    val tono = when (capa) {
-        Capa.ENCUENTRO -> 174f // turquesa Encuentro
-        Capa.HOTELES -> BitmapDescriptorFactory.HUE_AZURE
-        Capa.LUGARES -> BitmapDescriptorFactory.HUE_ORANGE
-        Capa.COMERCIOS -> BitmapDescriptorFactory.HUE_VIOLET
-        Capa.CORREDORES -> BitmapDescriptorFactory.HUE_YELLOW
+    val colorCapa = when (capa) {
+        Capa.ENCUENTRO -> ColorEncuentro
+        Capa.HOTELES -> ColorRumbo
+        Capa.LUGARES -> Dorado
+        Capa.COMERCIOS -> ColorPulso
+        Capa.CORREDORES -> AzulOscuro
     }
+    val anclas = red?.corredores.orEmpty().flatMap { it.anclas }
 
     Column(modifier.fillMaxSize()) {
         Box(Modifier.weight(0.45f).fillMaxWidth()) {
-            GoogleMap(
+            MapaOsm(
+                claveEncuadre = foco ?: capa,
+                puntosEncuadre = foco?.let { listOf(it) } ?: if (capa == Capa.CORREDORES) anclas else elementos.map { it.pos },
                 modifier = Modifier.fillMaxSize(),
-                cameraPositionState = camara,
-                contentPadding = PaddingValues(top = 64.dp),
-                uiSettings = MapUiSettings(zoomControlsEnabled = false, mapToolbarEnabled = false),
             ) {
-                elementos.forEach { e ->
-                    key(capa, e.clave) {
-                        val pos = LatLng(e.pos.lat, e.pos.lon)
-                        Marker(
-                            state = remember(pos) { MarkerState(position = pos) },
-                            title = e.titulo,
-                            snippet = e.subtitulo.lineSequence().firstOrNull(),
-                            icon = BitmapDescriptorFactory.defaultMarker(tono),
-                        )
-                    }
-                }
+                elementos.forEach { e -> punto(e.pos, colorCapa, 16f, e.titulo) }
                 if (capa == Capa.CORREDORES) {
-                    red?.corredores?.forEach { c ->
-                        c.anclas.forEach { a ->
-                            Circle(
-                                center = LatLng(a.lat, a.lon),
-                                radius = 700.0,
-                                fillColor = Color(c.color).copy(alpha = 0.25f),
-                                strokeColor = Color(c.color),
-                                strokeWidth = 3f,
-                            )
-                        }
-                    }
+                    red?.corredores?.forEach { c -> c.anclas.forEach { a -> circulo(a, 700.0, Color(c.color)) } }
                 }
             }
             Surface(
@@ -180,7 +147,10 @@ fun PantallaExplorar(estado: EstadoUi, alIr: (Destino) -> Unit, modifier: Modifi
                         Capa.entries.forEach { c ->
                             FilterChip(
                                 selected = capa == c,
-                                onClick = { capa = c },
+                                onClick = {
+                                    capa = c
+                                    foco = null
+                                },
                                 label = {
                                     Text(
                                         stringResource(
@@ -218,11 +188,7 @@ fun PantallaExplorar(estado: EstadoUi, alIr: (Destino) -> Unit, modifier: Modifi
                 } else {
                     items(elementos, key = { "${capa.name}-${it.clave}" }) { e ->
                         Card(
-                            onClick = {
-                                alcance.launch {
-                                    runCatching { camara.animate(CameraUpdateFactory.newLatLngZoom(LatLng(e.pos.lat, e.pos.lon), 15f), 600) }
-                                }
-                            },
+                            onClick = { foco = e.pos },
                             modifier = Modifier.fillMaxWidth(),
                             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
                         ) {

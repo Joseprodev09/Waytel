@@ -4,7 +4,9 @@
     <!-- Ubicación aproximada y precisa para saber desde dónde sales. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <!-- Internet para descargar el mapa de OpenStreetMap. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <application
         android:allowBackup="true"
@@ -15,10 +17,6 @@
         android:localeConfig="@xml/locales_config"
         android:theme="@style/Theme.BAQ360">
 
-        <!-- Clave de Google Maps: viene de local.properties (ver README). -->
-        <meta-data
-            android:name="com.google.android.geo.API_KEY"
-            android:value="${MAPS_API_KEY}" />
 
         <activity
             android:name=".MainActivity"
