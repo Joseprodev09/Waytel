@@ -1,6 +1,17 @@
 package co.baq360.waytel.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -78,4 +89,40 @@ fun CodigoCorredor(c: Corredor, conNombre: Boolean = false) {
         style = MaterialTheme.typography.labelMedium,
         modifier = Modifier.background(Color(c.color), RoundedCornerShape(4.dp)).padding(horizontal = 6.dp, vertical = 2.dp),
     )
+}
+
+/**
+ * Leyenda fija de los corredores de orientación B01–B05, para poner sobre el mapa.
+ * Al tocarla se pliega (solo los códigos) o se despliega (código y nombre).
+ */
+@Composable
+fun LeyendaCorredores(corredores: List<Corredor>, modifier: Modifier = Modifier) {
+    if (corredores.isEmpty()) return
+    var abierta by rememberSaveable { mutableStateOf(true) }
+    val lang = idioma()
+    Surface(
+        modifier = modifier.clickable { abierta = !abierta },
+        shape = RoundedCornerShape(10.dp),
+        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
+        shadowElevation = 3.dp,
+    ) {
+        Column(Modifier.padding(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            if (abierta) {
+                Text(
+                    stringResource(R.string.corredores_titulo),
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                )
+            }
+            corredores.forEach { c ->
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    CodigoCorredor(c)
+                    if (abierta) {
+                        Spacer(Modifier.width(6.dp))
+                        Text(c.nombre.enIdioma(lang) ?: "", style = MaterialTheme.typography.labelSmall)
+                    }
+                }
+            }
+        }
+    }
 }

@@ -68,6 +68,7 @@ fun PantallaPlan(
                 opcion = opcion,
                 modifier = Modifier.fillMaxSize(),
             )
+            LeyendaCorredores(estado.red?.corredores.orEmpty(), Modifier.align(Alignment.BottomEnd).padding(8.dp))
             // Barra superior sobre el mapa: logo, nombre y "Acerca de".
             Row(
                 Modifier.statusBarsPadding().padding(12.dp).fillMaxWidth(),

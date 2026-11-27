@@ -148,12 +148,13 @@ fun PantallaExplorar(estado: EstadoUi, alIr: (Destino) -> Unit, modifier: Modifi
                 puntosEncuadre = foco?.let { listOf(it) } ?: if (capa == Capa.CORREDORES) anclas else elementos.map { it.pos },
                 modifier = Modifier.fillMaxSize(),
             ) {
+                // Zonas de los corredores: suaves siempre, más marcadas en la capa "Corredores".
+                red?.corredores?.forEach { c ->
+                    c.anclas.forEach { a -> circulo(a, if (capa == Capa.CORREDORES) 700.0 else 600.0, Color(c.color), if (capa == Capa.CORREDORES) 0.25f else 0.10f) }
+                }
                 elementos.forEach { e ->
                     // Las taquillas reales se ven con borde azul oscuro; los puntos simulados con borde blanco.
                     punto(e.pos, colorCapa, 16f, e.titulo, borde = if (e.fuente == Fuente.REAL) AzulOscuro else Color.White)
-                }
-                if (capa == Capa.CORREDORES) {
-                    red?.corredores?.forEach { c -> c.anclas.forEach { a -> circulo(a, 700.0, Color(c.color)) } }
                 }
             }
             Surface(
@@ -162,6 +163,7 @@ fun PantallaExplorar(estado: EstadoUi, alIr: (Destino) -> Unit, modifier: Modifi
                 shadowElevation = 4.dp,
                 color = AzulOscuro,
             ) { Marca(Modifier.padding(horizontal = 12.dp, vertical = 6.dp), claro = true) }
+            LeyendaCorredores(red?.corredores.orEmpty(), Modifier.align(Alignment.BottomEnd).padding(8.dp))
         }
 
         Surface(
