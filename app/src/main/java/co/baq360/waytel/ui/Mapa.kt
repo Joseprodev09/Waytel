@@ -215,6 +215,7 @@ fun MapaViaje(estado: EstadoUi, opcion: Opcion?, modifier: Modifier = Modifier) 
             // Sin viaje elegido: Paradas Áurea (verde), hidratación (azul) y tarjeta precargada (dorado).
             estado.red?.encuentro?.forEach { p ->
                 when {
+                    p.estado == co.baq360.waytel.data.ESTADO_FUERA -> punto(p.pos, SemGris, 11f, p.nombre)
                     "tarjeta" in p.servicios -> punto(p.pos, Dorado, 12f, p.nombre)
                     p.nombre.startsWith(PREFIJO_PARADA_AUREA) -> punto(p.pos, ColorEncuentro, 13f, p.nombre)
                     "agua" in p.servicios -> punto(p.pos, ColorAgua, 12f, p.nombre)

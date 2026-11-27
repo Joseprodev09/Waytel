@@ -1,6 +1,19 @@
 package co.baq360.waytel.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material.icons.filled.LocalPhone
+import androidx.compose.material3.Button
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import co.baq360.waytel.data.Reportes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -41,7 +54,12 @@ import co.baq360.waytel.data.Aviso
 
 /** Áurea Ciudad · Avisos y restricciones publicados desde Áurea Pulso. */
 @Composable
-fun PantallaAvisos(estado: EstadoUi, alAdmin: () -> Unit, modifier: Modifier = Modifier) {
+fun PantallaAvisos(
+    estado: EstadoUi,
+    alAdmin: () -> Unit,
+    alReportar: (categoria: String, descripcion: String, lugar: String) -> List<String>,
+    modifier: Modifier = Modifier,
+) {
     val lang = idioma()
     LazyColumn(
         modifier.fillMaxSize().statusBarsPadding(),
@@ -62,7 +80,77 @@ fun PantallaAvisos(estado: EstadoUi, alAdmin: () -> Unit, modifier: Modifier = M
         item {
             Text(stringResource(R.string.avisos_titulo), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         }
+        // Rutas suspendidas por BAQ Pulso (cambios de recorrido).
+        items(estado.red?.rutasSuspendidas.orEmpty(), key = { "susp-${it.id}" }) { r ->
+            Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = SemRojo.copy(alpha = 0.10f))) {
+                Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Filled.Block, contentDescription = null, tint = SemRojo)
+                    Spacer(Modifier.width(8.dp))
+                    Text(stringResource(R.string.ruta_suspendida, r.nombre), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
+                }
+            }
+        }
         items(estado.avisos, key = { it.id }) { a -> TarjetaAviso(a, lang) }
+        item { TarjetaEmergencias() }
+        item { FormularioReporte(alReportar) }
+    }
+}
+
+/** Canales oficiales de emergencia. Los puntos Encuentro orientan y derivan: no son centros médicos ni policiales. */
+@Composable
+private fun TarjetaEmergencias() {
+    Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = SemRojo.copy(alpha = 0.08f))) {
+        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Filled.LocalPhone, contentDescription = null, tint = SemRojo)
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(R.string.emergencias_titulo), style = MaterialTheme.typography.titleMedium)
+            }
+            Text(stringResource(R.string.emergencias_123), fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.emergencias_encuentro), style = MaterialTheme.typography.bodySmall)
+        }
+    }
+}
+
+/** Reporte ciudadano sin cuenta: queda pendiente de revisión antes de publicarse como información oficial. */
+@Composable
+private fun FormularioReporte(alReportar: (String, String, String) -> List<String>) {
+    var categoria by rememberSaveable { mutableStateOf("senalizacion") }
+    var lugar by rememberSaveable { mutableStateOf("") }
+    var descripcion by rememberSaveable { mutableStateOf("") }
+    var errores by remember { mutableStateOf(emptyList<String>()) }
+    var enviado by rememberSaveable { mutableStateOf(false) }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(stringResource(R.string.rep_titulo), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.rep_nota), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Reportes.CATEGORIAS.forEach { c ->
+                    FilterChip(selected = categoria == c, onClick = { categoria = c; enviado = false }, label = { Text(nombreCategoriaReporte(c)) })
+                }
+            }
+            OutlinedTextField(
+                lugar, { lugar = it; enviado = false },
+                label = { Text(stringResource(R.string.rep_lugar)) }, singleLine = true,
+                isError = "lugar" in errores, modifier = Modifier.fillMaxWidth(),
+            )
+            OutlinedTextField(
+                descripcion, { descripcion = it; enviado = false },
+                label = { Text(stringResource(R.string.rep_descripcion)) }, minLines = 3,
+                isError = "descripcion" in errores, modifier = Modifier.fillMaxWidth(),
+                supportingText = { if ("descripcion" in errores) Text(stringResource(R.string.rep_error_descripcion, Reportes.MIN_DESCRIPCION)) },
+            )
+            if ("lugar" in errores) Text(stringResource(R.string.rep_error_lugar), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+            Button(onClick = {
+                errores = alReportar(categoria, descripcion, lugar)
+                if (errores.isEmpty()) {
+                    enviado = true
+                    lugar = ""
+                    descripcion = ""
+                }
+            }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.rep_enviar)) }
+            if (enviado) Text(stringResource(R.string.rep_enviado), color = SemVerde, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold)
+        }
     }
 }
 

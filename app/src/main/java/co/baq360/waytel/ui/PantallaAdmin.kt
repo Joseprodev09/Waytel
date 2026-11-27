@@ -48,8 +48,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import co.baq360.waytel.R
-import co.baq360.waytel.data.AccionJson
-import co.baq360.waytel.data.AvisoJson
+import co.baq360.waytel.data.AjusteElemento
+import co.baq360.waytel.data.Intervencion
 
 /** Ventana de inicio de sesión del administrador (solo se abre desde el botón "Admin"). */
 @Composable
@@ -90,34 +90,31 @@ fun DialogoLoginAdmin(alEntrar: (usuario: String, clave: String) -> Boolean, alC
 
 private val TIPOS = listOf("servicio", "clima", "restriccion", "evento")
 
-/** Pestañas del modo Gestión (Áurea Pulso). */
+/** Los 4 módulos de BAQ Pulso. */
 enum class PestanaGestion(val titulo: Int) {
+    PANEL(R.string.gestion_panel),
     SIMULADOR(R.string.gestion_simulador),
-    ACCIONES(R.string.gestion_acciones),
-    CONTINGENCIAS(R.string.gestion_contingencias),
-    AVISOS(R.string.gestion_avisos),
+    SOLUCIONES(R.string.gestion_soluciones),
+    TERRITORIO(R.string.gestion_territorio),
 }
 
 /**
- * Modo Gestión (Áurea Pulso), solo para administradores: simulador ida vs. retorno,
- * tablero de acciones, evento y contingencias por corredor, y avisos.
+ * BAQ Pulso · portal administrativo (con usuario y clave), conectado a la misma base de datos
+ * que el portal ciudadano: Panel general, Simulador urbano, Gestión de soluciones y Gestión territorial.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PantallaAdmin(
     estado: EstadoUi,
-    alPublicar: (tipo: String, fuente: String, tituloEs: String, textoEs: String, tituloEn: String, textoEn: String) -> Unit,
-    alBorrar: (id: String) -> Unit,
-    alEvento: (Boolean, AvisoJson?) -> Unit,
-    alContingencia: (corredor: String, tipo: String, aviso: AvisoJson) -> Unit,
-    alCargarAcciones: (List<AccionJson>) -> Unit,
-    alAvanzarAccion: (String) -> Unit,
-    alBorrarAcciones: () -> Unit,
+    vm: RutasViewModel,
     alSalir: () -> Unit,
     alVolver: () -> Unit,
 ) {
-    var pestana by rememberSaveable { mutableStateOf(PestanaGestion.SIMULADOR) }
-    var parametros by remember { mutableStateOf(ParametrosSimulador()) }
+    var pestana by rememberSaveable { mutableStateOf(PestanaGestion.PANEL) }
+    var seccion by rememberSaveable { mutableStateOf(SeccionTerritorio.ENCUENTRO) }
+    var comparar by rememberSaveable { mutableStateOf<String?>(null) }
+    var editandoInt by remember { mutableStateOf<Intervencion?>(null) }
+    var editandoEl by remember { mutableStateOf<AjusteElemento?>(null) }
     var tipo by rememberSaveable { mutableStateOf("servicio") }
     var fuente by rememberSaveable { mutableStateOf("real") }
     var tituloEs by rememberSaveable { mutableStateOf("") }
@@ -133,7 +130,7 @@ fun PantallaAdmin(
                 title = {
                     Column {
                         Text(stringResource(R.string.admin_titulo), fontWeight = FontWeight.Bold)
-                        Text("Áurea Pulso", style = MaterialTheme.typography.labelSmall)
+                        Text("BAQ Pulso", style = MaterialTheme.typography.labelSmall)
                     }
                 },
                 navigationIcon = {
@@ -166,13 +163,32 @@ fun PantallaAdmin(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
           when (pestana) {
-            PestanaGestion.SIMULADOR -> tabSimulador(parametros, { parametros = it }) {
-                alCargarAcciones(it)
-                pestana = PestanaGestion.ACCIONES
-            }
-            PestanaGestion.ACCIONES -> tabAcciones(estado.acciones, alAvanzarAccion, alBorrarAcciones)
-            PestanaGestion.CONTINGENCIAS -> tabContingencias(estado, alEvento, alContingencia)
-            PestanaGestion.AVISOS -> {
+            PestanaGestion.PANEL -> tabPanel(estado, vm::seleccionarEscenario) { pestana = it }
+            PestanaGestion.SIMULADOR -> tabSimulador(
+                estado,
+                alSeleccionar = vm::seleccionarEscenario,
+                alGuardar = vm::guardarEscenario,
+                alDuplicar = vm::duplicarEscenario,
+                alBorrar = vm::borrarEscenario,
+                alUmbral = vm::setUmbral,
+                alCrearIntervencion = { r -> estado.escenario?.let { editandoInt = intervencionDesde(it.id, r) } },
+                comparar = comparar,
+                alComparar = { comparar = it },
+            )
+            PestanaGestion.SOLUCIONES -> tabSoluciones(
+                estado,
+                alSeleccionar = vm::seleccionarEscenario,
+                alNueva = { r -> estado.escenario?.let { editandoInt = intervencionDesde(it.id, r) } },
+                alEditar = { editandoInt = it },
+                alAvanzar = { vm.avanzarIntervencion(it) },
+                alComunicar = { vm.comunicarIntervencion(it.id, avisoDeIntervencion(it)) },
+                alBorrar = vm::borrarIntervencion,
+            )
+            PestanaGestion.TERRITORIO -> {
+            tabTerritorio(estado, seccion, { seccion = it }, { editandoEl = it }, vm::guardarAjuste, vm::quitarAjuste)
+            if (seccion == SeccionTerritorio.AVISOS) {
+            seccionReportes(estado, vm::revisarReporte)
+            tabContingencias(estado, vm::setEventoActivo, vm::alternarContingencia)
             item {
                 Card(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -198,7 +214,7 @@ fun PantallaAdmin(
 
                         Button(
                             onClick = {
-                                alPublicar(tipo, fuente, tituloEs, textoEs, tituloEn, textoEn)
+                                vm.crearAviso(tipo, fuente, tituloEs, textoEs, tituloEn, textoEn)
                                 tituloEs = ""; textoEs = ""; tituloEn = ""; textoEn = ""
                             },
                             enabled = tituloEs.isNotBlank() && textoEs.isNotBlank(),
@@ -232,9 +248,24 @@ fun PantallaAdmin(
                 }
             }
             }
+            }
           }
         }
       }
+    }
+
+    editandoInt?.let { i ->
+        DialogoIntervencion(i, alGuardar = {
+            vm.guardarIntervencion(it)
+            editandoInt = null
+            pestana = PestanaGestion.SOLUCIONES
+        }, alCerrar = { editandoInt = null })
+    }
+    editandoEl?.let { a ->
+        DialogoElemento(a, alGuardar = {
+            vm.guardarAjuste(it)
+            editandoEl = null
+        }, alCerrar = { editandoEl = null })
     }
 
     porBorrar?.let { id ->
@@ -244,7 +275,7 @@ fun PantallaAdmin(
             text = { Text(stringResource(R.string.admin_borrar_confirmar)) },
             confirmButton = {
                 TextButton(onClick = {
-                    alBorrar(id)
+                    vm.borrarAviso(id)
                     porBorrar = null
                 }) { Text(stringResource(R.string.admin_borrar)) }
             },

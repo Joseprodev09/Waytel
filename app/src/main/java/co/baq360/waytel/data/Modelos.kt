@@ -103,6 +103,21 @@ data class CircuitoJson(
 )
 
 @Serializable
+data class ArchivoSenales(val senales: List<SenalJson>)
+
+/** Señal de orientación de un corredor (propuesta). */
+@Serializable
+data class SenalJson(
+    val codigo: String,
+    val corredor: String,
+    val nombre: String,
+    val lat: Double,
+    val lon: Double,
+    val tipo: String = "orientacion",
+    val fuente: String = "simulado",
+)
+
+@Serializable
 data class ArchivoComercios(val comercios: List<ComercioJson>)
 
 @Serializable
@@ -113,6 +128,9 @@ data class ComercioJson(
     val categoria: String,
     val descripcion: Map<String, String>,
     val fuente: String = "simulado",
+    /** Circuito Rumbo Explora al que está vinculado (id de circuitos.json). */
+    val circuito: String? = null,
+    val horario: String? = null,
 )
 
 @Serializable
@@ -172,6 +190,9 @@ data class LugarJson(
 
 data class LatLon(val lat: Double, val lon: Double)
 
+/** Estado de un elemento deshabilitado por el administrador. */
+const val ESTADO_FUERA = "fuera_servicio"
+
 /** De dónde sale un dato: la app siempre lo muestra para no confundir lo real con lo simulado. */
 enum class Fuente {
     REAL, ESTIMADO, SIMULADO, PENDIENTE;
@@ -217,7 +238,22 @@ data class PuntoEncuentro(
     val horario: String,
     val fuente: Fuente,
     val accesibilidad: List<String> = emptyList(),
+    /** disponible, alta_demanda, contingencia o fuera_servicio */
     val estado: String = "disponible",
+    /** Fecha de la última actualización (AAAA-MM-DD), null si viene de los datos iniciales. */
+    val actualizado: String? = null,
+)
+
+/** Señal de orientación en la vía. */
+data class Senal(
+    val codigo: String,
+    val corredor: String,
+    val nombre: String,
+    val pos: LatLon,
+    val tipo: String,
+    val fuente: Fuente,
+    val estado: String = "disponible",
+    val actualizado: String? = null,
 )
 
 data class Articulacion(
@@ -248,6 +284,10 @@ data class Comercio(
     val categoria: String,
     val descripcion: Map<String, String>,
     val fuente: Fuente,
+    val circuito: String? = null,
+    val horario: String? = null,
+    val estado: String = "disponible",
+    val actualizado: String? = null,
 )
 
 data class Aviso(
@@ -312,6 +352,12 @@ data class Destino(
     val fuente: Fuente = Fuente.REAL,
     /** Descripción corta del sitio turístico (es/en). */
     val descripcion: Map<String, String> = emptyMap(),
+    /** disponible o fuera_servicio (cerrado temporalmente). */
+    val estado: String = "disponible",
+    /** Alojamiento: disponibilidad REPORTADA por el establecimiento (con_cupos, pocos_cupos, sin_cupos); null = sin reporte. */
+    val disponibilidad: String? = null,
+    val horario: String? = null,
+    val actualizado: String? = null,
 )
 
 /** Todo lo que la app muestra: rutas, paradas, destinos, corredores, puntos Encuentro, comercios y avisos. */
@@ -325,11 +371,24 @@ class Red(
     val avisos: List<Aviso>,
     val articulacion: List<Articulacion> = emptyList(),
     val circuitos: List<Circuito> = emptyList(),
+    val senales: List<Senal> = emptyList(),
+    /** Rutas suspendidas por el administrador (no se usan para planear viajes). */
+    val rutasSuspendidas: List<Ruta> = emptyList(),
 ) {
-    /** Taquillas reales de las estaciones y puntos Encuentro que venden la tarjeta. */
+    /** Taquillas reales de las estaciones y puntos Encuentro que venden la tarjeta (sin los que están fuera de servicio). */
     val puntosTarjeta: List<PuntoTarjeta> =
         estaciones.filter { it.tarjeta != null }.distinctBy { it.id }.map { PuntoTarjeta(it.nombre, it.pos, it.fuente) } +
-            encuentro.filter { "tarjeta" in it.servicios }.map { PuntoTarjeta(it.nombre, it.pos, it.fuente) }
+            encuentro.filter { "tarjeta" in it.servicios && it.estado != ESTADO_FUERA }.map { PuntoTarjeta(it.nombre, it.pos, it.fuente) }
+
+    /** Copia con otros datos (los ajustes del administrador). */
+    fun copia(
+        rutas: List<Ruta> = this.rutas,
+        destinos: List<Destino> = this.destinos,
+        encuentro: List<PuntoEncuentro> = this.encuentro,
+        comercios: List<Comercio> = this.comercios,
+        senales: List<Senal> = this.senales,
+        rutasSuspendidas: List<Ruta> = this.rutasSuspendidas,
+    ) = Red(rutas, estaciones, destinos, corredores, encuentro, comercios, avisos, articulacion, circuitos, senales, rutasSuspendidas)
 
     /** Corredor de orientación más cercano a un punto (el de la señalización que verá el visitante). */
     fun corredor(codigo: String): Corredor? = corredores.firstOrNull { it.codigo == codigo }

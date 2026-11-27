@@ -1,0 +1,131 @@
+{
+ "nota": "Señalización de orientación propuesta para los corredores B01–B05 (simulada, sujeta a acuerdo). Solo dentro del Distrito.",
+ "senales": [
+  {
+   "codigo": "SE-B02-1",
+   "corredor": "B02",
+   "nombre": "Señal B02 · Estadio Metropolitano",
+   "lat": 10.92707,
+   "lon": -74.79926,
+   "tipo": "orientacion",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "SE-B02-3",
+   "corredor": "B02",
+   "nombre": "Señal B02 · Buenos Aires",
+   "lat": 10.9376,
+   "lon": -74.7981,
+   "tipo": "orientacion",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "SE-B03-1",
+   "corredor": "B03",
+   "nombre": "Señal B03 · Paseo Bolívar",
+   "lat": 10.98192,
+   "lon": -74.7778,
+   "tipo": "orientacion",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "SE-B03-2",
+   "corredor": "B03",
+   "nombre": "Señal B03 · Museo del Carnaval",
+   "lat": 10.99303,
+   "lon": -74.7877,
+   "tipo": "orientacion",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "SE-B03-3",
+   "corredor": "B03",
+   "nombre": "Señal B03 · Museo Bolivariano",
+   "lat": 10.99916,
+   "lon": -74.80031,
+   "tipo": "orientacion",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "SE-B03-4",
+   "corredor": "B03",
+   "nombre": "Señal B03 · Gran Malecón · Pabellón de Cristal",
+   "lat": 11.0155,
+   "lon": -74.7893,
+   "tipo": "orientacion",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "SE-B03-5",
+   "corredor": "B03",
+   "nombre": "Señal B03 · Parque Venezuela",
+   "lat": 11.00259,
+   "lon": -74.82186,
+   "tipo": "orientacion",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "SE-B03-6",
+   "corredor": "B03",
+   "nombre": "Señal B03 · C. C. Buenavista",
+   "lat": 11.01432,
+   "lon": -74.82716,
+   "tipo": "orientacion",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "SE-B03-7",
+   "corredor": "B03",
+   "nombre": "Señal B03 · Joe Arroyo",
+   "lat": 10.99467,
+   "lon": -74.80772,
+   "tipo": "orientacion",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "SE-B03-8",
+   "corredor": "B03",
+   "nombre": "Señal B03 · Catedral Metropolitana María Reina",
+   "lat": 10.9885,
+   "lon": -74.79061,
+   "tipo": "orientacion",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "SE-B04-1",
+   "corredor": "B04",
+   "nombre": "Señal B04 · Ventana al Mundo",
+   "lat": 11.033,
+   "lon": -74.83107,
+   "tipo": "orientacion",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "SE-B04-2",
+   "corredor": "B04",
+   "nombre": "Señal B04 · Ecoparque Ciénaga de Mallorquín",
+   "lat": 11.03116,
+   "lon": -74.84511,
+   "tipo": "orientacion",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "SE-B04-3",
+   "corredor": "B04",
+   "nombre": "Señal B04 · Tren de Puerto Mocho",
+   "lat": 11.046,
+   "lon": -74.83004,
+   "tipo": "orientacion",
+   "fuente": "simulado"
+  },
+  {
+   "codigo": "SE-B05-1",
+   "corredor": "B05",
+   "nombre": "Señal B05 · Buenos Aires",
+   "lat": 10.94328,
+   "lon": -74.83368,
+   "tipo": "orientacion",
+   "fuente": "simulado"
+  }
+ ]
+}

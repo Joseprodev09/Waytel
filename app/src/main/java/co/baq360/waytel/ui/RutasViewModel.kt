@@ -4,15 +4,22 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import co.baq360.waytel.data.Aviso
-import co.baq360.waytel.data.AccionJson
+import co.baq360.waytel.data.AjusteElemento
 import co.baq360.waytel.data.AvisoJson
 import co.baq360.waytel.data.ConstructorRed
 import co.baq360.waytel.data.Destino
+import co.baq360.waytel.data.EscenarioEvento
+import co.baq360.waytel.data.Gestion
+import co.baq360.waytel.data.Intervencion
 import co.baq360.waytel.data.Geo
 import co.baq360.waytel.data.LatLon
 import co.baq360.waytel.data.Opcion
 import co.baq360.waytel.data.Planificador
 import co.baq360.waytel.data.Red
+import co.baq360.waytel.data.ReporteCiudadano
+import co.baq360.waytel.data.Reportes
+import co.baq360.waytel.data.Simulador
+import co.baq360.waytel.data.Territorio
 import co.baq360.waytel.data.TextosDatos
 import co.baq360.waytel.data.TipoDestino
 import kotlinx.coroutines.Dispatchers
@@ -51,9 +58,17 @@ data class EstadoUi(
     val adminActivo: Boolean = false,
     /** Hay un evento activo: se muestran los puntos de articulación y lanzaderas. */
     val eventoActivo: Boolean = false,
-    /** Tablero de acciones de Áurea Pulso. */
-    val acciones: List<AccionJson> = emptyList(),
+    /* ---------- BAQ Pulso (misma base de datos que el portal ciudadano) ---------- */
+    val escenarios: List<EscenarioEvento> = emptyList(),
+    val escenarioId: String? = null,
+    val intervenciones: List<Intervencion> = emptyList(),
+    val ajustes: List<AjusteElemento> = emptyList(),
+    val reportes: List<ReporteCiudadano> = emptyList(),
+    /** Umbral (%) del semáforo amarillo. */
+    val umbral: Int = Simulador.UMBRAL_POR_DEFECTO,
 ) {
+    val escenario: EscenarioEvento? get() = escenarios.firstOrNull { it.id == escenarioId } ?: escenarios.firstOrNull()
+
     /** Corredores con una contingencia activa (alerta de arroyo o cierre). */
     val corredoresEnContingencia: Set<String>
         get() = avisosAdmin.filter { it.id.startsWith("CONT-") }.map { it.id.split("-")[1] }.toSet()
@@ -80,20 +95,42 @@ class RutasViewModel(app: Application) : AndroidViewModel(app) {
     private val almacen = AlmacenAvisos(app)
     private var avisosGuardados: List<AvisoJson> = emptyList()
 
+    /** Red tal como viene en los datos; la que ve el ciudadano lleva encima los ajustes del administrador. */
+    private var redBase: Red? = null
+
     init {
         avisosGuardados = almacen.leer()
         publicarAvisosAdmin()
-        _estado.update { it.copy(eventoActivo = almacen.eventoActivo, acciones = almacen.leerAcciones()) }
+        val escenarios = almacen.leerEscenarios().ifEmpty { listOf(Simulador.escenarioDemo()).also { almacen.guardarEscenarios(it) } }
+        _estado.update {
+            it.copy(
+                eventoActivo = almacen.eventoActivo,
+                escenarios = escenarios,
+                escenarioId = almacen.escenarioId ?: escenarios.first().id,
+                intervenciones = almacen.leerIntervenciones(),
+                ajustes = almacen.leerAjustes(),
+                reportes = almacen.leerReportes(),
+                umbral = almacen.umbral,
+            )
+        }
         viewModelScope.launch {
             val red = runCatching { withContext(Dispatchers.IO) { cargarRed() } }.getOrNull()
             if (red == null) {
                 _estado.update { it.copy(errorDatos = true) }
                 return@launch
             }
-            planificador = Planificador(red)
-            _estado.update { it.copy(red = red) }
-            recalcular()
+            redBase = red
+            aplicarAjustes()
         }
+    }
+
+    /** Arma la red pública con los ajustes autorizados y vuelve a calcular el viaje. */
+    private fun aplicarAjustes() {
+        val base = redBase ?: return
+        val red = runCatching { Territorio.aplicar(base, _estado.value.ajustes) }.getOrDefault(base)
+        planificador = Planificador(red)
+        _estado.update { it.copy(red = red) }
+        recalcular()
     }
 
     private fun cargarRed(): Red {
@@ -111,6 +148,7 @@ class RutasViewModel(app: Application) : AndroidViewModel(app) {
                 avisos = leer("avisos"),
                 articulacion = leer("articulacion"),
                 circuitos = leer("circuitos"),
+                senales = leer("senales"),
             ),
         )
     }
@@ -214,25 +252,132 @@ class RutasViewModel(app: Application) : AndroidViewModel(app) {
         publicarAvisosAdmin()
     }
 
-    fun cargarAcciones(nuevas: List<AccionJson>) {
-        if (!_estado.value.adminActivo) return
-        val ids = nuevas.map { it.id }.toSet()
-        val lista = _estado.value.acciones.filterNot { it.id in ids } + nuevas
-        almacen.guardarAcciones(lista)
-        _estado.update { it.copy(acciones = lista) }
+    private fun hoy() = LocalDate.now().toString()
+
+    private fun nuevoId(prefijo: String) = "$prefijo-${System.currentTimeMillis()}"
+
+    /* ---------- Simulador urbano: escenarios ---------- */
+
+    fun seleccionarEscenario(id: String) {
+        almacen.escenarioId = id
+        _estado.update { it.copy(escenarioId = id) }
     }
 
-    fun avanzarAccion(id: String) {
+    /** Guarda un escenario nuevo o editado (los resultados se recalculan solos en la pantalla). */
+    fun guardarEscenario(e: EscenarioEvento) {
         if (!_estado.value.adminActivo) return
-        val lista = _estado.value.acciones.map { if (it.id == id) it.copy(estado = it.estado.siguiente()) else it }
-        almacen.guardarAcciones(lista)
-        _estado.update { it.copy(acciones = lista) }
+        val lista = _estado.value.escenarios.let { l -> if (l.any { it.id == e.id }) l.map { if (it.id == e.id) e else it } else l + e }
+        almacen.guardarEscenarios(lista)
+        _estado.update { it.copy(escenarios = lista) }
     }
 
-    fun borrarAcciones() {
+    /** Crea un escenario a partir del seleccionado (o del de demostración) y lo selecciona. */
+    fun duplicarEscenario(nombre: String) {
         if (!_estado.value.adminActivo) return
-        almacen.guardarAcciones(emptyList())
-        _estado.update { it.copy(acciones = emptyList()) }
+        val base = _estado.value.escenario ?: Simulador.escenarioDemo()
+        val nuevo = base.copy(id = nuevoId("esc"), nombre = nombre)
+        guardarEscenario(nuevo)
+        seleccionarEscenario(nuevo.id)
+    }
+
+    fun borrarEscenario(id: String) {
+        val e = _estado.value
+        if (!e.adminActivo || e.escenarios.size <= 1) return
+        val lista = e.escenarios.filterNot { it.id == id }
+        val interv = e.intervenciones.filterNot { it.escenarioId == id }
+        almacen.guardarEscenarios(lista)
+        almacen.guardarIntervenciones(interv)
+        _estado.update { it.copy(escenarios = lista, intervenciones = interv) }
+        if (e.escenarioId == id) seleccionarEscenario(lista.first().id)
+    }
+
+    fun setUmbral(valor: Int) {
+        if (!_estado.value.adminActivo) return
+        val v = valor.coerceIn(50, 100)
+        almacen.umbral = v
+        _estado.update { it.copy(umbral = v) }
+    }
+
+    /* ---------- Gestión de soluciones ---------- */
+
+    fun guardarIntervencion(i: Intervencion) {
+        if (!_estado.value.adminActivo) return
+        val conId = if (i.id.isBlank()) i.copy(id = nuevoId("INT")) else i
+        val lista = _estado.value.intervenciones.let { l -> if (l.any { it.id == conId.id }) l.map { if (it.id == conId.id) conId else it } else l + conId }
+        almacen.guardarIntervenciones(lista)
+        _estado.update { it.copy(intervenciones = lista) }
+    }
+
+    /** Pasa al siguiente estado; a Ejecución verificada solo con evidencia. */
+    fun avanzarIntervencion(id: String): Boolean {
+        val i = _estado.value.intervenciones.firstOrNull { it.id == id } ?: return false
+        if (!_estado.value.adminActivo || !Gestion.puedeAvanzar(i)) return false
+        guardarIntervencion(i.copy(estado = i.estado.siguiente()))
+        return true
+    }
+
+    fun borrarIntervencion(id: String) {
+        if (!_estado.value.adminActivo) return
+        val lista = _estado.value.intervenciones.filterNot { it.id == id }
+        almacen.guardarIntervenciones(lista)
+        _estado.update { it.copy(intervenciones = lista) }
+    }
+
+    /** Comunica una intervención a la ciudadanía (aviso público) y la marca como comunicada. */
+    fun comunicarIntervencion(id: String, aviso: AvisoJson) {
+        val i = _estado.value.intervenciones.firstOrNull { it.id == id } ?: return
+        if (!_estado.value.adminActivo) return
+        publicarAviso(aviso.copy(id = "INT-$id"))
+        guardarIntervencion(i.copy(comunicada = true))
+    }
+
+    /* ---------- Gestión territorial ---------- */
+
+    /** Crea o reemplaza el ajuste de un elemento; el portal ciudadano se actualiza al instante. */
+    fun guardarAjuste(a: AjusteElemento) {
+        if (!_estado.value.adminActivo) return
+        val conFecha = a.copy(id = if (a.id.isBlank()) nuevoId("N") else a.id, actualizado = hoy())
+        val lista = _estado.value.ajustes.filterNot { it.id == conFecha.id } + conFecha
+        almacen.guardarAjustes(lista)
+        _estado.update { it.copy(ajustes = lista) }
+        aplicarAjustes()
+    }
+
+    /** Quita el ajuste: el elemento vuelve a los datos iniciales (o desaparece si era nuevo). */
+    fun quitarAjuste(id: String) {
+        if (!_estado.value.adminActivo) return
+        val lista = _estado.value.ajustes.filterNot { it.id == id }
+        almacen.guardarAjustes(lista)
+        _estado.update { it.copy(ajustes = lista) }
+        aplicarAjustes()
+    }
+
+    /* ---------- Reportes ciudadanos (sin cuenta) ---------- */
+
+    /** Guarda el reporte como pendiente de revisión. Devuelve los campos con error (vacío si se envió). */
+    fun enviarReporte(categoria: String, descripcion: String, lugar: String, pos: LatLon?): List<String> {
+        val errores = Reportes.validar(categoria, descripcion, lugar)
+        if (errores.isNotEmpty()) return errores
+        val r = ReporteCiudadano(nuevoId("REP"), categoria, descripcion.trim(), lugar.trim(), pos?.lat, pos?.lon, hoy())
+        val lista = listOf(r) + _estado.value.reportes
+        almacen.guardarReportes(lista)
+        _estado.update { it.copy(reportes = lista) }
+        return emptyList()
+    }
+
+    /** El administrador revisa el reporte: lo publica como aviso oficial o lo descarta. */
+    fun revisarReporte(id: String, aviso: AvisoJson?) {
+        if (!_estado.value.adminActivo) return
+        if (aviso != null) publicarAviso(aviso.copy(id = "REP-$id"))
+        val lista = _estado.value.reportes.map { if (it.id == id) it.copy(estado = if (aviso != null) "publicado" else "descartado") else it }
+        almacen.guardarReportes(lista)
+        _estado.update { it.copy(reportes = lista) }
+    }
+
+    private fun publicarAviso(aviso: AvisoJson) {
+        avisosGuardados = listOf(aviso.copy(fecha = aviso.fecha.ifBlank { hoy() })) + avisosGuardados.filterNot { it.id == aviso.id }
+        almacen.guardar(avisosGuardados)
+        publicarAvisosAdmin()
     }
 
     private fun publicarAvisosAdmin() {

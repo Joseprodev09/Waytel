@@ -20,16 +20,22 @@ olas B04, mapa B05) y hay un botón **ES / EN** para cambiar el idioma dentro de
 |---|---|---|
 | **Cómo llegar** | Áurea Rumbo | Desde tu ubicación (o un punto de partida de prueba) hasta un hotel o lugar: opciones directas o con transbordo, pasos a pie y en bus, el corredor de orientación (B01–B05) y el punto de tarjeta. Botón **Cómo volver** (invierte origen y destino) y **Guía rápida Áurea Pass**. Al inicio: destinos con un toque, atajos a Agua, Tarjeta y Paradas, y "¿Por qué ir en Transmetro?". En cada viaje muestra los puntos Encuentro en el camino. Muestra arriba los avisos de evento activo y de contingencia. Si Transmetro no llega (aeropuerto, Puerto Colombia) no inventa una ruta: indica la parada más cercana y el corredor. |
 | **Explorar** | Áurea Encuentro | Filtros por necesidad: **Paradas** (todas las paradas con las rutas que pasan), **Agua**, **Baños**, **Sombra y descanso**, **Información bilingüe**, **Tarjetas** (taquillas reales y quioscos de tarjeta precargada), **Comercio local**, **Turismo**, **Circuitos Rumbo Explora** (Centro/Barrio Abajo, Gran Malecón, Puerto Mocho/Mallorquín, con transporte, aforo y horario), hoteles y corredores. Con un evento activo aparece **Evento** (puntos de articulación y lanzaderas). Cada punto Encuentro tiene ficha: nivel **Esencial / Integral / Inteligente**, estado (**Disponible / Alta demanda / Contingencia**) y accesibilidad. |
-| **Avisos** | Áurea Pulso | Avisos y restricciones. Botón **Admin** para entrar al modo Gestión. |
+| **Avisos** | Áurea Pulso | Avisos, cierres y rutas suspendidas; canales de emergencia (123); formulario para **reportar un problema** (señalización, accesibilidad, infraestructura, servicio) sin cuenta, que se revisa antes de publicarse. Botón **Admin** para entrar a BAQ Pulso. |
 
-**Modo Gestión** (Áurea Pulso, con usuario y contraseña):
+**BAQ Pulso · portal administrativo** (usuario y contraseña, misma base de datos que el portal ciudadano):
 
-| Pestaña | Qué hace |
+| Módulo | Qué hace |
 |---|---|
-| **Simulador** | Ida vs. retorno: escenario (cotidiano, concierto, partido, evento mayor), sentido, % en transporte colectivo y rotaciones. Cuatro resultados: demanda, oferta libre (con la reserva del residente intocable), déficit y refuerzo (viajes y buses). Ejemplo del documento: 65.000 × 65 % = 42.250; oferta libre 30.800; déficit 11.450; 82 viajes de 140 plazas. |
-| **Acciones** | Tablero creado desde el simulador: responsable, corredor, plazas y estado **Pendiente → Aprobada → Recurso confirmado → Ejecución verificada**. La brecha solo baja con la ejecución verificada. |
-| **Evento y contingencias** | Interruptor de **evento activo** (muestra lanzaderas y articulación en la vista pública) y contingencias por corredor (arroyo o cierre vial) que publican el aviso con la ruta alterna y marcan el corredor con ⚠. |
-| **Avisos** | Crear y borrar avisos (tipo, fuente, texto en español y, opcional, en inglés). |
+| **Panel** | Evento seleccionado, demanda frente a capacidad libre por servicio (barra y semáforo), servicios con déficit, intervenciones pendientes e incidencias activas (contingencias, puntos fuera de servicio, rutas suspendidas, reportes por revisar). |
+| **Simulador** | Crear, editar, borrar y comparar escenarios (asistentes, fechas, días, % colectivo, pasajeros por viaje, rotaciones, huéspedes simultáneos, personas por habitación, litros y kg por persona, capacidad operativa, reserva del residente y compromisos por servicio). Evalúa transporte de ida, transporte de regreso, alojamiento, agua y residuos; los resultados se recalculan con cada cambio. Para agregar otro servicio basta con definirlo en `Servicios.TODOS`. |
+| **Soluciones** | Convierte cada déficit en una intervención (problemática, solución, ubicación, responsable, capacidad adicional, recursos, fecha límite, costo opcional, evidencia) con 5 estados: Pendiente → En evaluación → Aprobada → Recursos confirmados → Ejecución verificada. Muestra el déficit actual, el proyectado (si se ejecutan todas) y el verificado (solo las ejecutadas). Sin evidencia no se puede verificar. Se puede comunicar a la ciudadanía como aviso. |
+| **Territorio** | Encuentro/agua/descanso, puntos BAQ Pass, alojamientos (disponibilidad reportada), destinos turísticos, comercio local, señalización, rutas y avisos e incidencias (reportes ciudadanos, contingencias, modo evento y avisos). Crear, editar, habilitar y deshabilitar; los cambios se ven al instante en el portal ciudadano (un punto deshabilitado aparece "Temporalmente fuera de servicio"). |
+
+Escenario de demostración (hipotético): 65.000 asistentes, 65 % en transporte colectivo, 140 pasajeros por viaje,
+20.000 huéspedes simultáneos, 2 personas por habitación → transporte 42.250 / 30.800 / déficit 11.450 plazas (82 viajes
+equivalentes de ida, no necesariamente 82 vehículos); alojamiento 10.000 / 7.200 / 2.800 habitaciones; agua 65.000 /
+80.000 L / sin déficit; residuos 32,5 / 25 / 7,5 t. Semáforo: verde suficiente, amarillo sobre el umbral configurable
+(85 % por defecto), rojo déficit, gris dato desconocido.
 
 ## Acceso al modo Gestión
 
@@ -39,7 +45,7 @@ La app **no pide login al entrar**: residentes y visitantes la usan sin registra
 Acceso de demostración: usuario `admin` · contraseña `aurea2034`.
 En el código solo se guarda la huella SHA-256 de la contraseña (`ui/AdminAvisos.kt`).
 
-Es una demostración: avisos, acciones y el modo evento se guardan en el teléfono. En la versión real los
+Es una demostración: avisos, escenarios, intervenciones, ajustes territoriales, reportes y el modo evento se guardan en el teléfono (una sola base local que comparten los dos portales). En la versión real los
 guardaría la base de datos de Áurea Pulso, con usuarios y permisos en el servidor.
 
 Alcance: no hay pagos dentro de la app, no usa GPS de buses en tiempo real ni sensores, no exige cuenta
@@ -91,6 +97,7 @@ app/src/main/
 │   ├── encuentro.json         Puntos Áurea Encuentro (nivel, estado, accesibilidad)
 │   ├── articulacion.json      Lanzaderas y puntos de articulación de evento
 │   ├── circuitos.json         Circuitos Rumbo Explora
+│   ├── senales.json           Señalización de orientación propuesta
 │   ├── comercios.json
 │   └── avisos.json
 └── java/co/baq360/waytel/
@@ -101,7 +108,8 @@ app/src/main/
     │   ├── ConstructorRed.kt  JSON → red de rutas, destinos, corredores, puntos y avisos
     │   ├── Movilidad.kt       Rutas que pasan por cada parada
     │   ├── Planificador.kt    Búsqueda de opciones (directas y con transbordo)
-    │   └── Simulador.kt       Simulador ida/retorno, acciones sugeridas y brecha restante
+    │   ├── Simulador.kt       Simulador urbano (5 servicios), escenarios, intervenciones y proyección
+    │   └── Territorio.kt      Ajustes del administrador sobre el mapa y reportes ciudadanos
     └── ui/
         ├── AppWaytel.kt       Ubicación, pestañas y navegación
         ├── PantallaPlan.kt    Cómo llegar (mapa + opciones)
@@ -110,7 +118,7 @@ app/src/main/
         ├── PantallaExplorar.kt  Filtros por necesidad, fichas Encuentro, circuitos y evento
         ├── PantallaAvisos.kt
         ├── PantallaAdmin.kt   Login y modo Gestión (4 pestañas)
-        ├── PantallaGestion.kt Simulador, tablero de acciones, evento y contingencias
+        ├── PantallaGestion.kt Panel, Simulador, Soluciones y Territorio de BAQ Pulso
         ├── AdminAvisos.kt     Acceso de demostración y datos de gestión guardados en el teléfono
         ├── Mapa.kt            Mapa OpenStreetMap (osmdroid) y dibujo del viaje
         ├── Comunes.kt         Marca, etiqueta de fuente, código de corredor

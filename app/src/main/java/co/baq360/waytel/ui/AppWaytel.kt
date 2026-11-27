@@ -86,13 +86,7 @@ fun AppWaytel(vm: RutasViewModel) {
         BackHandler { enAdmin = false }
         PantallaAdmin(
             estado = estado,
-            alPublicar = vm::crearAviso,
-            alBorrar = vm::borrarAviso,
-            alEvento = vm::setEventoActivo,
-            alContingencia = vm::alternarContingencia,
-            alCargarAcciones = vm::cargarAcciones,
-            alAvanzarAccion = vm::avanzarAccion,
-            alBorrarAcciones = vm::borrarAcciones,
+            vm = vm,
             alSalir = {
                 vm.cerrarSesion()
                 enAdmin = false
@@ -158,6 +152,7 @@ fun AppWaytel(vm: RutasViewModel) {
                     estado = estado,
                     // Si ya inició sesión, entra directo al panel; si no, pide usuario y clave.
                     alAdmin = { if (estado.adminActivo) enAdmin = true else pidiendoLogin = true },
+                    alReportar = { c, d, l -> vm.enviarReporte(c, d, l, estado.origen?.pos) },
                     modifier = m,
                 )
             }

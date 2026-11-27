@@ -14,6 +14,7 @@ data class TextosDatos(
     val avisos: String,
     val articulacion: String = """{"puntos":[]}""",
     val circuitos: String = """{"circuitos":[]}""",
+    val senales: String = """{"senales":[]}""",
 )
 
 /**
@@ -34,6 +35,7 @@ object ConstructorRed {
         json.decodeFromString<ArchivoAvisos>(t.avisos).avisos,
         json.decodeFromString<ArchivoArticulacion>(t.articulacion).puntos,
         json.decodeFromString<ArchivoCircuitos>(t.circuitos).circuitos,
+        json.decodeFromString<ArchivoSenales>(t.senales).senales,
     )
 
     fun construir(
@@ -47,6 +49,7 @@ object ConstructorRed {
         avisosJson: List<AvisoJson>,
         articulacionJson: List<ArticulacionJson> = emptyList(),
         circuitosJson: List<CircuitoJson> = emptyList(),
+        senalesJson: List<SenalJson> = emptyList(),
     ): Red {
         val estaciones = estacionesJson.map {
             Estacion(
@@ -77,7 +80,7 @@ object ConstructorRed {
                 it.accesibilidad, it.estado,
             )
         }
-        val comercios = comerciosJson.map { Comercio(it.nombre, LatLon(it.lat, it.lon), it.categoria, it.descripcion, Fuente.de(it.fuente)) }
+        val comercios = comerciosJson.map { Comercio(it.nombre, LatLon(it.lat, it.lon), it.categoria, it.descripcion, Fuente.de(it.fuente), it.circuito, it.horario) }
         val avisos = avisosJson.map { aviso(it) }
 
         val articulacion = articulacionJson.map {
@@ -92,7 +95,9 @@ object ConstructorRed {
             )
         }
 
-        return Red(rutas, estaciones, destinos, corredores, encuentro, comercios, avisos, articulacion, circuitos)
+        val senales = senalesJson.map { Senal(it.codigo, it.corredor, it.nombre, LatLon(it.lat, it.lon), it.tipo, Fuente.de(it.fuente)) }
+
+        return Red(rutas, estaciones, destinos, corredores, encuentro, comercios, avisos, articulacion, circuitos, senales)
     }
 
     private fun crearRuta(r: RutaJson, porId: Map<String, Estacion>): Ruta {

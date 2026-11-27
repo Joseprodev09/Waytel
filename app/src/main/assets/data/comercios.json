@@ -1,5 +1,5 @@
 {
- "nota": "Comercios de demostración (simulados): ejemplos de establecimientos que se vincularían de forma voluntaria.",
+ "nota": "Comercios, restaurantes y artesanos locales vinculados a los circuitos (simulados para la demostración).",
  "comercios": [
   {
    "nombre": "Artesanías del Carnaval",
@@ -10,7 +10,8 @@
     "es": "Máscaras y artesanías de Carnaval",
     "en": "Carnival masks and crafts"
    },
-   "fuente": "simulado"
+   "fuente": "simulado",
+   "circuito": "centro"
   },
   {
    "nombre": "Cocina típica de Barrio Abajo",
@@ -21,7 +22,8 @@
     "es": "Comida costeña tradicional",
     "en": "Traditional Caribbean food"
    },
-   "fuente": "simulado"
+   "fuente": "simulado",
+   "circuito": "centro"
   },
   {
    "nombre": "Kiosco del Malecón",
@@ -32,7 +34,8 @@
     "es": "Bebidas y comida rápida frente al río",
     "en": "Drinks and snacks by the river"
    },
-   "fuente": "simulado"
+   "fuente": "simulado",
+   "circuito": "malecon"
   },
   {
    "nombre": "Café del Centro histórico",
@@ -43,7 +46,8 @@
     "es": "Café y postres locales",
     "en": "Coffee and local desserts"
    },
-   "fuente": "simulado"
+   "fuente": "simulado",
+   "circuito": "centro"
   },
   {
    "nombre": "Recuerdos Ventana al Mundo",
@@ -54,7 +58,8 @@
     "es": "Souvenirs de Barranquilla",
     "en": "Barranquilla souvenirs"
    },
-   "fuente": "simulado"
+   "fuente": "simulado",
+   "circuito": "costa"
   },
   {
    "nombre": "Dulces típicos del Paseo Bolívar",
@@ -65,7 +70,60 @@
     "es": "Dulces y bebidas tradicionales del Caribe",
     "en": "Traditional Caribbean sweets and drinks"
    },
-   "fuente": "simulado"
+   "fuente": "simulado",
+   "circuito": "centro"
+  },
+  {
+   "nombre": "Taller de máscaras del Carnaval",
+   "lat": 10.98825,
+   "lon": -74.7856,
+   "categoria": "artesano",
+   "descripcion": {
+    "es": "Artesanos que hacen máscaras y disfraces del Carnaval; venta directa.",
+    "en": "Craftspeople making Carnival masks and costumes; direct sales."
+   },
+   "fuente": "simulado",
+   "horario": "9:00–17:00",
+   "circuito": "centro"
+  },
+  {
+   "nombre": "Mirador gastronómico del Malecón",
+   "lat": 11.0173,
+   "lon": -74.7964,
+   "categoria": "restaurante",
+   "descripcion": {
+    "es": "Pescados y patacones frente al río Magdalena.",
+    "en": "Fish and patacones facing the Magdalena river."
+   },
+   "fuente": "simulado",
+   "horario": "12:00–22:00",
+   "circuito": "malecon"
+  },
+  {
+   "nombre": "Artesanías del río",
+   "lat": 11.0202,
+   "lon": -74.7987,
+   "categoria": "artesano",
+   "descripcion": {
+    "es": "Tejidos y sombreros vueltiaos de artesanos de la región.",
+    "en": "Weavings and vueltiao hats by regional craftspeople."
+   },
+   "fuente": "simulado",
+   "horario": "10:00–20:00",
+   "circuito": "malecon"
+  },
+  {
+   "nombre": "Kiosco Ecoparque Mallorquín",
+   "lat": 11.0395,
+   "lon": -74.8382,
+   "categoria": "restaurante",
+   "descripcion": {
+    "es": "Bebidas y snacks locales a la entrada del Ecoparque.",
+    "en": "Local drinks and snacks at the Ecopark entrance."
+   },
+   "fuente": "simulado",
+   "horario": "7:00–17:00",
+   "circuito": "costa"
   }
  ]
 }

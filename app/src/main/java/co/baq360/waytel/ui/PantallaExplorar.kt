@@ -38,6 +38,8 @@ import androidx.compose.ui.unit.dp
 import co.baq360.waytel.R
 import co.baq360.waytel.data.Circuito
 import co.baq360.waytel.data.Destino
+import co.baq360.waytel.data.ESTADO_FUERA
+import co.baq360.waytel.data.Geo
 import co.baq360.waytel.data.Fuente
 import co.baq360.waytel.data.LatLon
 import co.baq360.waytel.data.PuntoEncuentro
@@ -46,7 +48,7 @@ import co.baq360.waytel.data.rutasPorParada
 import co.baq360.waytel.data.TipoDestino
 
 /** Filtros de Explorar, por necesidad del visitante o del residente. */
-enum class Capa { AGUA, BANOS, SOMBRA, INFO, PARADAS, TARJETAS, COMERCIO, TURISMO, CIRCUITOS, HOTELES, CORREDORES, EVENTO }
+enum class Capa { AGUA, BANOS, SOMBRA, INFO, PARADAS, TARJETAS, COMERCIO, TURISMO, CIRCUITOS, HOTELES, SENALES, CORREDORES, EVENTO }
 
 /** Nombre con el que empiezan los puntos Encuentro ubicados en paradas intermedias de las rutas. */
 const val PREFIJO_PARADA_AUREA = "Parada Áurea"
@@ -65,6 +67,11 @@ private data class Elemento(
     val destino: Destino?,
     /** Ficha Encuentro: nivel, estado y accesibilidad (null si no es un punto Encuentro). */
     val encuentro: PuntoEncuentro? = null,
+    /** disponible, alta_demanda, contingencia o fuera_servicio */
+    val estado: String = encuentro?.estado ?: "disponible",
+    val actualizado: String? = encuentro?.actualizado,
+    /** Ficha de alojamiento (disponibilidad reportada y conexiones). */
+    val hotel: Destino? = null,
 )
 
 /**
@@ -108,6 +115,8 @@ fun PantallaExplorar(
     val hotelTexto = stringResource(R.string.hotel)
     val taquillaTexto = stringResource(R.string.taquilla)
     val rutasTexto = stringResource(R.string.rutas_que_pasan)
+    val circuitoTexto = stringResource(R.string.circuito)
+    val senalTexto = stringResource(R.string.senal_descripcion)
     val aproxTexto = stringResource(R.string.ubicacion_aproximada)
     val nombresArticulacion = mapOf(
         "lanzadera" to stringResource(R.string.articulacion_lanzadera),
@@ -149,16 +158,26 @@ fun PantallaExplorar(
                 )
             }
         }
+        // Comercios, restaurantes y artesanos, con el circuito turístico al que pertenecen.
         capa == Capa.COMERCIO -> red.comercios.map { c ->
-            Elemento(c.nombre, c.nombre, c.descripcion.enIdioma(lang) ?: c.categoria, c.pos, c.fuente, Destino(c.nombre, c.pos, TipoDestino.COMERCIO, c.categoria, c.fuente))
+            val circuito = red.circuitos.firstOrNull { it.id == c.circuito }?.nombre?.enIdioma(lang)
+            val sub = listOfNotNull(
+                c.descripcion.enIdioma(lang) ?: c.categoria,
+                c.horario?.let { "🕗 $it" },
+                circuito?.let { "$circuitoTexto: $it" },
+            ).joinToString("\n")
+            Elemento(c.nombre, c.nombre, sub, c.pos, c.fuente, Destino(c.nombre, c.pos, TipoDestino.COMERCIO, c.categoria, c.fuente), estado = c.estado, actualizado = c.actualizado)
+        }
+        capa == Capa.SENALES -> red.senales.map { x ->
+            Elemento(x.codigo, x.nombre, senalTexto, x.pos, x.fuente, null, estado = x.estado, actualizado = x.actualizado)
         }
         capa == Capa.TURISMO -> red.destinos.filter { it.tipo == TipoDestino.LUGAR }.map {
             val tipo = nombresTipoLugar[it.detalle] ?: lugarTexto
             val desc = it.descripcion.enIdioma(lang)
-            Elemento(it.nombre, it.nombre, if (desc != null) "$tipo · $desc" else tipo, it.pos, it.fuente, it)
+            Elemento(it.nombre, it.nombre, if (desc != null) "$tipo · $desc" else tipo, it.pos, it.fuente, it, estado = it.estado, actualizado = it.actualizado)
         }
         capa == Capa.HOTELES -> red.destinos.filter { it.tipo == TipoDestino.HOTEL }.map {
-            Elemento(it.nombre, it.nombre, it.detalle ?: hotelTexto, it.pos, it.fuente, it)
+            Elemento(it.nombre, it.nombre, it.detalle ?: hotelTexto, it.pos, it.fuente, it, estado = it.estado, actualizado = it.actualizado, hotel = it)
         }
         capa == Capa.EVENTO -> red.articulacion.map { a ->
             Elemento(
@@ -177,6 +196,7 @@ fun PantallaExplorar(
         Capa.COMERCIO -> ColorPulso
         Capa.TURISMO, Capa.CIRCUITOS -> Color(0xFFE8700F)
         Capa.HOTELES -> ColorRumbo
+        Capa.SENALES -> AzulMarino
         Capa.CORREDORES -> AzulOscuro
         Capa.EVENTO -> ColorEvento
     }
@@ -214,7 +234,12 @@ fun PantallaExplorar(
                 elementos.forEach { e ->
                     // Las taquillas reales se ven con borde azul oscuro; los puntos simulados con borde blanco.
                     punto(
-                        e.pos, if (e.encuentro?.nombre?.startsWith(PREFIJO_PARADA_AUREA) == true) ColorEncuentro else colorCapa,
+                        e.pos,
+                        when {
+                            e.estado == ESTADO_FUERA -> SemGris
+                            e.encuentro?.nombre?.startsWith(PREFIJO_PARADA_AUREA) == true -> ColorEncuentro
+                            else -> colorCapa
+                        },
                         if (capa == Capa.PARADAS) 11f else 16f, e.titulo,
                         borde = if (e.fuente == Fuente.REAL) AzulOscuro else Color.White,
                         cuadrado = capa == Capa.EVENTO,
@@ -268,6 +293,7 @@ fun PantallaExplorar(
                                                 Capa.TURISMO -> R.string.capa_lugares
                                                 Capa.CIRCUITOS -> R.string.capa_circuitos
                                                 Capa.HOTELES -> R.string.capa_hoteles
+                                                Capa.SENALES -> R.string.capa_senales
                                                 Capa.CORREDORES -> R.string.capa_corredores
                                                 Capa.EVENTO -> R.string.capa_evento
                                             },
@@ -328,7 +354,13 @@ fun PantallaExplorar(
                                     red?.corredorDe(e.pos)?.let { CodigoCorredor(it) }
                                 }
                                 Text(e.subtitulo, style = MaterialTheme.typography.bodySmall)
-                                e.encuentro?.let { FichaEncuentro(it) }
+                                if (e.encuentro != null) {
+                                    FichaEncuentro(e.encuentro)
+                                } else {
+                                    EstadoPublico(e.estado)
+                                }
+                                e.hotel?.let { h -> red?.let { FichaAlojamiento(h, it) } }
+                                if (e.encuentro == null) TextoActualizado(e.actualizado)
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     FuenteChip(e.fuente)
                                     Spacer(Modifier.weight(1f))
@@ -355,25 +387,54 @@ private fun FichaEncuentro(p: PuntoEncuentro) {
             else -> R.string.nivel_esencial
         },
     )
-    val (textoEstado, colorEstado) = when (p.estado) {
-        "alta_demanda" -> stringResource(R.string.estado_alta_demanda) to Color(0xFFE8700F)
-        "contingencia" -> stringResource(R.string.estado_contingencia) to ColorContingencia
-        else -> stringResource(R.string.estado_disponible) to VerdeOk
-    }
     val nombresAcc = mapOf(
         "rampa" to stringResource(R.string.acc_rampa),
         "bano_accesible" to stringResource(R.string.acc_bano),
         "senal_tactil" to stringResource(R.string.acc_tactil),
     )
-    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         Etiqueta(nivel, ColorEncuentro)
-        Etiqueta(textoEstado, colorEstado)
+        EstadoPublico(p.estado)
     }
+    val si = stringResource(R.string.si)
+    val no = stringResource(R.string.no)
+    Text(
+        stringResource(R.string.ficha_sanitarios, if ("sanitarios" in p.servicios) si else no) + " · " +
+            stringResource(R.string.ficha_atencion, if ("info" in p.servicios || "asistencia" in p.servicios) si else no),
+        style = MaterialTheme.typography.labelSmall,
+    )
     if (p.accesibilidad.isNotEmpty()) {
         Text(
             "♿ " + p.accesibilidad.joinToString(" · ") { nombresAcc[it] ?: it },
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+    TextoActualizado(p.actualizado)
+}
+
+/** Última actualización: la fecha del ajuste del administrador o "datos iniciales". */
+@Composable
+private fun TextoActualizado(fecha: String?) {
+    Text(
+        fecha?.takeIf { it.isNotBlank() }?.let { stringResource(R.string.actualizado, it) } ?: stringResource(R.string.actualizado_base),
+        style = MaterialTheme.typography.labelSmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+}
+
+/** Alojamiento: disponibilidad REPORTADA (nunca inventada) y la parada de transporte más cercana. */
+@Composable
+private fun FichaAlojamiento(h: Destino, red: Red) {
+    val porParada = remember(red) { red.rutasPorParada() }
+    val cerca = remember(h, red) {
+        red.estaciones.filter { it.id in porParada }.minByOrNull { Geo.distancia(it.pos, h.pos) }
+    }
+    PuntoEstado(colorDisponibilidad(h.disponibilidad), stringResource(R.string.disponibilidad_reportada, nombreDisponibilidad(h.disponibilidad)))
+    cerca?.let { e ->
+        Text(
+            stringResource(R.string.parada_cercana, e.nombre, Geo.distancia(e.pos, h.pos).toInt(), porParada[e.id].orEmpty().joinToString(" · ") { it.id }),
+            style = MaterialTheme.typography.labelSmall,
         )
     }
 }

@@ -1,14 +1,19 @@
 package co.baq360.waytel
 
 import co.baq360.waytel.data.ConstructorRed
-import co.baq360.waytel.data.Escenario
-import co.baq360.waytel.data.EstadoAccion
+import co.baq360.waytel.data.AjusteElemento
+import co.baq360.waytel.data.Categoria
+import co.baq360.waytel.data.ESTADO_FUERA
+import co.baq360.waytel.data.EstadoIntervencion
+import co.baq360.waytel.data.Gestion
+import co.baq360.waytel.data.Intervencion
+import co.baq360.waytel.data.Servicios
+import co.baq360.waytel.data.Territorio
 import co.baq360.waytel.data.Fuente
 import co.baq360.waytel.data.LatLon
 import co.baq360.waytel.data.Planificador
 import co.baq360.waytel.data.rutasPorParada
 import co.baq360.waytel.data.Red
-import co.baq360.waytel.data.Sentido
 import co.baq360.waytel.data.Simulador
 import co.baq360.waytel.data.TextosDatos
 import org.junit.Assert.assertEquals
@@ -25,7 +30,7 @@ class PlanificadorTest {
         fun leer(n: String) = File("src/main/assets/data/$n.json").readText()
         ConstructorRed.construir(
             TextosDatos(leer("estaciones"), leer("rutas"), leer("hoteles"), leer("lugares"), leer("corredores"), leer("encuentro"), leer("comercios"), leer("avisos"),
-                leer("articulacion"), leer("circuitos"),
+                leer("articulacion"), leer("circuitos"), leer("senales"),
             ),
         )
     }
@@ -88,22 +93,37 @@ class PlanificadorTest {
     }
 
     @Test
-    fun elSimuladorReproduceElEjemploDelDocumento() {
-        val r = Simulador.simular(Escenario.EVENTO_MAYOR, Sentido.IDA, 65, 2)
-        assertEquals(42_250, r.demanda)
-        assertEquals(30_800, r.ofertaLibre)
-        assertEquals(11_450, r.deficit)
-        assertEquals(82, r.viajes)
-        // El retorno concentrado tiene más déficit que la ida escalonada.
-        assertTrue(Simulador.simular(Escenario.EVENTO_MAYOR, Sentido.RETORNO, 65, 2).deficit > r.deficit)
+    fun elSimuladorReproduceElEscenarioDeDemostracion() {
+        val r = Simulador.evaluarTodo(Simulador.escenarioDemo()).associateBy { it.servicio.clave }
+        val ida = r.getValue("transporte_ida")
+        assertEquals(42_250.0, ida.demanda, 0.0)
+        assertEquals(30_800.0, ida.libre!!, 0.0)
+        assertEquals(11_450.0, ida.deficit!!, 0.0)
+        assertEquals(82, ida.viajes)
+        assertEquals(2_800.0, r.getValue("alojamiento").deficit!!, 0.0)
+        assertEquals(0.0, r.getValue("agua").deficit!!, 0.0)
+        assertEquals(7.5, r.getValue("residuos").deficit!!, 0.001)
+        // El retorno concentrado tiene más déficit que la ida.
+        assertTrue(r.getValue("transporte_retorno").deficit!! > ida.deficit!!)
     }
 
     @Test
-    fun laBrechaSoloBajaConEjecucionVerificada() {
-        val r = Simulador.simular(Escenario.EVENTO_MAYOR, Sentido.IDA, 65, 2)
-        val acciones = Simulador.accionesSugeridas(r)
-        assertEquals(r.deficit, Simulador.brechaRestante(r.deficit, acciones.map { it.copy(estado = EstadoAccion.RECURSO_CONFIRMADO) }))
-        assertEquals(0, Simulador.brechaRestante(r.deficit, acciones.map { it.copy(estado = EstadoAccion.VERIFICADA) }))
+    fun laBrechaSoloSeCierraConEjecucionVerificada() {
+        val e = Simulador.escenarioDemo()
+        var i = Intervencion("I1", e.id, "transporte_ida", "p", "s", "Joe Arroyo", "Transmetro", 11_450.0, "buses", "2034-06-01")
+        assertEquals(0.0, Gestion.proyectar(e, Servicios.TRANSPORTE_IDA, listOf(i)).proyectado.deficit!!, 0.0)
+        assertEquals(11_450.0, Gestion.proyectar(e, Servicios.TRANSPORTE_IDA, listOf(i)).verificado.deficit!!, 0.0)
+        i = i.copy(estado = EstadoIntervencion.RECURSOS_CONFIRMADOS)
+        assertTrue(!Gestion.puedeAvanzar(i)) // sin evidencia no se verifica
+        i = i.copy(evidencia = "Acta", estado = EstadoIntervencion.VERIFICADA)
+        assertEquals(0.0, Gestion.proyectar(e, Servicios.TRANSPORTE_IDA, listOf(i)).verificado.deficit!!, 0.0)
+    }
+
+    @Test
+    fun unPuntoDeshabilitadoSeVeFueraDeServicio() {
+        val p = red.encuentro.first { "agua" in it.servicios }
+        val red2 = Territorio.aplicar(red, listOf(AjusteElemento(p.codigo, Categoria.ENCUENTRO, habilitado = false, actualizado = "2034-06-19")))
+        assertEquals(ESTADO_FUERA, red2.encuentro.first { it.codigo == p.codigo }.estado)
     }
 
     @Test
